@@ -809,10 +809,63 @@ int ca_cli_callback_extractcsrpkey (int argc, char **argv)
 
 
 
+/* Scan argv for a "--reason <value>" / "--reason=<value>" option, parse it,
+ * and remove the consumed token(s) from argv (compacting in place, adjusting
+ * *argc). On success *reason holds the CrlReason (CRL_REASON_NONE when the
+ * option is absent) and TRUE is returned. On a present-but-invalid value an
+ * error is printed and FALSE is returned. */
+static gboolean __ca_cli_take_reason_option (int *argc, char **argv, gint *reason)
+{
+	int i;
+
+	*reason = CRL_REASON_NONE;
+
+	for (i = 1; i < *argc; i++) {
+		const gchar *val = NULL;
+		int consumed = 0;
+
+		if (! strcmp (argv[i], "--reason")) {
+			if (i + 1 >= *argc) {
+				dialog_error (_("Option --reason requires a value."));
+				return FALSE;
+			}
+			val = argv[i + 1];
+			consumed = 2;
+		} else if (g_str_has_prefix (argv[i], "--reason=")) {
+			val = argv[i] + strlen ("--reason=");
+			consumed = 1;
+		} else {
+			continue;
+		}
+
+		*reason = crl_reason_parse (val);
+		if (*reason == CRL_REASON_NONE) {
+			dialog_error (_("Unknown revocation reason. Valid reasons: unspecified, "
+					"keyCompromise, caCompromise, affiliationChanged, superseded, "
+					"cessationOfOperation, certificateHold, privilegeWithdrawn, "
+					"aaCompromise (or a numeric RFC 5280 code)."));
+			return FALSE;
+		}
+
+		for (; i + consumed < *argc; i++)
+			argv[i] = argv[i + consumed];
+		*argc -= consumed;
+		return TRUE;
+	}
+
+	return TRUE;
+}
+
 int ca_cli_callback_revoke (int argc, char **argv)
 {
 	gchar *errmsg = NULL;
-	guint64 id = atoll (argv[1]);
+	guint64 id;
+	gint reason = CRL_REASON_NONE;
+
+	if (! __ca_cli_take_reason_option (&argc, argv, &reason))
+		return -1;
+
+	id = atoll (argv[1]);
 
 	if (! ca_file_check_if_is_cert_id (id)) {
 		dialog_error (_("The given certificate id. is not valid"));
@@ -821,8 +874,11 @@ int ca_cli_callback_revoke (int argc, char **argv)
 
 	ca_cli_callback_showcert (argc, argv);
 
+	if (reason != CRL_REASON_NONE)
+		printf (_("Revocation reason: %s\n"), crl_reason_get_name (reason));
+
 	if (dialog_ask_for_confirmation (_("This certificate will be revoked."), _("Are you sure? Yes/[No] "),  FALSE)) {
-		errmsg = ca_file_revoke_crt (id);
+		errmsg = ca_file_revoke_crt (id, reason);
 		if (errmsg) {
 			dialog_error (_(errmsg));
 			
@@ -1988,8 +2044,13 @@ int ca_cli_callback_exportchain (int argc, char **argv)
 
 int ca_cli_callback_revokemany (int argc, char **argv)
 {
+	gint reason = CRL_REASON_NONE;
+
+	if (! __ca_cli_take_reason_option (&argc, argv, &reason))
+		return -1;
+
 	if (argc < 2) {
-		dialog_error (_("Usage: revokemany <cert-id> [cert-id ...]"));
+		dialog_error (_("Usage: revokemany <cert-id> [cert-id ...] [--reason <reason>]"));
 		return -1;
 	}
 	GSList *ids = NULL;
@@ -1999,7 +2060,7 @@ int ca_cli_callback_revokemany (int argc, char **argv)
 			ids = g_slist_prepend (ids, GUINT_TO_POINTER ((guint) id));
 	}
 	gchar *err = NULL;
-	gint done = ca_bulk_revoke_ids (ids, &err);
+	gint done = ca_bulk_revoke_ids (ids, reason, &err);
 	g_slist_free (ids);
 	if (err) {
 		dialog_error (err);

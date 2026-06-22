@@ -185,7 +185,7 @@ __ca_bulk_revoke_choose_cb (GObject *source, GAsyncResult *result, gpointer user
     }
 
     gchar *err = NULL;
-    gint done = ca_bulk_revoke_ids (cert_ids, &err);
+    gint done = ca_bulk_revoke_ids (cert_ids, CRL_REASON_NONE, &err);
 
     if (err) {
         dialog_error (g_strdup_printf (
@@ -264,7 +264,7 @@ __ca_revoke_choose_cb (GObject *source, GAsyncResult *result, gpointer user_data
     if (btn != 0)
         return;
 
-    gchar *errmsg = ca_file_revoke_crt (id);
+    gchar *errmsg = ca_file_revoke_crt (id, CRL_REASON_NONE);
     if (errmsg) {
         dialog_error (_(errmsg));
     }

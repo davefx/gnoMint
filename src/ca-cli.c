@@ -54,7 +54,7 @@ CaCommand ca_commands[] = {
 	{"extractcsrpkey", 2, 2, N_("extractcsrpkey <csr-id> <filename>"), N_("Extract the private key of the CSR with the given " 
 									    "internal id and saves it into the given file"), 
 	 ca_cli_callback_extractcsrpkey}, // 9
-	{"revoke", 1, 1, N_("revoke <cert-id>"), N_("Revoke the certificate with the given internal ID"), ca_cli_callback_revoke}, // 10
+	{"revoke", 1, 3, N_("revoke <cert-id> [--reason <reason>]"), N_("Revoke the certificate with the given internal ID. Optional --reason takes an RFC 5280 reason token (e.g. keyCompromise) or numeric code."), ca_cli_callback_revoke}, // 10
 	{"sign", 2, 2, N_("sign <csr-id> <ca-cert-id>"), N_("Generate a certificate signing the given CSR with the given CA"), ca_cli_callback_sign}, // 11
 	{"delete", 1, 1, N_("delete <csr-id>"), N_("Delete the given CSR from the database"), ca_cli_callback_delete}, // 12
 	{"crlgen", 2, 2, N_("crlgen <ca-id> <filename>"), N_("Generate a new CRL for the given CA, saving it into the file <filename>"), ca_cli_callback_crlgen}, // 13
@@ -71,7 +71,7 @@ CaCommand ca_commands[] = {
 	{"addservercert", 3, 3, N_("addservercert <ca-id> <cert-type> <server-name>"), N_("Quick server certificate generation (cert-type: 'web' or 'email')"), ca_cli_callback_addservercert}, // 24
 	{"renewcert", 1, 1, N_("renewcert <cert-id>"), N_("Reissue a non-CA certificate with the same subject + SAN and a fresh keypair. The old certificate remains in the database. CA certificates cannot be renewed."), ca_cli_callback_renew},
 	{"exportchain", 2, 2, N_("exportchain <cert-id> <filename>"), N_("Export the full certificate chain (leaf → root) for the given certificate as a PEM bundle."), ca_cli_callback_exportchain},
-	{"revokemany", 1, 64, N_("revokemany <cert-id> [cert-id ...]"), N_("Revoke many certificates at once. Non-cert ids are silently skipped."), ca_cli_callback_revokemany},
+	{"revokemany", 1, 66, N_("revokemany <cert-id> [cert-id ...] [--reason <reason>]"), N_("Revoke many certificates at once. Non-cert ids are silently skipped. Optional --reason takes an RFC 5280 reason token or numeric code applied to all."), ca_cli_callback_revokemany},
 	{"deletemany", 1, 64, N_("deletemany <csr-id> [csr-id ...]"), N_("Delete many CSRs at once. Non-CSR ids are silently skipped."), ca_cli_callback_deletemany},
 	{"search", 1, 1, N_("search <pattern>"), N_("List certificates and CSRs whose subject or serial contains <pattern> (case-insensitive)."), ca_cli_callback_search},
 	{"diff", 2, 2, N_("diff <cert-id-or-path> <cert-id-or-path>"), N_("Side-by-side diff of two certificates. Each argument is either a numeric DB id or a path to a PEM file."), ca_cli_callback_diff},

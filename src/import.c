@@ -33,6 +33,7 @@
 #include "dialog.h"
 #include "ca_file.h"
 #include "gnomint_time.h"
+#include "crl.h"
 
 
 #ifndef GNOMINTCLI
@@ -381,7 +382,8 @@ gint __import_crl (gnutls_x509_crl_t *crl)
 
                                                 if (ca_file_get_id_from_serial_issuer_id (&serial, issuer_id, &cert_id)) {
                                                         // If found, we revoke it with the correct date
-                                                        ca_file_revoke_crt_with_date (cert_id, revocation);
+                                                        // (reason is not available from this import path)
+                                                        ca_file_revoke_crt_with_date (cert_id, revocation, CRL_REASON_NONE);
                                                         result = 1;
                                                 }
                                         }

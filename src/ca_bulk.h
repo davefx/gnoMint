@@ -7,11 +7,12 @@
 
 #include <glib.h>
 
-/* Revoke every certificate whose id is in `cert_ids`. Skips entries
- * that aren't certs or are already revoked. Returns the count of
- * actually-revoked entries. If `error_out` is non-NULL, the first
+/* Revoke every certificate whose id is in `cert_ids`, recording `reason`
+ * (an RFC 5280 CrlReason, or CRL_REASON_NONE for unspecified) for each.
+ * Skips entries that aren't certs or are already revoked. Returns the count
+ * of actually-revoked entries. If `error_out` is non-NULL, the first
  * underlying error is stored there (caller frees with g_free). */
-gint ca_bulk_revoke_ids (GSList *cert_ids, gchar **error_out);
+gint ca_bulk_revoke_ids (GSList *cert_ids, gint reason, gchar **error_out);
 
 /* Delete every CSR whose id is in `csr_ids`. Skips entries that aren't
  * CSRs. Returns the count of actually-deleted entries. */

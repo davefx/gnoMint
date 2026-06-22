@@ -37,6 +37,7 @@
 #include "ca_file.h"
 #include "gnomint_time.h"
 #include "pkey_manage.h"
+#include "crl.h"
 
 #include <glib/gi18n.h>
 
@@ -52,7 +53,7 @@ extern gchar * gnomint_current_opened_file;
 sqlite3 * ca_db = NULL;
 
 
-#define CURRENT_GNOMINT_DB_VERSION 12
+#define CURRENT_GNOMINT_DB_VERSION 13
 
 void __ca_file_concat_string (sqlite3_context *context, int argc, sqlite3_value **argv);
 void __ca_file_zeropad (sqlite3_context *context, int argc, sqlite3_value **argv);
@@ -225,7 +226,8 @@ gchar * ca_file_create (const gchar *filename)
                           "CREATE TABLE certificates (id INTEGER PRIMARY KEY, is_ca BOOLEAN, serial TEXT, subject TEXT, "
 			  "activation TIMESTAMP, expiration TIMESTAMP, revocation TIMESTAMP, pem TEXT, private_key_in_db BOOLEAN, "
 			  "private_key TEXT, dn TEXT, parent_dn TEXT, parent_id INTEGER DEFAULT 0, parent_route TEXT, "
-                          "expired_already_in_crl INTEGER, subject_key_id TEXT, issuer_key_id TEXT);",
+                          "expired_already_in_crl INTEGER, subject_key_id TEXT, issuer_key_id TEXT, "
+			  "revocation_reason INTEGER DEFAULT NULL);",
                           NULL, NULL, &error)) {
 		return error;
 	}
@@ -993,6 +995,25 @@ gchar * __ca_file_check_and_update_version (sqlite3 * ca_checking_db)
 
 
 	case 12:
+		if (sqlite3_exec (ca_checking_db, "BEGIN TRANSACTION;", NULL, NULL, &error)) {
+			return error;
+		}
+
+		if (sqlite3_exec (ca_checking_db, "ALTER TABLE certificates ADD COLUMN revocation_reason INTEGER DEFAULT NULL;",
+				  NULL, NULL, &error)) {
+			return error;
+		}
+
+		sql = sqlite3_mprintf ("UPDATE db_properties SET value=%d WHERE name='ca_db_version';", 13);
+		if (sqlite3_exec (ca_checking_db, sql, NULL, NULL, &error)){
+			return error;
+		}
+		sqlite3_free (sql);
+
+		if (sqlite3_exec (ca_checking_db, "COMMIT;", NULL, NULL, &error))
+			return error;
+
+	case 13:
 		/* Nothing must be done, as this is the current gnoMint db version */
 		break;
 	}
@@ -1893,7 +1914,7 @@ gchar * ca_file_remove_csr (guint64 id)
 
 }
 
-gchar * ca_file_revoke_crt (guint64 id)
+gchar * ca_file_revoke_crt (guint64 id, gint reason)
 {
 	gchar *sql = NULL;
 	gchar *error = NULL;
@@ -1901,9 +1922,14 @@ gchar * ca_file_revoke_crt (guint64 id)
 	if (sqlite3_exec (ca_db, "BEGIN TRANSACTION;", NULL, NULL, &error))
 		return error;
 
-	sql = sqlite3_mprintf ("UPDATE certificates SET revocation=%lld WHERE id = %"GNOMINT_GUINT64_FORMAT" ;",
-			       (long long) time(NULL),
-                               id);
+	if (crl_reason_is_valid (reason))
+		sql = sqlite3_mprintf ("UPDATE certificates SET revocation=%lld, revocation_reason=%d "
+				       "WHERE id = %"GNOMINT_GUINT64_FORMAT" ;",
+				       (long long) time(NULL), reason, id);
+	else
+		sql = sqlite3_mprintf ("UPDATE certificates SET revocation=%lld, revocation_reason=NULL "
+				       "WHERE id = %"GNOMINT_GUINT64_FORMAT" ;",
+				       (long long) time(NULL), id);
 	if (sqlite3_exec (ca_db, sql, NULL, NULL, &error))
 		return error;
 	sqlite3_free (sql);
@@ -1915,7 +1941,7 @@ gchar * ca_file_revoke_crt (guint64 id)
 
 }
 
-gchar * ca_file_revoke_crt_with_date (guint64 id, time_t date)
+gchar * ca_file_revoke_crt_with_date (guint64 id, time_t date, gint reason)
 {
 	gchar *sql = NULL;
 	gchar *error = NULL;
@@ -1923,8 +1949,14 @@ gchar * ca_file_revoke_crt_with_date (guint64 id, time_t date)
 	if (sqlite3_exec (ca_db, "BEGIN TRANSACTION;", NULL, NULL, &error))
 		return error;
 
-	sql = sqlite3_mprintf ("UPDATE certificates SET revocation=%lld WHERE id = %"GNOMINT_GUINT64_FORMAT" ;",
-			       (long long) date, id);
+	if (crl_reason_is_valid (reason))
+		sql = sqlite3_mprintf ("UPDATE certificates SET revocation=%lld, revocation_reason=%d "
+				       "WHERE id = %"GNOMINT_GUINT64_FORMAT" ;",
+				       (long long) date, reason, id);
+	else
+		sql = sqlite3_mprintf ("UPDATE certificates SET revocation=%lld, revocation_reason=NULL "
+				       "WHERE id = %"GNOMINT_GUINT64_FORMAT" ;",
+				       (long long) date, id);
 	if (sqlite3_exec (ca_db, sql, NULL, NULL, &error))
 		return error;
 	sqlite3_free (sql);
@@ -2061,6 +2093,9 @@ int __ca_file_get_revoked_certs_add_certificate (void *pArg, int argc, char **ar
         // Revocation time
         list = g_list_prepend (list, g_strdup(argv[1]));
 
+        // Revocation reason code (RFC 5280); NULL column -> CRL_REASON_NONE
+        list = g_list_prepend (list, g_strdup ((argc > 2 && argv[2]) ? argv[2] : "-1"));
+
         *p_list =  list;
 
         return 0;
@@ -2072,7 +2107,7 @@ GList * ca_file_get_revoked_certs (guint64 ca_id, gchar **error)
         gchar * error_str = NULL;
         gchar * sql = NULL;
 
-        sql = sqlite3_mprintf ("SELECT pem,revocation FROM certificates "
+        sql = sqlite3_mprintf ("SELECT pem,revocation,revocation_reason FROM certificates "
                                "WHERE parent_id=%"GNOMINT_GUINT64_FORMAT" AND revocation IS NOT NULL "
                                "AND (expired_already_in_crl=0 OR expiration > strftime('%%s','now')) ORDER BY id",
                                ca_id);
@@ -2108,8 +2143,11 @@ void __ca_file_mark_expired_and_revoked_certificates_as_already_shown_in_crl (gu
         while (cursor) {
                 certificate_pem = cursor->data;
                 cursor = g_list_next (cursor);
-                
+
                 revocation = g_ascii_strtoll ((const gchar *) cursor->data, NULL, 10);
+                cursor = g_list_next (cursor);
+
+                /* Third element per row is the reason code; not needed here. */
                 cursor = g_list_next (cursor);
 
                 sql = sqlite3_mprintf ("UPDATE certificates SET expired_already_in_crl=1, revocation=%lld "

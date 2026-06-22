@@ -6,7 +6,7 @@
 #include "ca_file.h"
 
 gint
-ca_bulk_revoke_ids (GSList *cert_ids, gchar **error_out)
+ca_bulk_revoke_ids (GSList *cert_ids, gint reason, gchar **error_out)
 {
 	gint count = 0;
 	if (error_out)
@@ -17,7 +17,7 @@ ca_bulk_revoke_ids (GSList *cert_ids, gchar **error_out)
 			continue;
 		if (! ca_file_check_if_is_cert_id (id))
 			continue;
-		gchar *err = ca_file_revoke_crt (id);
+		gchar *err = ca_file_revoke_crt (id, reason);
 		if (err) {
 			if (error_out && ! *error_out)
 				*error_out = err;

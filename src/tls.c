@@ -1996,33 +1996,35 @@ gchar * tls_generate_crl (GList * revoked_certs,
 
                 certificate_pem = cursor->data;
                 cursor = g_list_next (cursor);
-                
+
                 revocation = g_ascii_strtoll ((const gchar *) cursor->data, NULL, 10);
+                cursor = g_list_next (cursor);
+
+                /* Third element per row is the RFC 5280 reason code. GnuTLS has
+                 * no API to attach a reasonCode to a CRL entry, so the reason is
+                 * embedded afterwards by post-processing the signed DER (see
+                 * crl_asn1_embed_reasons). Here we just skip past it. */
                 cursor = g_list_next (cursor);
 
                 gnutls_x509_crt_init (&rcrt);
                 pem_datum.data = certificate_pem;
                 pem_datum.size = strlen((gchar *) certificate_pem);
-                
+
                 if (gnutls_x509_crt_import (rcrt, &pem_datum, GNUTLS_X509_FMT_PEM)) {
                         return NULL;
                 }
-                                        
+
                 if (gnutls_x509_crl_set_crt (crl, rcrt, revocation))
                         return NULL;
 
                 gnutls_x509_crt_deinit (rcrt);
         }
 
-        fprintf (stderr, "Number of certificates in CRL: %d\n", gnutls_x509_crl_get_crt_count (crl));
-        
         if (gnutls_x509_crl_set_version (crl, 2)) {
-		fprintf (stderr, "Error setting version\n");
                 return NULL;
 	}
 
         if (gnutls_x509_crl_set_this_update (crl, current_timestamp)) {
-		fprintf (stderr, "Error setting this update\n");
                 return NULL;
 	}
 
@@ -2031,8 +2033,26 @@ gchar * tls_generate_crl (GList * revoked_certs,
 	}
 
 	if (gnutls_x509_crl_set_next_update (crl, next_crl_timestamp)) {
-		fprintf (stderr, "Error setting next update\n");
 		return NULL;
+	}
+
+	/* RFC 5280 §5.2.3 CRLNumber: a monotonically increasing sequence number.
+	 * gnoMint's per-CA crl_version counter (1, 2, 3, …) serves exactly this
+	 * role. Encode it big-endian with no leading zero bytes. */
+	if (crl_version > 0) {
+		guchar nr[sizeof (gint)];
+		gint v = crl_version;
+		gint first, i;
+
+		for (i = sizeof (nr) - 1; i >= 0; i--) {
+			nr[i] = (guchar) (v & 0xff);
+			v >>= 8;
+		}
+		for (first = 0; first < (gint) sizeof (nr) - 1 && nr[first] == 0; first++)
+			;
+		if (gnutls_x509_crl_set_number (crl, nr + first, sizeof (nr) - first)) {
+			return NULL;
+		}
 	}
 
         gnutls_x509_crt_init (&ca_crt);
@@ -2041,7 +2061,6 @@ gchar * tls_generate_crl (GList * revoked_certs,
         pem_datum.size = strlen((gchar *)ca_pem);
         
         if (gnutls_x509_crt_import (ca_crt, &pem_datum, GNUTLS_X509_FMT_PEM)) {
-		fprintf (stderr, "Error importing ca_pem\n");
                 return NULL;
         }
 
@@ -2051,23 +2070,18 @@ gchar * tls_generate_crl (GList * revoked_certs,
         pem_datum.size = strlen((gchar *) ca_private_key);
 
         if (gnutls_x509_privkey_import (ca_pkey, &pem_datum, GNUTLS_X509_FMT_PEM)) {
-		fprintf (stderr, "Error importing ca privkey\n");
                 return NULL;
 	}
 
 	if (gnutls_privkey_init(& ca_privkey) < 0) {
-		fprintf(stderr, "Error when initializing privkey structure");
 	        return NULL;
 	}
 
 	if (gnutls_privkey_import_x509(ca_privkey, ca_pkey, 0) < 0) {
-	        fprintf(stderr, "Error when importing private key into privkey structure");
 		return NULL;
 	}
 
-	
         if (gnutls_x509_crl_privkey_sign (crl, ca_crt, ca_privkey, GNUTLS_DIG_SHA512, 0)) {
-		fprintf (stderr, "Error signing CRL: %d\n", gnutls_x509_crl_privkey_sign (crl, ca_crt, ca_privkey, GNUTLS_DIG_SHA512, 0));
                 return NULL;
         }
 
@@ -2080,7 +2094,6 @@ gchar * tls_generate_crl (GList * revoked_certs,
 
         result = g_new0 (gchar, result_size);
         if (gnutls_x509_crl_export (crl, GNUTLS_X509_FMT_PEM, result, &result_size)) {
-		fprintf (stderr, "Error exporting CRL pem\n");
                 return NULL;
 	}
         
