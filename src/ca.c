@@ -174,36 +174,121 @@ __ca_apply_fg_class (GtkWidget *widget, const gchar *fg)
     }
 }
 
-static void
-__ca_bulk_revoke_choose_cb (GObject *source, GAsyncResult *result, gpointer user_data)
-{
-    GSList *cert_ids = (GSList *) user_data;
-    int btn = gtk_alert_dialog_choose_finish (GTK_ALERT_DIALOG (source), result, NULL);
-    if (btn != 0) {
-        g_slist_free (cert_ids);
-        return;
-    }
+/* Modal revoke dialog with an RFC 5280 reason-code chooser, shared by the
+ * single-cert and bulk revoke handlers. GtkAlertDialog cannot host a
+ * dropdown, so this is a small hand-built GtkWindow. */
+typedef struct {
+    GSList      *ids;     /* GUINT_TO_POINTER cert ids; owned here */
+    GtkWindow   *win;
+    GtkDropDown *dd;
+    gint        *codes;   /* reason code parallel to the dropdown rows */
+} _CaRevokeDlg;
 
+static void
+__ca_revoke_dlg_on_destroy (GtkWidget *w G_GNUC_UNUSED, gpointer user_data)
+{
+    _CaRevokeDlg *d = user_data;
+    g_slist_free (d->ids);
+    g_free (d->codes);
+    g_free (d);
+}
+
+static void
+__ca_revoke_dlg_do (GtkButton *btn G_GNUC_UNUSED, gpointer user_data)
+{
+    _CaRevokeDlg *d = user_data;
+    guint sel = gtk_drop_down_get_selected (d->dd);
+    gint reason = (sel == GTK_INVALID_LIST_POSITION) ? CRL_REASON_NONE : d->codes[sel];
     gchar *err = NULL;
-    gint done = ca_bulk_revoke_ids (cert_ids, CRL_REASON_NONE, &err);
+    gint done = ca_bulk_revoke_ids (d->ids, reason, &err);
 
     if (err) {
         dialog_error (g_strdup_printf (
-            _("Bulk revoke completed with errors. First error: %s"), err));
+            _("Revocation completed with errors. First error: %s"), err));
         g_free (err);
+    } else if (done > 1) {
+        gchar *summary = g_strdup_printf (
+            ngettext ("%d certificate revoked.",
+                      "%d certificates revoked.", done), done);
+        GtkAlertDialog *alert = gtk_alert_dialog_new ("%s", summary);
+        g_free (summary);
+        gtk_alert_dialog_show (alert, dialog_get_main_window ());
+        g_object_unref (alert);
     }
 
-    g_slist_free (cert_ids);
-
-    gchar *summary = g_strdup_printf (
-        ngettext ("%d certificate revoked.",
-                  "%d certificates revoked.", done), done);
-    GtkAlertDialog *alert = gtk_alert_dialog_new ("%s", summary);
-    g_free (summary);
-    gtk_alert_dialog_show (alert, dialog_get_main_window ());
-    g_object_unref (alert);
-
+    gtk_window_destroy (d->win);   /* frees d via the destroy handler */
     dialog_refresh_list ();
+}
+
+static void
+__ca_revoke_dialog_show (GSList *cert_ids, const gchar *message)
+{
+    _CaRevokeDlg *d = g_new0 (_CaRevokeDlg, 1);
+    d->ids = cert_ids;
+
+    GtkWidget *win = gtk_window_new ();
+    d->win = GTK_WINDOW (win);
+    gtk_window_set_title (GTK_WINDOW (win), _("Revoke certificate"));
+    gtk_window_set_modal (GTK_WINDOW (win), TRUE);
+    gtk_window_set_transient_for (GTK_WINDOW (win), dialog_get_main_window ());
+    gtk_window_set_resizable (GTK_WINDOW (win), FALSE);
+
+    GtkWidget *box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
+    gtk_widget_set_margin_top (box, 18);
+    gtk_widget_set_margin_bottom (box, 18);
+    gtk_widget_set_margin_start (box, 18);
+    gtk_widget_set_margin_end (box, 18);
+    gtk_window_set_child (GTK_WINDOW (win), box);
+
+    GtkWidget *label = gtk_label_new (message);
+    gtk_label_set_wrap (GTK_LABEL (label), TRUE);
+    gtk_label_set_max_width_chars (GTK_LABEL (label), 60);
+    gtk_widget_set_halign (label, GTK_ALIGN_START);
+    gtk_box_append (GTK_BOX (box), label);
+
+    /* Reason chooser: index 0 is "no reason code" (CRL_REASON_NONE); the
+     * RFC 5280 reasons follow, skipping the discouraged "unspecified". */
+    const CrlReason *list = crl_reason_list ();
+    guint count = 1, i;
+    for (i = 0; list[i] != CRL_REASON_NONE; i++)
+        if (list[i] != CRL_REASON_UNSPECIFIED)
+            count++;
+    d->codes = g_new (gint, count);
+
+    GtkStringList *sl = gtk_string_list_new (NULL);
+    gtk_string_list_append (sl, _("Unspecified (no reason code)"));
+    d->codes[0] = CRL_REASON_NONE;
+    guint k = 1;
+    for (i = 0; list[i] != CRL_REASON_NONE; i++) {
+        if (list[i] == CRL_REASON_UNSPECIFIED)
+            continue;
+        gtk_string_list_append (sl, crl_reason_get_name (list[i]));
+        d->codes[k++] = list[i];
+    }
+
+    GtkWidget *rrow = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_box_append (GTK_BOX (rrow), gtk_label_new (_("Reason:")));
+    GtkWidget *dd = gtk_drop_down_new (G_LIST_MODEL (sl), NULL);
+    d->dd = GTK_DROP_DOWN (dd);
+    gtk_drop_down_set_selected (GTK_DROP_DOWN (dd), 0);
+    gtk_widget_set_hexpand (dd, TRUE);
+    gtk_box_append (GTK_BOX (rrow), dd);
+    gtk_box_append (GTK_BOX (box), rrow);
+
+    GtkWidget *brow = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_widget_set_halign (brow, GTK_ALIGN_END);
+    GtkWidget *cancel = gtk_button_new_with_label (_("Cancel"));
+    GtkWidget *revoke = gtk_button_new_with_label (_("Revoke"));
+    gtk_widget_add_css_class (revoke, "destructive-action");
+    gtk_box_append (GTK_BOX (brow), cancel);
+    gtk_box_append (GTK_BOX (brow), revoke);
+    gtk_box_append (GTK_BOX (box), brow);
+
+    g_signal_connect (win, "destroy", G_CALLBACK (__ca_revoke_dlg_on_destroy), d);
+    g_signal_connect_swapped (cancel, "clicked", G_CALLBACK (gtk_window_destroy), win);
+    g_signal_connect (revoke, "clicked", G_CALLBACK (__ca_revoke_dlg_do), d);
+
+    gtk_window_present (GTK_WINDOW (win));
 }
 
 static void
@@ -253,23 +338,6 @@ __ca_renew_choose_cb (GObject *source, GAsyncResult *result, gpointer user_data)
         return;
     cert_renewal_renew (cert_id, NULL,
                         __ca_renew_done_cb, NULL);
-}
-
-static void
-__ca_revoke_choose_cb (GObject *source, GAsyncResult *result, gpointer user_data)
-{
-    guint64 id = *(guint64 *) user_data;
-    g_free (user_data);
-    int btn = gtk_alert_dialog_choose_finish (GTK_ALERT_DIALOG (source), result, NULL);
-    if (btn != 0)
-        return;
-
-    gchar *errmsg = ca_file_revoke_crt (id, CRL_REASON_NONE);
-    if (errmsg) {
-        dialog_error (_(errmsg));
-    }
-
-    dialog_refresh_list ();
 }
 
 static void
@@ -1922,15 +1990,8 @@ ca_on_bulk_revoke_activate (gpointer sender G_GNUC_UNUSED,
 	      "use \"Delete selected CSRs\" for those."));
 	g_free (msg);
 
-	GtkAlertDialog *alert = gtk_alert_dialog_new ("%s", detail);
+	__ca_revoke_dialog_show (cert_ids, detail);
 	g_free (detail);
-	const char *buttons[] = { _("Yes"), _("No"), NULL };
-	gtk_alert_dialog_set_buttons (alert, buttons);
-	gtk_alert_dialog_set_cancel_button (alert, 1);
-	gtk_alert_dialog_set_default_button (alert, 1);
-	gtk_alert_dialog_choose (alert, dialog_get_main_window (), NULL,
-	    __ca_bulk_revoke_choose_cb, cert_ids);
-	g_object_unref (alert);
 }
 
 /* GUI handler: bulk-delete CSRs from the current selection. */
@@ -2317,17 +2378,9 @@ G_MODULE_EXPORT void ca_on_revoke_activate (gpointer sender, gpointer user_data)
 		    _("Revoking a certificate will include it in the next CRL, marking it as invalid. This way, any future use of the certificate will be denied (as long as the CRL is checked). \n\nMoreover, revoking a CA certificate can invalidate all the certificates generated with it, so all them should be regenerated with a new CA certificate."));
 	}
 
-	GtkAlertDialog *alert = gtk_alert_dialog_new ("%s", msg);
+	GSList *ids = g_slist_append (NULL, GUINT_TO_POINTER ((guint) id));
+	__ca_revoke_dialog_show (ids, msg);
 	g_free (msg);
-	const char *buttons[] = { _("Yes"), _("No"), NULL };
-	gtk_alert_dialog_set_buttons (alert, buttons);
-	gtk_alert_dialog_set_cancel_button (alert, 1);
-	gtk_alert_dialog_set_default_button (alert, 1);
-	guint64 *id_heap = g_new (guint64, 1);
-	*id_heap = id;
-	gtk_alert_dialog_choose (alert, dialog_get_main_window (), NULL,
-	    __ca_revoke_choose_cb, id_heap);
-	g_object_unref (alert);
 }
 
 

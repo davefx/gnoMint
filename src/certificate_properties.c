@@ -41,6 +41,7 @@
 #include "dialog.h"
 #include "gnomint_time.h"
 #include "ca_file.h"
+#include "crl.h"
 
 typedef struct
 {
@@ -137,6 +138,14 @@ static gboolean cp_have_expiration = FALSE;
 static gint64   cp_db_activation = 0;
 static gint64   cp_db_expiration = 0;
 
+/* Revocation state, also read from the database by
+ * certificate_properties_display(). cp_is_revoked is TRUE when the cert has a
+ * revocation date; cp_have_reason indicates a stored RFC 5280 reason code. */
+static gboolean cp_is_revoked = FALSE;
+static gint64   cp_revocation = 0;
+static gint     cp_revocation_reason = -1; /* CRL_REASON_NONE */
+static gboolean cp_have_reason = FALSE;
+
 /* Sets a validity-date label, appending a warning marker and explanatory
  * tooltip when the value may have overflowed the 32-bit time_t ceiling. */
 static void
@@ -193,6 +202,9 @@ void certificate_properties_display(guint64 cert_id, const char *certificate_pem
 	 * single-instance, so file-scope is sufficient to carry these. */
 	ca_file_get_stored_cert_dates (cert_id,
 	    &cp_db_activation, &cp_have_activation, &cp_db_expiration, &cp_have_expiration);
+
+	cp_is_revoked = ca_file_get_cert_revocation (cert_id, &cp_revocation,
+	    &cp_revocation_reason, &cp_have_reason);
 
 	__certificate_properties_populate (certificate_pem);
 	__certificate_details_populate (certificate_pem);
@@ -621,6 +633,28 @@ void __certificate_properties_fill_cert_validity (GnomintPropNode *parent, gnutl
 	}
 
 	g_object_unref(validity_node);
+
+	/* gnoMint-tracked revocation state (not part of the X.509 structure). */
+	if (cp_is_revoked) {
+		struct tm rtm;
+		gchar rev_str[64];
+		GnomintPropNode *rev_node = gnomint_prop_node_new(_("Revocation"), NULL);
+		g_list_store_append(gnomint_prop_node_get_children(parent), rev_node);
+
+		gnomint_gmtime (cp_revocation, &rtm);
+		strftime (rev_str, sizeof(rev_str), "%a %b %d %H:%M:%S %Y GMT", &rtm);
+		GnomintPropNode *rd_child = gnomint_prop_node_new(_("Revoked On"), rev_str);
+		g_list_store_append(gnomint_prop_node_get_children(rev_node), rd_child);
+		g_object_unref(rd_child);
+
+		GnomintPropNode *rr_child = gnomint_prop_node_new(_("Reason"),
+		    cp_have_reason ? crl_reason_get_name (cp_revocation_reason)
+		                   : _("Unspecified (no reason code)"));
+		g_list_store_append(gnomint_prop_node_get_children(rev_node), rr_child);
+		g_object_unref(rr_child);
+
+		g_object_unref(rev_node);
+	}
 }
 
 void __certificate_properties_fill_cert_subject (GnomintPropNode *parent, gnutls_x509_crt_t *certificate)

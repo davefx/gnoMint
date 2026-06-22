@@ -896,8 +896,26 @@ scenario_revoke_cert (void)
         goto out;
     }
 
+    /* The RFC 5280 reason passed to ca_file_revoke_crt (keyCompromise = 1)
+     * must round-trip through the revocation_reason column. */
+    {
+        gint64 rev_when = 0;
+        gint rev_reason = -1;
+        gboolean have_reason = FALSE;
+        if (! ca_file_get_cert_revocation (5, &rev_when, &rev_reason, &have_reason)) {
+            fail_test ("revoke-cert", "ca_file_get_cert_revocation reports cert 5 not revoked");
+            goto out;
+        }
+        if (! have_reason || rev_reason != 1) {
+            fail_test ("revoke-cert",
+                       "stored reason mismatch: have_reason=%d reason=%d (expected 1)",
+                       have_reason, rev_reason);
+            goto out;
+        }
+    }
+
     fprintf (stderr,
-             "    %d crit logs; revocation verified\n", crits);
+             "    %d crit logs; revocation + reason verified\n", crits);
     rc = (crits == 0) ? 0 : 1;
 
 out:
