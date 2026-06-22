@@ -1428,6 +1428,21 @@ int ca_cli_callback_showcert (int argc, char **argv)
 		printf (_("\t  (warning: this 32-bit build cannot tell a real post-2038 date "
 			  "from an overflow; this value may be inaccurate)\n"));
 
+	{
+		gint64 rev_time = 0;
+		gint rev_reason = CRL_REASON_NONE;
+		gboolean have_reason = FALSE;
+
+		if (ca_file_get_cert_revocation (cert_id, &rev_time, &rev_reason, &have_reason)) {
+			gnomint_gmtime (rev_time, &tim);
+			strftime (model_time_str, 100, _("%m/%d/%Y %H:%M GMT"), &tim);
+			printf (_("Revocation:\n"));
+			printf (_("\tRevoked on: %s\n"), model_time_str);
+			if (have_reason)
+				printf (_("\tReason: %s\n"), crl_reason_get_name (rev_reason));
+		}
+	}
+
 	printf (_("Fingerprints:\n"));
 	printf (_("\tSHA1 fingerprint: %s\n"), cert->sha1);
 	printf (_("\tMD5 fingerprint: %s\n"), cert->md5);

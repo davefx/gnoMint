@@ -3066,3 +3066,36 @@ gboolean ca_file_get_stored_cert_dates (guint64 cert_id,
 
 	return TRUE;
 }
+
+/* Fetch a certificate's revocation state. Returns TRUE if the cert is revoked
+ * (its revocation column is non-NULL), storing the revocation epoch in
+ * *revocation. *reason receives the stored RFC 5280 reason code when present
+ * (*have_reason set TRUE); a revoked-without-reason cert leaves *have_reason
+ * FALSE. Any out-param may be NULL. */
+gboolean ca_file_get_cert_revocation (guint64 cert_id,
+                                      gint64 *revocation,
+                                      gint *reason, gboolean *have_reason)
+{
+	gchar *s;
+
+	if (have_reason)
+		*have_reason = FALSE;
+
+	s = __ca_file_get_field_from_id (CA_FILE_ELEMENT_TYPE_CERT, cert_id, "revocation");
+	if (! s)
+		return FALSE;
+	if (revocation)
+		*revocation = g_ascii_strtoll (s, NULL, 10);
+	g_free (s);
+
+	s = __ca_file_get_field_from_id (CA_FILE_ELEMENT_TYPE_CERT, cert_id, "revocation_reason");
+	if (s) {
+		if (reason)
+			*reason = (gint) g_ascii_strtoll (s, NULL, 10);
+		if (have_reason)
+			*have_reason = TRUE;
+		g_free (s);
+	}
+
+	return TRUE;
+}

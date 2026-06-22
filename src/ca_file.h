@@ -132,6 +132,9 @@ gchar * ca_file_get_chain_pem_from_id (guint64 cert_id);
 gboolean ca_file_get_stored_cert_dates (guint64 cert_id,
                                         gint64 *activation, gboolean *have_activation,
                                         gint64 *expiration, gboolean *have_expiration);
+gboolean ca_file_get_cert_revocation (guint64 cert_id,
+                                      gint64 *revocation,
+                                      gint *reason, gboolean *have_reason);
 gchar * ca_file_get_pkey_field_from_id (CaFileElementType type, guint64 db_id);
 gboolean ca_file_get_pkey_in_db_from_id (CaFileElementType type, guint64 db_id);
 
