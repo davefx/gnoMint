@@ -47,6 +47,8 @@ gnomint_SOURCES = \
 	preferences-gui.c \
 	preferences-window.c \
 	crl.c \
+	crl_asn1.c \
+	crl_asn1.h \
 	uint160.c \
 	import.c \
 	export.c \
@@ -98,6 +100,8 @@ gnomint_cli_SOURCES = \
 	cert_renewal.c \
 	cert_diff.c \
 	crl.c \
+	crl_asn1.c \
+	crl_asn1.h \
         csr_creation.c \
         import.c \
 	new_cert.c \
@@ -147,6 +151,7 @@ EXTRA_DIST = \
 	preferences-gui.h \
 	preferences-window.h \
 	crl.h \
+	crl_asn1.h \
 	uint160.h \
 	import.h \
 	ca-cli.h \

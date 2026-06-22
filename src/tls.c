@@ -32,6 +32,8 @@
 #include "uint160.h"
 #include "time64_check.h"
 #include "tls.h"
+#include "crl.h"
+#include "crl_asn1.h"
 #include <gnutls/crypto.h>   /* gnutls_rnd() for random serial numbers */
 
 void tls_init ()
@@ -1985,8 +1987,12 @@ gchar * tls_generate_crl (GList * revoked_certs,
         GList *cursor = NULL;
 
         gchar *result = NULL;
-        size_t result_size = 0;
-        
+
+        /* Serial->reason map collected while iterating, used afterwards to
+         * splice RFC 5280 reasonCode extensions into the signed CRL. */
+        GArray *reason_entries = g_array_new (FALSE, FALSE, sizeof (CrlReasonEntry));
+        guint ri;
+
         gnutls_x509_crl_init (&crl);
         
         cursor = g_list_first (revoked_certs);
@@ -2001,9 +2007,10 @@ gchar * tls_generate_crl (GList * revoked_certs,
                 cursor = g_list_next (cursor);
 
                 /* Third element per row is the RFC 5280 reason code. GnuTLS has
-                 * no API to attach a reasonCode to a CRL entry, so the reason is
-                 * embedded afterwards by post-processing the signed DER (see
-                 * crl_asn1_embed_reasons). Here we just skip past it. */
+                 * no API to attach a reasonCode to a CRL entry, so it is embedded
+                 * afterwards by post-processing the signed DER. Here we record
+                 * (serial -> reason) for the certs that carry a real reason. */
+                gint reason = (gint) g_ascii_strtoll ((const gchar *) cursor->data, NULL, 10);
                 cursor = g_list_next (cursor);
 
                 gnutls_x509_crt_init (&rcrt);
@@ -2016,6 +2023,20 @@ gchar * tls_generate_crl (GList * revoked_certs,
 
                 if (gnutls_x509_crl_set_crt (crl, rcrt, revocation))
                         return NULL;
+
+                if (crl_reason_is_valid (reason)) {
+                        CrlReasonEntry ent;
+                        guchar serial[128];
+                        size_t serial_size = sizeof (serial);
+
+                        if (gnutls_x509_crt_get_serial (rcrt, serial, &serial_size) == 0) {
+                                ent.serial = g_malloc (serial_size);
+                                memcpy (ent.serial, serial, serial_size);
+                                ent.serial_len = serial_size;
+                                ent.reason = reason;
+                                g_array_append_val (reason_entries, ent);
+                        }
+                }
 
                 gnutls_x509_crt_deinit (rcrt);
         }
@@ -2085,18 +2106,58 @@ gchar * tls_generate_crl (GList * revoked_certs,
                 return NULL;
         }
 
+        /* Export the signed CRL to DER, splice in RFC 5280 reasonCode CRL-entry
+         * extensions (which GnuTLS cannot emit) and re-sign, then PEM-encode.
+         * With no reasons recorded this is a faithful pass-through.
+         *
+         * ca_privkey was imported from ca_pkey with flags=0, i.e. it only
+         * references ca_pkey — so ca_pkey must stay alive until the re-signing
+         * inside crl_asn1_embed_reasons() is done. */
+        {
+                size_t der_size = 0;
+                guchar *der = NULL;
+                guchar *final_der = NULL;
+                gsize final_len = 0;
+                gnutls_sign_algorithm_t sign_algo;
+                gnutls_datum_t der_datum, pem_out = { NULL, 0 };
+
+                gnutls_x509_crl_export (crl, GNUTLS_X509_FMT_DER, NULL, &der_size);
+                der = g_malloc (der_size);
+                if (gnutls_x509_crl_export (crl, GNUTLS_X509_FMT_DER, der, &der_size)) {
+                        g_free (der);
+                        goto crl_cleanup;
+                }
+
+                sign_algo = gnutls_x509_crl_get_signature_algorithm (crl);
+
+                if (! crl_asn1_embed_reasons (der, der_size,
+                                              (CrlReasonEntry *) reason_entries->data,
+                                              reason_entries->len,
+                                              ca_privkey, sign_algo,
+                                              &final_der, &final_len)) {
+                        g_free (der);
+                        goto crl_cleanup;
+                }
+                g_free (der);
+
+                der_datum.data = final_der;
+                der_datum.size = final_len;
+                if (gnutls_pem_base64_encode2 ("X509 CRL", &der_datum, &pem_out) == 0)
+                        result = g_strndup ((const gchar *) pem_out.data, pem_out.size);
+
+                gnutls_free (pem_out.data);
+                g_free (final_der);
+        }
+
+crl_cleanup:
+        gnutls_privkey_deinit (ca_privkey);
         gnutls_x509_privkey_deinit (ca_pkey);
         gnutls_x509_crt_deinit (ca_crt);
 
-        result = g_new0 (gchar, 0);
-        gnutls_x509_crl_export (crl, GNUTLS_X509_FMT_PEM, result, &result_size);
-        g_free (result);
+        for (ri = 0; ri < reason_entries->len; ri++)
+                g_free (g_array_index (reason_entries, CrlReasonEntry, ri).serial);
+        g_array_free (reason_entries, TRUE);
 
-        result = g_new0 (gchar, result_size);
-        if (gnutls_x509_crl_export (crl, GNUTLS_X509_FMT_PEM, result, &result_size)) {
-                return NULL;
-	}
-        
         return result;
 }
 

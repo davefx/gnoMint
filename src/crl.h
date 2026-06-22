@@ -58,6 +58,7 @@ gint crl_reason_parse (const gchar *str);
 const CrlReason *crl_reason_list (void);
 
 #ifndef GNOMINTCLI
+#include <gtk/gtk.h>
 void crl_window_display (void);
 void crl_cancel_clicked_cb (GtkButton *button, gpointer userdata);
 void crl_ok_clicked_cb (GtkButton *button, gpointer userdata);
