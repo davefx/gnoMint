@@ -34,6 +34,7 @@
 #include "tls.h"
 #include "crl.h"
 #include "crl_asn1.h"
+#include <gnutls/ocsp.h>   /* gnutls_x509_crl_reason_t (GNUTLS_X509_CRLREASON_*) */
 #include <gnutls/crypto.h>   /* gnutls_rnd() for random serial numbers */
 
 void tls_init ()
@@ -2006,10 +2007,7 @@ gchar * tls_generate_crl (GList * revoked_certs,
                 revocation = g_ascii_strtoll ((const gchar *) cursor->data, NULL, 10);
                 cursor = g_list_next (cursor);
 
-                /* Third element per row is the RFC 5280 reason code. GnuTLS has
-                 * no API to attach a reasonCode to a CRL entry, so it is embedded
-                 * afterwards by post-processing the signed DER. Here we record
-                 * (serial -> reason) for the certs that carry a real reason. */
+                /* Third element per row is the RFC 5280 reason code. */
                 gint reason = (gint) g_ascii_strtoll ((const gchar *) cursor->data, NULL, 10);
                 cursor = g_list_next (cursor);
 
@@ -2021,6 +2019,31 @@ gchar * tls_generate_crl (GList * revoked_certs,
                         return NULL;
                 }
 
+#ifdef HAVE_GNUTLS_X509_CRL_SET_CRT_SERIAL2
+                /* Native path (GnuTLS >= 3.8.14): the reasonCode is written as
+                 * the entry is added, so no post-processing is needed. A real
+                 * reason maps directly (gnoMint's CrlReason values are the RFC
+                 * 5280 codes); CRL_REASON_NONE -> UNSPECIFIED (no extension). */
+                {
+                        guchar serial[128];
+                        size_t serial_size = sizeof (serial);
+                        unsigned int greason =
+                                crl_reason_is_valid (reason)
+                                        ? (unsigned int) reason
+                                        : GNUTLS_X509_CRLREASON_UNSPECIFIED;
+
+                        if (gnutls_x509_crt_get_serial (rcrt, serial, &serial_size) == 0) {
+                                if (gnutls_x509_crl_set_crt_serial2 (crl, serial, serial_size,
+                                                                     revocation, greason))
+                                        return NULL;
+                        } else if (gnutls_x509_crl_set_crt (crl, rcrt, revocation)) {
+                                return NULL;
+                        }
+                }
+#else
+                /* Fallback: GnuTLS has no API to attach a reasonCode to a CRL
+                 * entry, so add the bare entry now and record (serial -> reason)
+                 * to splice the reasonCode into the signed DER afterwards. */
                 if (gnutls_x509_crl_set_crt (crl, rcrt, revocation))
                         return NULL;
 
@@ -2037,6 +2060,7 @@ gchar * tls_generate_crl (GList * revoked_certs,
                                 g_array_append_val (reason_entries, ent);
                         }
                 }
+#endif
 
                 gnutls_x509_crt_deinit (rcrt);
         }

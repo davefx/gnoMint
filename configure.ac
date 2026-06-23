@@ -189,6 +189,18 @@ else
 	AC_MSG_RESULT([no])
 fi
 
+dnl Detect the native CRL-entry reasonCode API (gnutls_x509_crl_set_crt_serial2,
+dnl GnuTLS >= 3.8.14). When present, gnoMint records revocation reason codes
+dnl through it directly; otherwise it falls back to embedding the reasonCode
+dnl extension with libtasn1 (src/crl_asn1.c).
+gnomint_save_CFLAGS="$CFLAGS"
+gnomint_save_LIBS="$LIBS"
+CFLAGS="$CFLAGS $GNOMINT_CFLAGS"
+LIBS="$LIBS $GNOMINT_LIBS"
+AC_CHECK_FUNCS([gnutls_x509_crl_set_crt_serial2])
+CFLAGS="$gnomint_save_CFLAGS"
+LIBS="$gnomint_save_LIBS"
+
 dnl Check iso-codes
 dnl (just a chek for packagers, it is required for l10n at runtime)
 PKG_CHECK_EXISTS([iso-codes >= $ISO_CODES_REQUIRED],
