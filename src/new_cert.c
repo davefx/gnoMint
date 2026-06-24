@@ -48,6 +48,7 @@ static GtkSingleSelection *new_cert_ca_selection = NULL;
 static GListStore *new_cert_ca_root_store = NULL;
 #ifndef GNOMINTCLI
 GtkWidget *new_cert_san_manager = NULL;  /* SAN editor for issue #40 */
+GtkWidget *new_cert_ian_manager = NULL;  /* Issuer Alt Name editor */
 #endif
 
 static void
@@ -129,6 +130,25 @@ void new_cert_window_display(const guint64 csr_id, const gchar *csr_pem, const g
 			if (csr_info->subject_alt_name && csr_info->subject_alt_name[0])
 				san_manager_set_string (new_cert_san_manager,
 				                        csr_info->subject_alt_name);
+		}
+	}
+
+	/* Issuer Alternative Name editor (RFC 5280 4.2.1.7). Lives on the
+	 * certificate-properties page; pre-filled from the chosen CA's SAN in
+	 * on_new_cert_next2_clicked() and read back at commit time. */
+	{
+		GtkBuilder *ian_builder = gtk_builder_new ();
+		gchar *ian_ui = g_build_filename (PACKAGE_DATA_DIR, "gnomint",
+		                                   "san_manager_widget.ui", NULL);
+		gtk_builder_add_from_file (ian_builder, ian_ui, NULL);
+		g_free (ian_ui);
+		new_cert_ian_manager = san_manager_create (ian_builder,
+		                                            "san_manager_vbox");
+		if (new_cert_ian_manager) {
+			GtkWidget *box = GTK_WIDGET (gtk_builder_get_object (
+			    new_cert_window_gtkb, "ian_alignment"));
+			gtk_box_append (GTK_BOX (box), new_cert_ian_manager);
+			gtk_widget_set_visible (new_cert_ian_manager, TRUE);
 		}
 	}
 #endif
@@ -223,6 +243,19 @@ G_MODULE_EXPORT void on_new_cert_next2_clicked (GtkButton *button,
         }
         
 
+
+        /* Pre-fill the Issuer Alternative Name editor with the chosen CA's
+         * Subject Alternative Names (the auto-derive default). Only do so
+         * while it is still empty, so re-visiting the CA page does not discard
+         * the operator's edits. */
+        if (new_cert_ian_manager) {
+                gchar *current = san_manager_get_string (new_cert_ian_manager);
+                if ((! current || ! current[0]) &&
+                    tls_ca_cert->subject_alt_name && tls_ca_cert->subject_alt_name[0])
+                        san_manager_set_string (new_cert_ian_manager,
+                                                tls_ca_cert->subject_alt_name);
+                g_free (current);
+        }
 
         tls_cert_free (tls_ca_cert);
 
@@ -629,8 +662,21 @@ G_MODULE_EXPORT void on_new_cert_commit_clicked (GtkButton *widg,
 	} else {
 		cert_creation_data->subject_alt_name = NULL;
 	}
+
+	/* Issuer Alternative Name editor: read the (CA-prefilled, possibly
+	 * edited) value back. Unlike SAN, an empty string is kept as-is rather
+	 * than normalised to NULL: the editor was pre-filled with the CA's SAN,
+	 * so an empty value means the operator deliberately cleared it ("no
+	 * IAN"). NULL (only when the widget is absent) means auto-derive. */
+	if (new_cert_ian_manager) {
+		gchar *edited_ian = san_manager_get_string (new_cert_ian_manager);
+		cert_creation_data->issuer_alt_name = edited_ian ? edited_ian : g_strdup ("");
+	} else {
+		cert_creation_data->issuer_alt_name = NULL;
+	}
 #else
 	cert_creation_data->subject_alt_name = NULL;
+	cert_creation_data->issuer_alt_name = NULL;
 #endif
 
 	widget = G_OBJECT(gtk_builder_get_object (new_cert_window_gtkb, "new_cert_window"));
