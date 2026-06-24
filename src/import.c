@@ -285,7 +285,10 @@ gint __import_cert (gnutls_x509_crt_t *cert, gchar **cert_dn, guint64 *id)
 		aux = NULL;
 	}
 	
-	error_msg = ca_file_insert_imported_cert (is_ca, serial, pem_cert, id);
+	/* Capture the new row id even when the caller does not want it, so the
+	 * CSR-key adoption below can target this certificate. */
+	guint64 local_id = 0;
+	error_msg = ca_file_insert_imported_cert (is_ca, serial, pem_cert, id ? id : &local_id);
 
 	/* On a 32-bit-time_t build, GnuTLS's getter caps an imported certificate's
 	 * notAfter at 2038, and that capped value is what gets stored — we cannot
@@ -300,6 +303,23 @@ gint __import_cert (gnutls_x509_crt_t *cert, gchar **cert_dn, guint64 *id)
 				       "has been capped and may be inaccurate. The certificate "
 				       "itself is unchanged; open it on a 64-bit system to see the "
 				       "exact date."));
+	}
+
+	/* If this certificate is the signed form of a certificate request that
+	 * gnoMint still holds (same key pair, same subject), attach the request's
+	 * private key so the imported certificate is immediately usable. The key
+	 * is already present in this database (it belongs to the request), so this
+	 * is a safe, non-destructive link: the request is left untouched and the
+	 * user is told it happened. */
+	{
+		guint64 imported_id = id ? *id : local_id;
+		if (! error_msg && imported_id &&
+		    ca_file_adopt_csr_key_for_cert (imported_id, TRUE, NULL)) {
+			dialog_info (_("This certificate matched a pending certificate request "
+				       "in this database. The request's private key has been "
+				       "attached to the imported certificate, which is now ready "
+				       "to use."));
+		}
 	}
 
 	if (pem_cert)

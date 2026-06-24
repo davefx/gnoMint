@@ -71,6 +71,8 @@ gchar * ca_file_insert_csr (gchar *pem_private_key,
                             guint64 *id);
 gchar * ca_file_insert_imported_privkey (const gchar *privkey_pem);
 
+gboolean ca_file_adopt_csr_key_for_cert (guint64 cert_id, gboolean commit, guint64 *matched_csr_id);
+
 gchar * ca_file_remove_csr (guint64 id);
 gchar * ca_file_revoke_crt (guint64 id);
 gchar * ca_file_revoke_crt_with_date (guint64 id, time_t date);
