@@ -1356,7 +1356,9 @@ int ca_cli_callback_showcert (int argc, char **argv)
 	printf (_("Issuer:\n"));
 	printf (_("\tDistinguished Name: %s\n"), (cert->i_dn ? cert->i_dn : _("None.")));
 	printf (_("\tUnique ID: %s\n"), (cert->issuer_key_id ? cert->issuer_key_id : _("None.")));
-	
+	if (cert->issuer_alt_name && cert->issuer_alt_name[0])
+		printf (_("\tIssuer Alternative Names: %s\n"), cert->issuer_alt_name);
+
 	printf (_("Validity:\n"));
 	gnomint_gmtime (cert->activation_time, &tim);
 	strftime (model_time_str, 100, _("%m/%d/%Y %H:%M GMT"), &tim);

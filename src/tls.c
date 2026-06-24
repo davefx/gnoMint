@@ -113,6 +113,74 @@ static gint tls_add_san_to_cert (gnutls_x509_crt_t crt, const gchar *san_string)
 	return 0;
 }
 
+/* Helper function to parse and add Issuer Alternative Names (RFC 5280 4.2.1.7)
+ * to a certificate. Same string format as the Subject Alternative Name helper
+ * ("DNS:example.com,IP:192.168.1.1,EMAIL:admin@example.com,URI:...").
+ * Returns 0 on success, -1 on error.
+ */
+static gint tls_add_ian_to_cert (gnutls_x509_crt_t crt, const gchar *ian_string)
+{
+	if (!ian_string || !ian_string[0])
+		return 0;
+
+	gchar **ian_entries = g_strsplit(ian_string, ",", -1);
+	gint i, result = 0;
+
+	for (i = 0; ian_entries[i] != NULL; i++) {
+		gchar *entry = g_strstrip(ian_entries[i]);
+		if (!entry || !entry[0])
+			continue;
+
+		gchar **parts = g_strsplit(entry, ":", 2);
+		if (!parts[0] || !parts[1]) {
+			g_strfreev(parts);
+			continue;
+		}
+
+		gchar *type = g_strstrip(parts[0]);
+		gchar *value = g_strstrip(parts[1]);
+
+		if (g_ascii_strcasecmp(type, "DNS") == 0) {
+			result = gnutls_x509_crt_set_issuer_alt_name(crt, GNUTLS_SAN_DNSNAME,
+			                                              value, strlen(value),
+			                                              GNUTLS_FSAN_APPEND);
+		} else if (g_ascii_strcasecmp(type, "IP") == 0) {
+			struct in_addr ipv4_addr;
+			struct in6_addr ipv6_addr;
+
+			if (inet_pton(AF_INET, value, &ipv4_addr) == 1) {
+				result = gnutls_x509_crt_set_issuer_alt_name(crt, GNUTLS_SAN_IPADDRESS,
+				                                              &ipv4_addr, sizeof(ipv4_addr),
+				                                              GNUTLS_FSAN_APPEND);
+			} else if (inet_pton(AF_INET6, value, &ipv6_addr) == 1) {
+				result = gnutls_x509_crt_set_issuer_alt_name(crt, GNUTLS_SAN_IPADDRESS,
+				                                              &ipv6_addr, sizeof(ipv6_addr),
+				                                              GNUTLS_FSAN_APPEND);
+			} else {
+				result = -1;
+			}
+		} else if (g_ascii_strcasecmp(type, "EMAIL") == 0 || g_ascii_strcasecmp(type, "RFC822") == 0) {
+			result = gnutls_x509_crt_set_issuer_alt_name(crt, GNUTLS_SAN_RFC822NAME,
+			                                              value, strlen(value),
+			                                              GNUTLS_FSAN_APPEND);
+		} else if (g_ascii_strcasecmp(type, "URI") == 0) {
+			result = gnutls_x509_crt_set_issuer_alt_name(crt, GNUTLS_SAN_URI,
+			                                              value, strlen(value),
+			                                              GNUTLS_FSAN_APPEND);
+		}
+
+		g_strfreev(parts);
+
+		if (result < 0) {
+			g_strfreev(ian_entries);
+			return -1;
+		}
+	}
+
+	g_strfreev(ian_entries);
+	return 0;
+}
+
 /* Helper function to parse and add Subject Alternative Names to a CSR
  * san_string format: "DNS:example.com,DNS:*.example.com,IP:192.168.1.1,EMAIL:admin@example.com"
  * Returns 0 on success, -1 on error
@@ -1190,7 +1258,53 @@ gchar * tls_generate_certificate (TlsCertCreationData * creation_data,
 		// SANs from CSR are best-effort; if none copied, that's OK
 		(void)san_error; // Suppress unused variable warning
 	}
-		
+
+	// Add Issuer Alternative Names (RFC 5280 4.2.1.7).
+	// A non-NULL issuer_alt_name is used verbatim (empty string => no IAN);
+	// NULL means auto-derive from the issuing CA's Subject Alternative Names.
+	if (creation_data->issuer_alt_name) {
+		if (creation_data->issuer_alt_name[0] &&
+		    tls_add_ian_to_cert(crt, creation_data->issuer_alt_name) < 0) {
+			gnutls_x509_crq_deinit (csr);
+			gnutls_x509_crt_deinit (crt);
+			gnutls_x509_crt_deinit (ca_crt);
+			gnutls_x509_privkey_deinit (ca_pkey);
+			return g_strdup_printf(_("Error when setting Issuer Alternative Name extension"));
+		}
+	} else {
+		// Auto-derive: copy each of the issuing CA's SANs as an IAN of the
+		// same type, mirroring the CSR-SAN copy loop above.
+		gint ian_idx = 0;
+
+		while (1) {
+			size_t ian_size = 0;
+			gint result = gnutls_x509_crt_get_subject_alt_name(ca_crt, ian_idx, NULL, &ian_size, NULL);
+
+			if (result == GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE || result == GNUTLS_E_UNKNOWN_ALGORITHM)
+				break;
+			if (result < 0 && result != GNUTLS_E_SHORT_MEMORY_BUFFER)
+				break;
+
+			gchar *ian_buffer = g_new0(gchar, ian_size + 1);
+			size_t actual_size = ian_size;
+			result = gnutls_x509_crt_get_subject_alt_name(ca_crt, ian_idx, ian_buffer, &actual_size, NULL);
+
+			if (result < 0) {
+				g_free(ian_buffer);
+				break;
+			}
+
+			// result holds the SAN type; set it as the issuer alt name.
+			if (gnutls_x509_crt_set_issuer_alt_name(crt, result, ian_buffer, actual_size, GNUTLS_FSAN_APPEND) < 0) {
+				g_free(ian_buffer);
+				break;
+			}
+
+			g_free(ian_buffer);
+			ian_idx++;
+		}
+	}
+
 
 	{
 		int ca_pk = gnutls_x509_privkey_get_pk_algorithm (ca_pkey);
@@ -1268,6 +1382,83 @@ gboolean tls_cert_pem_get_validity (const gchar *pem_certificate,
 
 	gnutls_x509_crt_deinit (cert);
 	return TRUE;
+}
+
+/* GnuTLS getter shape shared by gnutls_x509_crt_get_subject_alt_name and
+ * gnutls_x509_crt_get_issuer_alt_name. */
+typedef int (*TlsAltNameGetter)(gnutls_x509_crt_t, unsigned int, void *,
+                                size_t *, unsigned int *);
+
+/* Build a human-readable "DNS:x, IP:y, EMAIL:z, URI:w" string from a
+ * certificate's subject or issuer alternative names (selected by get_fn).
+ * Returns a newly-allocated string (caller frees) or NULL when there are
+ * none. */
+static gchar *__tls_alt_names_to_string (gnutls_x509_crt_t cert,
+                                         TlsAltNameGetter get_fn)
+{
+	GString *out = g_string_new(NULL);
+	gboolean first = TRUE;
+	int idx = 0;
+
+	while (1) {
+		size_t size = 0;
+		unsigned int critical = 0;
+		int result = get_fn(cert, idx, NULL, &size, &critical);
+
+		if (result == GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE)
+			break;
+		if (result < 0 && result != GNUTLS_E_SHORT_MEMORY_BUFFER)
+			break;
+
+		gchar *buf = g_new0(gchar, size + 1);
+		size_t actual_size = size;
+		result = get_fn(cert, idx, buf, &actual_size, &critical);
+
+		if (result >= 0) {
+			if (!first)
+				g_string_append(out, ", ");
+			first = FALSE;
+
+			switch (result) {
+			case GNUTLS_SAN_DNSNAME:
+				g_string_append_printf(out, "DNS:%s", buf);
+				break;
+			case GNUTLS_SAN_RFC822NAME:
+				g_string_append_printf(out, "EMAIL:%s", buf);
+				break;
+			case GNUTLS_SAN_URI:
+				g_string_append_printf(out, "URI:%s", buf);
+				break;
+			case GNUTLS_SAN_IPADDRESS:
+				if (actual_size == 4) {
+					g_string_append_printf(out, "IP:%d.%d.%d.%d",
+						(unsigned char)buf[0], (unsigned char)buf[1],
+						(unsigned char)buf[2], (unsigned char)buf[3]);
+				} else if (actual_size == 16) {
+					gchar ip_str[INET6_ADDRSTRLEN];
+					if (inet_ntop(AF_INET6, buf, ip_str, sizeof(ip_str))) {
+						g_string_append_printf(out, "IP:%s", ip_str);
+					} else {
+						g_string_append(out, "IP:");
+						for (int j = 0; j < 16; j += 2) {
+							if (j > 0) g_string_append(out, ":");
+							g_string_append_printf(out, "%02x%02x",
+								(unsigned char)buf[j], (unsigned char)buf[j+1]);
+						}
+					}
+				}
+				break;
+			}
+		}
+
+		g_free(buf);
+		idx++;
+	}
+
+	if (out->len > 0)
+		return g_string_free(out, FALSE);
+	g_string_free(out, TRUE);
+	return NULL;
 }
 
 TlsCert * tls_parse_cert_pem (const char * pem_certificate)
@@ -1591,82 +1782,9 @@ TlsCert * tls_parse_cert_pem (const char * pem_certificate)
         g_free (uaux);
         uaux = NULL;
 
-	// Extract Subject Alternative Names
-	{
-		GString *san_string = g_string_new(NULL);
-		gboolean first = TRUE;
-		int san_idx = 0;
-		
-		while (1) {
-			// First, query the size needed
-			size_t san_size = 0;
-			unsigned int critical = 0;
-			int result = gnutls_x509_crt_get_subject_alt_name(*cert, san_idx, NULL, &san_size, &critical);
-			
-			if (result == GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE)
-				break;
-			if (result < 0 && result != GNUTLS_E_SHORT_MEMORY_BUFFER)
-				break;
-			
-			// Allocate buffer for the SAN (with null terminator for safety)
-			gchar *san_buffer = g_new0(gchar, san_size + 1);
-			size_t actual_size = san_size;
-			result = gnutls_x509_crt_get_subject_alt_name(*cert, san_idx, san_buffer, &actual_size, &critical);
-			
-			// The result contains the SAN type when successful (>= 0)
-			if (result >= 0) {
-				if (!first)
-					g_string_append(san_string, ", ");
-				first = FALSE;
-				
-				// result is the SAN type
-				switch (result) {
-				case GNUTLS_SAN_DNSNAME:
-					g_string_append_printf(san_string, "DNS:%s", san_buffer);
-					break;
-				case GNUTLS_SAN_RFC822NAME:
-					g_string_append_printf(san_string, "EMAIL:%s", san_buffer);
-					break;
-				case GNUTLS_SAN_URI:
-					g_string_append_printf(san_string, "URI:%s", san_buffer);
-					break;
-				case GNUTLS_SAN_IPADDRESS:
-					// Convert binary IP to readable format
-					if (actual_size == 4) {
-						// IPv4
-						g_string_append_printf(san_string, "IP:%d.%d.%d.%d",
-							(unsigned char)san_buffer[0], (unsigned char)san_buffer[1],
-							(unsigned char)san_buffer[2], (unsigned char)san_buffer[3]);
-					} else if (actual_size == 16) {
-						// IPv6
-						gchar ip_str[INET6_ADDRSTRLEN];
-						if (inet_ntop(AF_INET6, san_buffer, ip_str, sizeof(ip_str))) {
-							g_string_append_printf(san_string, "IP:%s", ip_str);
-						} else {
-							// Fallback to hex if conversion fails
-							g_string_append(san_string, "IP:");
-							for (int j = 0; j < 16; j += 2) {
-								if (j > 0) g_string_append(san_string, ":");
-								g_string_append_printf(san_string, "%02x%02x",
-									(unsigned char)san_buffer[j], (unsigned char)san_buffer[j+1]);
-							}
-						}
-					}
-					break;
-				}
-			}
-			
-			g_free(san_buffer);
-			san_idx++;
-		}
-		
-		if (san_string->len > 0) {
-			res->subject_alt_name = g_string_free(san_string, FALSE);
-		} else {
-			g_string_free(san_string, TRUE);
-			res->subject_alt_name = NULL;
-		}
-	}
+	// Extract Subject and Issuer Alternative Names (human-readable strings).
+	res->subject_alt_name = __tls_alt_names_to_string(*cert, gnutls_x509_crt_get_subject_alt_name);
+	res->issuer_alt_name  = __tls_alt_names_to_string(*cert, gnutls_x509_crt_get_issuer_alt_name);
 
 	gnutls_x509_crt_deinit (*cert);
 	g_free (cert);
@@ -1728,6 +1846,7 @@ void tls_cert_free (TlsCert *tlscert)
 	g_free (tlscert->key_id);
         g_free (tlscert->crl_distribution_point);
 	g_free (tlscert->subject_alt_name);
+	g_free (tlscert->issuer_alt_name);
 
 	g_free (tlscert);
 }
