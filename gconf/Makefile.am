@@ -1,4 +1,4 @@
-gsettings_SCHEMAS = org.gnome.gnomint.gschema.xml
+gsettings_SCHEMAS = io.github.davefx.gnoMint.gschema.xml
 
 @GSETTINGS_RULES@
 

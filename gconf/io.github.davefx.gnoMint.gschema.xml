@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.gnomint" path="/org/gnome/gnomint/">
+  <schema id="io.github.davefx.gnoMint" path="/io/github/davefx/gnoMint/">
     
     <key name="size" type="s">
       <default>'(500,400)'</default>

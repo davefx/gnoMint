@@ -1,3 +1,17 @@
+* Version 1.7.0 (unreleased)
+
+Application ID change.
+
+- PACKAGING: The application ID has been changed from "org.gnome.gnomint"
+  to "io.github.davefx.gnoMint". gnoMint is not part of the GNOME project,
+  so the org.gnome.* namespace was incorrect and is reserved on Flathub;
+  the new ID is the reverse-DNS of the project's GitHub home. The desktop
+  file, AppStream metainfo, MIME package, icons and GSettings schema are
+  all renamed accordingly. As a result, any preferences saved under the
+  old GSettings schema are reset to their defaults on first run of this
+  version (only the brief 1.6.8 series used the org.gnome ID).
+
+
 * Version 1.6.8 "Tempered Anvil" (2026.06.20)
 
 Flatpak packaging.

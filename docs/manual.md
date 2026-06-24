@@ -450,11 +450,11 @@ will reject the second writer).
 - **Show expired** — same as the View-menu toggle, persisted.
 
 All preferences live in GSettings under the
-`org.gnome.gnomint` schema, so `gsettings` works too:
+`io.github.davefx.gnoMint` schema, so `gsettings` works too:
 
 ```bash
-gsettings list-keys org.gnome.gnomint
-gsettings set org.gnome.gnomint expire-warning-days 60
+gsettings list-keys io.github.davefx.gnoMint
+gsettings set io.github.davefx.gnoMint expire-warning-days 60
 ```
 
 ---
@@ -506,7 +506,7 @@ previous troubleshooting entry).
 |---|---|
 | Default database | `$XDG_DATA_HOME/gnomint/default.gnomint` (typically `~/.local/share/gnomint/default.gnomint`) |
 | Legacy DB location (auto-migrated) | `~/.gnomint/default.gnomint` |
-| Preferences (GSettings) | `org.gnome.gnomint` schema; backing file under `$XDG_CONFIG_HOME/dconf/user` |
+| Preferences (GSettings) | `io.github.davefx.gnoMint` schema; backing file under `$XDG_CONFIG_HOME/dconf/user` |
 | Installed UI templates | `$prefix/share/gnomint/*.ui` (typically `/usr/local/share/gnomint/`) |
 | Translations | `$prefix/share/locale/<lang>/LC_MESSAGES/gnomint.mo` |
 

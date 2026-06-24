@@ -98,7 +98,7 @@ cp -r "$PREFIX/share/icons/hicolor" "$STAGING/share/icons/"
 # ── 6. GLib schemas (system + app) ────────────────────────────────
 cp "$PREFIX/share/glib-2.0/schemas/"*.xml \
    "$STAGING/share/glib-2.0/schemas/" 2>/dev/null || true
-cp gconf/org.gnome.gnomint.gschema.xml \
+cp gconf/io.github.davefx.gnoMint.gschema.xml \
    "$STAGING/share/glib-2.0/schemas/"
 glib-compile-schemas "$STAGING/share/glib-2.0/schemas/"
 

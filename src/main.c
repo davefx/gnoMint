@@ -459,7 +459,7 @@ int main (int   argc,
 
     tls_init ();
 
-    app = gtk_application_new ("org.gnome.gnomint",
+    app = gtk_application_new ("io.github.davefx.gnoMint",
                                G_APPLICATION_DEFAULT_FLAGS |
                                G_APPLICATION_HANDLES_OPEN);
     g_signal_connect (app, "activate", G_CALLBACK (gnomint_activate), NULL);
