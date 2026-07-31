@@ -40,8 +40,9 @@
     </screenshot>
   </screenshots>
 
-  <url type="homepage">https://github.com/davefx/gnoMint</url>
+  <url type="homepage">https://davefx.github.io/gnoMint/</url>
   <url type="bugtracker">https://github.com/davefx/gnoMint/issues</url>
+  <url type="vcs-browser">https://github.com/davefx/gnoMint</url>
 
   <developer id="com.gmail.davefx">
     <name>David Marín Carreño</name>

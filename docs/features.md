@@ -65,6 +65,13 @@ choose validity and key usage — gnoMint emits the certificate, stores it
 in the CA database, and lets you export it as PEM, DER, or part of a
 PKCS#12 bundle.
 
+### Import completes a pending request *(new in 1.7.0)*
+
+Generate a CSR in gnoMint, have it signed by an external CA, then import
+the returned certificate: gnoMint recognises that it matches the pending
+request (same key pair, same subject) and automatically attaches the
+request's private key, so the imported certificate is immediately usable.
+
 ### Wizards (issue [#15](https://github.com/davefx/gnoMint/issues/15))
 
 - **Web server certificate wizard.** One screen: enter the hostname,
@@ -80,6 +87,15 @@ when generating a CSR, and when signing one. DNS names, IP addresses,
 email addresses, and URIs are all supported and round-trip cleanly
 through the property dialogs.
 
+### Issuer Alternative Names *(new in 1.7.0)*
+
+When signing a certificate, gnoMint can also set an **Issuer Alternative
+Name** (RFC 5280 §4.2.1.7). By default the IAN is derived automatically
+from the signing CA's own Subject Alternative Names — the identities that
+describe the issuer — and it is pre-filled and editable in the sign
+dialog (or overridable at the CLI `sign` prompt), so you can adjust or
+clear it before issuing.
+
 ### Bulk operations (issue [#54](https://github.com/davefx/gnoMint/issues/54))
 
 Select multiple certificates with Ctrl-click or Shift-click and:
@@ -89,6 +105,15 @@ Select multiple certificates with Ctrl-click or Shift-click and:
 
 Non-cert / non-CSR ids in the selection are silently skipped, so it's
 safe to leave a mixed selection.
+
+### Revocation reasons and CRL numbers *(new in 1.7.0)*
+
+Revoking a certificate lets you record an **RFC 5280 reason code**
+(keyCompromise, cACompromise, cessationOfOperation, superseded, …) — from
+a dropdown in the GUI, or the CLI `revoke --reason` flag. Generated CRLs
+carry those per-entry reason codes and a monotonic **CRL Number**
+extension, both required by RFC 5280 for standards-compliant revocation
+lists.
 
 ### Full-chain export (issue [#52](https://github.com/davefx/gnoMint/issues/52))
 
