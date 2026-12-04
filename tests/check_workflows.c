@@ -49,6 +49,7 @@
 #include <unistd.h>
 
 #include <gtk/gtk.h>
+#include <glib/gstdio.h>
 #include <gnutls/gnutls.h>
 #include <gnutls/x509.h>
 #include "tls.h"
@@ -1495,6 +1496,221 @@ scenario_ecdsa_eddsa_keygen (void)
 }
 
 /* ------------------------------------------------------------------ */
+/*  Scenario: an expired CA must not issue certificates (backlog #4)  */
+/* ------------------------------------------------------------------ */
+
+#include "import.h"
+#include "new_cert.h"
+#include "cert_renewal.h"
+
+static gboolean
+_expired_ca_run_openssl (const gchar *const *args)
+{
+    gint status = -1;
+    GError *err = NULL;
+    gboolean ok = g_spawn_sync (NULL, (gchar **) args, NULL,
+                                G_SPAWN_SEARCH_PATH |
+                                G_SPAWN_STDOUT_TO_DEV_NULL |
+                                G_SPAWN_STDERR_TO_DEV_NULL,
+                                NULL, NULL, NULL, NULL, &status, &err);
+    if (err)
+        g_error_free (err);
+    return ok && g_spawn_check_wait_status (status, NULL);
+}
+
+typedef struct {
+    gchar   *error;
+    gboolean done;
+} _ExpiredSignCtx;
+
+static void
+_expired_sign_cb (const gchar *error, gpointer data)
+{
+    _ExpiredSignCtx *ctx = data;
+    ctx->error = g_strdup (error);
+    ctx->done = TRUE;
+}
+
+static void
+_expired_renew_cb (gchar *error, gpointer data)
+{
+    _ExpiredSignCtx *ctx = data;
+    ctx->error = error;
+    ctx->done = TRUE;
+}
+
+/* GUI-build signing paths (async new_cert_sign_csr and cert_renewal_renew)
+ * must refuse with an expired CA, before asking for any password, without
+ * adding a certificate or consuming the CSR. The CLI side, the hidden
+ * override and the valid-CA control live in check_cli_expired_ca.sh. */
+static int
+scenario_expired_ca_refuses_signing (void)
+{
+    int rc = 1;
+    gchar *dir = NULL, *ca = NULL, *cakey = NULL, *leaf = NULL,
+          *leafkey = NULL, *leafcsr = NULL, *csr = NULL, *csrkey = NULL;
+    TlsCertCreationData *cd = NULL;
+
+    fprintf (stderr, "==> scenario: expired CA refuses signing\n");
+
+    {
+        const gchar *probe[] = { "openssl", "req", "-help", NULL };
+        gchar *out = NULL, *errout = NULL;
+        g_spawn_sync (NULL, (gchar **) probe, NULL, G_SPAWN_SEARCH_PATH,
+                      NULL, NULL, &out, &errout, NULL, NULL);
+        gboolean usable = (errout && strstr (errout, "-not_after")) ||
+                          (out && strstr (out, "-not_after"));
+        g_free (out);
+        g_free (errout);
+        if (!usable) {
+            fprintf (stderr, "    SKIP: openssl >= 3.4 not available\n");
+            return 0;
+        }
+    }
+
+    dir = g_dir_make_tmp ("gnomint-expired-ca-XXXXXX", NULL);
+    ca = g_build_filename (dir, "ca.pem", NULL);
+    cakey = g_build_filename (dir, "ca.key", NULL);
+    leaf = g_build_filename (dir, "leaf.pem", NULL);
+    leafkey = g_build_filename (dir, "leaf.key", NULL);
+    leafcsr = g_build_filename (dir, "leaf.csr", NULL);
+    csr = g_build_filename (dir, "pending.csr", NULL);
+    csrkey = g_build_filename (dir, "pending.key", NULL);
+
+    const gchar *mk_ca[] = { "openssl", "req", "-x509", "-newkey", "rsa:2048",
+        "-nodes", "-subj", "/CN=Expired Workflow CA",
+        "-addext", "basicConstraints=critical,CA:TRUE",
+        "-addext", "keyUsage=critical,keyCertSign,cRLSign",
+        "-not_before", "20200101000000Z", "-not_after", "20210101000000Z",
+        "-keyout", cakey, "-out", ca, NULL };
+    const gchar *mk_leafcsr[] = { "openssl", "req", "-new", "-newkey",
+        "rsa:2048", "-nodes", "-subj", "/CN=old-workflow.example.com",
+        "-keyout", leafkey, "-out", leafcsr, NULL };
+    const gchar *mk_leaf[] = { "openssl", "x509", "-req", "-in", leafcsr,
+        "-CA", ca, "-CAkey", cakey, "-set_serial", "4242",
+        "-not_before", "20200201000000Z", "-not_after", "20201201000000Z",
+        "-out", leaf, NULL };
+    const gchar *mk_csr[] = { "openssl", "req", "-new", "-newkey", "rsa:2048",
+        "-nodes", "-subj", "/CN=pending-workflow.example.com",
+        "-keyout", csrkey, "-out", csr, NULL };
+
+    if (!_expired_ca_run_openssl (mk_ca) ||
+        !_expired_ca_run_openssl (mk_leafcsr) ||
+        !_expired_ca_run_openssl (mk_leaf) ||
+        !_expired_ca_run_openssl (mk_csr)) {
+        fail_test ("expired-ca", "could not generate openssl fixtures");
+        goto out_files;
+    }
+
+    if (!fixture_setup ())
+        goto out_files;
+    if (!ca_file_open (g_strdup (fixture_path), FALSE)) {
+        fail_test ("expired-ca", "ca_file_open(%s) failed", fixture_path);
+        goto out;
+    }
+
+    guint64 ca_id = 0, leaf_id = 0, csr_id = 0;
+    if (!import_single_file (ca, NULL, &ca_id) ||
+        !import_single_file (cakey, NULL, NULL) ||
+        !import_single_file (leaf, NULL, &leaf_id) ||
+        !import_single_file (leafkey, NULL, NULL) ||
+        !import_single_file (csr, NULL, &csr_id) ||
+        !ca_id || !leaf_id || !csr_id) {
+        fail_test ("expired-ca", "fixture import failed (ca=%" G_GUINT64_FORMAT
+                   " leaf=%" G_GUINT64_FORMAT " csr=%" G_GUINT64_FORMAT ")",
+                   ca_id, leaf_id, csr_id);
+        goto out;
+    }
+
+    int certs_before = ca_file_get_number_of_certs ();
+    int csrs_before = ca_file_get_number_of_csrs ();
+
+    /* 1. Sign the pending CSR with the expired CA. */
+    _ExpiredSignCtx sctx = { NULL, FALSE };
+    cd = g_new0 (TlsCertCreationData, 1);
+    cd->key_months_before_expiration = 12;
+    cd->digital_signature = TRUE;
+    cd->web_server = TRUE;
+    new_cert_sign_csr (csr_id, ca_id, cd, _expired_sign_cb, &sctx);
+    for (int i = 0; i < 150 && !sctx.done; i++) {
+        g_main_context_iteration (NULL, FALSE);
+        g_usleep (20000);
+    }
+    if (!sctx.done) {
+        fail_test ("expired-ca", "sign: callback never ran (password prompt?)");
+        goto out;
+    }
+    if (!sctx.error || !strstr (sctx.error, "has expired")) {
+        fail_test ("expired-ca", "sign: expected an expiry refusal, got: %s",
+                   sctx.error ? sctx.error : "(no error, certificate issued)");
+        g_free (sctx.error);
+        goto out;
+    }
+    g_free (sctx.error);
+
+    /* 2. Renew the leaf the expired CA issued back in 2020. */
+    _ExpiredSignCtx rctx = { NULL, FALSE };
+    guint64 new_id = 0;
+    cert_renewal_renew (leaf_id, &new_id, _expired_renew_cb, &rctx);
+    for (int i = 0; i < 150 && !rctx.done; i++) {
+        g_main_context_iteration (NULL, FALSE);
+        g_usleep (20000);
+    }
+    if (!rctx.done || !rctx.error || !strstr (rctx.error, "has expired")) {
+        fail_test ("expired-ca", "renew: expected an expiry refusal, got: %s",
+                   rctx.error ? rctx.error : "(no error)");
+        g_free (rctx.error);
+        goto out;
+    }
+    g_free (rctx.error);
+
+    if (ca_file_get_number_of_certs () != certs_before ||
+        ca_file_get_number_of_csrs () != csrs_before) {
+        fail_test ("expired-ca", "database changed: certs %d -> %d, csrs %d -> %d",
+                   certs_before, ca_file_get_number_of_certs (),
+                   csrs_before, ca_file_get_number_of_csrs ());
+        goto out;
+    }
+
+    /* 3. The pure check itself, at the boundary. */
+    {
+        gchar *pem = ca_file_get_public_pem_from_id (CA_FILE_ELEMENT_TYPE_CERT, ca_id);
+        TlsCert *c = tls_parse_cert_pem (pem);
+        gchar *e_after = tls_ca_check_can_issue (pem, c->expiration_time + 1, FALSE);
+        gchar *e_before = tls_ca_check_can_issue (pem, c->expiration_time - 1, FALSE);
+        gchar *e_override = tls_ca_check_can_issue (pem, c->expiration_time + 1, TRUE);
+        gboolean ok = e_after && !e_before && !e_override;
+        if (!ok)
+            fail_test ("expired-ca", "tls_ca_check_can_issue boundary: after=%s before=%s override=%s",
+                       e_after ? "refuse" : "allow", e_before ? "refuse" : "allow",
+                       e_override ? "refuse" : "allow");
+        g_free (e_after); g_free (e_before); g_free (e_override);
+        tls_cert_free (c);
+        g_free (pem);
+        if (!ok)
+            goto out;
+    }
+
+    fprintf (stderr, "    sign and renew refused; database untouched\n");
+    rc = (critical_messages_check_and_reset ("expired-ca") == 0) ? 0 : 1;
+
+out:
+    ca_file_close ();
+    fixture_teardown ();
+out_files:
+    g_free (cd);
+    for (gchar **f = (gchar *[]) { ca, cakey, leaf, leafkey, leafcsr, csr, csrkey, NULL }; *f; f++) {
+        g_unlink (*f);
+        g_free (*f);
+    }
+    if (dir) {
+        g_rmdir (dir);
+        g_free (dir);
+    }
+    return rc;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Scenario: certificate renewal (issue #50)                         */
 /* ------------------------------------------------------------------ */
 
@@ -2281,6 +2497,7 @@ main (int argc, char **argv)
     scenario_ecdsa_eddsa_keygen ();
     scenario_certificate_renewal ();
     scenario_certificate_diff ();
+    scenario_expired_ca_refuses_signing ();
 
     /* Phase 2B scenarios drive production code paths that load .ui
      * files from PACKAGE_DATA_DIR (new_ca_window.c et al). That path

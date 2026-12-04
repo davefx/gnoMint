@@ -916,6 +916,37 @@ gchar * tls_generate_csr (TlsCreationData * creation_data,
 
 }
 
+gchar * tls_ca_check_can_issue (const gchar *ca_cert_pem, time_t now,
+				gboolean allow_expired)
+{
+	TlsCert *ca;
+	gchar *error = NULL;
+
+	if (! ca_cert_pem)
+		return g_strdup (_("The CA certificate could not be read."));
+
+	ca = tls_parse_cert_pem (ca_cert_pem);
+	if (! ca)
+		return g_strdup (_("The CA certificate could not be read."));
+
+	if (! allow_expired && ca->expiration_time < now) {
+		GDateTime *dt = g_date_time_new_from_unix_utc ((gint64) ca->expiration_time);
+		gchar *when = dt ? g_date_time_format (dt, "%Y-%m-%d %H:%M UTC") : g_strdup ("?");
+
+		error = g_strdup_printf (_("The CA certificate \"%s\" has expired (on %s).\n\n"
+					   "Certificates issued by an expired CA are not valid "
+					   "(RFC 5280), so gnoMint will not sign with it. "
+					   "Create a new CA and issue the certificate from there."),
+					 ca->cn ? ca->cn : ca->dn, when);
+		g_free (when);
+		if (dt)
+			g_date_time_unref (dt);
+	}
+
+	tls_cert_free (ca);
+	return error;
+}
+
 gchar * tls_generate_certificate (TlsCertCreationData * creation_data,
 				  gchar *csr_pem,
 				  gchar *ca_cert_pem,
@@ -937,7 +968,19 @@ gchar * tls_generate_certificate (TlsCertCreationData * creation_data,
 	gint key_usage;
 	size_t certificate_len = 0;
 
-	TlsCert *ca_cert_data = tls_parse_cert_pem (ca_cert_pem);
+	TlsCert *ca_cert_data = NULL;
+
+	/* Last line of defence for every signing path (GUI, CLI sign /
+	 * addservercert, renewal): never issue with an expired CA unless the
+	 * caller explicitly opted into the non-compliant override. */
+	{
+		gchar *ca_error = tls_ca_check_can_issue (ca_cert_pem, time (NULL),
+							  creation_data->allow_expired_ca);
+		if (ca_error)
+			return ca_error;
+	}
+
+	ca_cert_data = tls_parse_cert_pem (ca_cert_pem);
 	
 	csr_pem_datum.data = (unsigned char *) csr_pem;
 	csr_pem_datum.size = strlen(csr_pem);

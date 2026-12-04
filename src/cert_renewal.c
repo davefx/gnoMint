@@ -9,11 +9,15 @@
 #include <string.h>
 #include <time.h>
 
+#ifndef GNOMINTCLI
+#include <gtk/gtk.h>   /* new_cert.h declares GTK callbacks in the GUI build */
+#endif
 #include "cert_renewal.h"
 #include "ca_file.h"
 #include "dialog.h"
 #include "tls.h"
 #include "pkey_manage.h"
+#include "new_cert.h"
 
 /* Read an integer policy with a fallback. */
 static gint
@@ -31,6 +35,7 @@ static gchar *
 __cert_renewal_finish (TlsCert *old_cert, guint64 parent_ca_id,
                        gchar *parent_pem, gchar *parent_pkey_pem,
                        const gchar *db_password,
+                       gboolean allow_expired_ca,
                        guint64 *new_cert_id_out)
 {
 	gchar  *new_private_key_pem = NULL;
@@ -97,6 +102,7 @@ __cert_renewal_finish (TlsCert *old_cert, guint64 parent_ca_id,
 	}
 
 	ca_file_get_next_serial (&cert_cd->serial, parent_ca_id);
+	cert_cd->allow_expired_ca = allow_expired_ca;
 
 	/* 7. Sign the CSR with the parent CA. */
 	error = tls_generate_certificate (cert_cd, new_csr_pem,
@@ -175,6 +181,7 @@ cert_renewal_renew (guint64 cert_id, guint64 *new_cert_id_out)
 	gchar  *parent_pkey_pem = NULL;
 	gchar  *db_password = NULL;
 	gchar  *error = NULL;
+	TlsCertCreationData ca_check = { 0 };
 
 	old_pem = ca_file_get_public_pem_from_id (CA_FILE_ELEMENT_TYPE_CERT, cert_id);
 	if (!old_pem) {
@@ -205,6 +212,11 @@ cert_renewal_renew (guint64 cert_id, guint64 *new_cert_id_out)
 		goto out;
 	}
 
+	/* Refuse before asking for any password if the CA has expired. */
+	error = new_cert_check_ca_usable (parent_pem, &ca_check);
+	if (error)
+		goto out;
+
 	/* Get DB password for both uncrypt and re-crypt */
 	if (parent_crypted_pkey->is_in_db && parent_crypted_pkey->is_ciphered_with_db_pwd) {
 		db_password = pkey_manage_ask_password ();
@@ -225,6 +237,7 @@ cert_renewal_renew (guint64 cert_id, guint64 *new_cert_id_out)
 	error = __cert_renewal_finish (old_cert, parent_ca_id,
 	                                parent_pem, parent_pkey_pem,
 	                                db_password,
+	                                ca_check.allow_expired_ca,
 	                                new_cert_id_out);
 
 out:
@@ -250,6 +263,7 @@ typedef struct {
 	gchar               *parent_dn;
 	PkeyManageData      *parent_crypted_pkey;
 	gchar               *db_password;
+	gboolean             allow_expired_ca;
 	CertRenewalCallback  cb;
 	gpointer             cb_user_data;
 } _CertRenewalCtx;
@@ -284,6 +298,7 @@ _cert_renewal_password_cb (gchar *db_password, gpointer data)
 	error = __cert_renewal_finish (ctx->old_cert, ctx->parent_ca_id,
 	                                ctx->parent_pem, parent_pkey_pem,
 	                                db_password,
+	                                ctx->allow_expired_ca,
 	                                ctx->new_cert_id_out);
 	g_free (parent_pkey_pem);
 
@@ -371,6 +386,22 @@ cert_renewal_renew (guint64 cert_id, guint64 *new_cert_id_out,
 	                                            parent_ca_id);
 	ctx->cb = cb;
 	ctx->cb_user_data = user_data;
+
+	/* Refuse before asking for any password if the CA has expired. */
+	if (ctx->parent_pem) {
+		TlsCertCreationData ca_check = { 0 };
+		gchar *err = new_cert_check_ca_usable (ctx->parent_pem, &ca_check);
+		if (err) {
+			g_free (ctx->old_pem);
+			tls_cert_free (ctx->old_cert);
+			g_free (ctx->parent_pem);
+			g_free (ctx->parent_dn);
+			g_free (ctx);
+			cb (err, user_data);
+			return;
+		}
+		ctx->allow_expired_ca = ca_check.allow_expired_ca;
+	}
 
 	pkey_manage_get_certificate_pkey (parent_ca_id,
 	                                  _cert_renewal_got_pkey_cb, ctx);

@@ -932,6 +932,25 @@ void __ca_cli_callback_show_uses_and_purposes (TlsCertCreationData *cert_creatio
 }
 
 
+/* Early refusal for commands that would sign with an expired CA, so the
+ * user isn't walked through prompts (or left with an orphan CSR) for a
+ * signature that tls_generate_certificate will refuse anyway. When the
+ * hidden override is on this stays quiet: new_cert_sign_csr warns later. */
+static gboolean
+__ca_cli_ca_can_issue (guint64 ca_id)
+{
+	gchar *ca_pem = ca_file_get_public_pem_from_id (CA_FILE_ELEMENT_TYPE_CERT, ca_id);
+	gchar *error = tls_ca_check_can_issue (ca_pem, time (NULL),
+					       preferences_get_allow_expired_ca_signing ());
+	g_free (ca_pem);
+	if (error) {
+		dialog_error (error);
+		g_free (error);
+		return FALSE;
+	}
+	return TRUE;
+}
+
 int ca_cli_callback_sign (int argc, char **argv)
 {
 	TlsCertCreationData *cert_creation_data = NULL;
@@ -947,6 +966,8 @@ int ca_cli_callback_sign (int argc, char **argv)
 		return -1;
 	}
 
+	if (! __ca_cli_ca_can_issue (ca_id))
+		return -1;
 
 	cert_creation_data = g_new0 (TlsCertCreationData, 1);
 
@@ -1738,6 +1759,10 @@ int ca_cli_callback_addservercert (int argc, char **argv)
 		dialog_error(_("The given CA id is not valid"));
 		return -1;
 	}
+
+	// Refuse before creating the CSR if the CA has expired.
+	if (!__ca_cli_ca_can_issue(ca_id))
+		return -1;
 
 	// Validate certificate type
 	if (g_ascii_strcasecmp(cert_type_str, "web") == 0 || 

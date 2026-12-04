@@ -43,6 +43,8 @@ gint preferences_get_expire_warning_days(void);
 void preferences_set_expire_warning_days (gint new_value);
 
 gboolean preferences_get_crq_visible(void);
+
+gboolean preferences_get_allow_expired_ca_signing (void);
 void preferences_set_crq_visible (gboolean new_value);
 
 gboolean preferences_get_gnome_keyring_export (void);

@@ -709,6 +709,32 @@ __new_cert_sign_with_pkey (guint64 csr_id, guint64 ca_id,
 	return error;
 }
 
+gchar *
+new_cert_check_ca_usable (const gchar *ca_pem, TlsCertCreationData *cd)
+{
+	gchar *error = tls_ca_check_can_issue (ca_pem, time (NULL), FALSE);
+
+	cd->allow_expired_ca = preferences_get_allow_expired_ca_signing ();
+
+	if (error && cd->allow_expired_ca) {
+		/* Only an expiry refusal can be overridden; a CA we can't even
+		 * parse still fails. */
+		gchar *parse_error = tls_ca_check_can_issue (ca_pem, time (NULL), TRUE);
+		if (parse_error) {
+			g_free (error);
+			return parse_error;
+		}
+		g_free (error);
+		dialog_info (_("Warning: the CA certificate has expired, but the "
+			       "allow-expired-ca-signing setting is enabled, so gnoMint "
+			       "will sign anyway. The resulting certificate is "
+			       "non-compliant and will not validate."));
+		return NULL;
+	}
+
+	return error;
+}
+
 static void
 __new_cert_prepare_expiration (TlsCertCreationData *cert_creation_data)
 {
@@ -759,6 +785,17 @@ const gchar *new_cert_sign_csr (guint64 csr_id, guint64 ca_id, TlsCertCreationDa
 	pem = ca_file_get_public_pem_from_id (CA_FILE_ELEMENT_TYPE_CERT, ca_id);
 	crypted_pkey = pkey_manage_get_certificate_pkey (ca_id);
 	dn = ca_file_get_dn_from_id (CA_FILE_ELEMENT_TYPE_CERT, ca_id);
+
+	if (pem) {
+		gchar *ca_error = new_cert_check_ca_usable (pem, cert_creation_data);
+		if (ca_error) {
+			g_free (csr_pem);
+			g_free (pem);
+			pkey_manage_data_free (crypted_pkey);
+			g_free (dn);
+			return ca_error;
+		}
+	}
 
 	if (pem && crypted_pkey && dn) {
 		pkey_pem = pkey_manage_uncrypt (crypted_pkey, dn);
@@ -862,6 +899,19 @@ void new_cert_sign_csr (guint64 csr_id, guint64 ca_id,
 	ctx->dn = ca_file_get_dn_from_id (CA_FILE_ELEMENT_TYPE_CERT, ca_id);
 	ctx->cb = cb;
 	ctx->cb_user_data = user_data;
+
+	if (ctx->pem) {
+		gchar *ca_error = new_cert_check_ca_usable (ctx->pem, cert_creation_data);
+		if (ca_error) {
+			g_free (ctx->csr_pem);
+			g_free (ctx->pem);
+			g_free (ctx->dn);
+			g_free (ctx);
+			cb (ca_error, user_data);
+			g_free (ca_error);
+			return;
+		}
+	}
 
 	pkey_manage_get_certificate_pkey (ca_id, _new_cert_sign_got_pkey_cb, ctx);
 }
