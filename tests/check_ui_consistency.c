@@ -87,6 +87,13 @@ typedef struct {
 
     /* Global handler-name set, shared across files. */
     GHashTable *handlers;     /* set of strings (key owned) */
+
+    /* Object id nesting (NULL entries for objects without id) and the
+     * <property name="group"> links found: object id -> group target.
+     * A cycle in those links makes gtk_check_button_set_active() spin
+     * forever (seen in new_req_window.ui once a 5th radio was added). */
+    GQueue     *id_stack;
+    GHashTable *group_links;
 } FileCtx;
 
 /* ---------- GMarkupParser callbacks ------------------------------- */
@@ -115,6 +122,13 @@ on_start (GMarkupParseContext  *ctx G_GNUC_UNUSED,
          * else gets a NULL sentinel. peek_tail() of grid_stack at packing
          * time gives us the immediate parent container (the inner object
          * has already been popped by the time <packing> appears). */
+        {
+            const char *oid = NULL;
+            for (i = 0; attr_names[i]; i++)
+                if (g_strcmp0 (attr_names[i], "id") == 0)
+                    oid = attr_values[i];
+            g_queue_push_tail (fc->id_stack, g_strdup (oid));
+        }
         if (cls && (g_strcmp0 (cls, "GtkGrid") == 0 ||
                     g_strcmp0 (cls, "GtkTable") == 0)) {
             g_queue_push_tail (fc->grid_stack,
@@ -197,6 +211,13 @@ on_end (GMarkupParseContext  *ctx G_GNUC_UNUSED,
     FileCtx *fc = user_data;
 
     if (g_strcmp0 (name, "property") == 0 && fc->current_property_name) {
+        if (!fc->in_packing && fc->current_property_text &&
+            g_strcmp0 (fc->current_property_name, "group") == 0) {
+            const char *oid = g_queue_peek_tail (fc->id_stack);
+            if (oid)
+                g_hash_table_replace (fc->group_links, g_strdup (oid),
+                                      g_strdup (g_strstrip (fc->current_property_text->str)));
+        }
         if (fc->in_packing && fc->current_property_text) {
             if (g_strcmp0 (fc->current_property_name, "left_attach") == 0) {
                 g_free (fc->pending_left);
@@ -245,7 +266,35 @@ on_end (GMarkupParseContext  *ctx G_GNUC_UNUSED,
         GHashTable *ht = g_queue_pop_tail (fc->grid_stack);
         if (ht)
             g_hash_table_destroy (ht);
+        g_free (g_queue_pop_tail (fc->id_stack));
         return;
+    }
+}
+
+/* Follow each object's "group" chain; reaching an object twice means a
+ * cycle. */
+static void
+check_group_cycles (FileCtx *fc)
+{
+    GHashTableIter it;
+    gpointer key;
+
+    g_hash_table_iter_init (&it, fc->group_links);
+    while (g_hash_table_iter_next (&it, &key, NULL)) {
+        GHashTable *seen = g_hash_table_new (g_str_hash, g_str_equal);
+        const char *cur = key;
+        while (cur) {
+            if (g_hash_table_contains (seen, cur)) {
+                fail_test ("radio-group-cycle",
+                           "%s: <property name=\"group\"> links starting at "
+                           "\"%s\" form a cycle (through \"%s\")",
+                           fc->filename, (const char *) key, cur);
+                break;
+            }
+            g_hash_table_add (seen, (gpointer) cur);
+            cur = g_hash_table_lookup (fc->group_links, cur);
+        }
+        g_hash_table_destroy (seen);
     }
 }
 
@@ -270,12 +319,16 @@ check_one_file (const char *path, GHashTable *handlers)
     fc.filename = path;
     fc.grid_stack = g_queue_new ();
     fc.handlers = handlers;
+    fc.id_stack = g_queue_new ();
+    fc.group_links = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
 
     pc = g_markup_parse_context_new (&parser, 0, &fc, NULL);
     if (!g_markup_parse_context_parse (pc, contents, length, &err) ||
         !g_markup_parse_context_end_parse (pc, &err)) {
         fail_test ("parse", "%s: %s", path, err ? err->message : "unknown");
         g_clear_error (&err);
+    } else {
+        check_group_cycles (&fc);
     }
 
     /* Cleanup. In a well-formed file the stack should be empty here;
@@ -288,6 +341,8 @@ check_one_file (const char *path, GHashTable *handlers)
             g_hash_table_destroy (ht);
     }
     g_queue_free (fc.grid_stack);
+    g_queue_free_full (fc.id_stack, g_free);
+    g_hash_table_destroy (fc.group_links);
     g_free (fc.current_property_name);
     if (fc.current_property_text)
         g_string_free (fc.current_property_text, TRUE);

@@ -475,7 +475,6 @@ subject.&lt;/small&gt;</property>
                             <property name="focusable">1</property>
                             <property name="use_underline">1</property>
                             <property name="active">1</property>
-                            <property name="group">dsa_radiobutton1</property>
                           </object>
                         </child>
                         <child>
