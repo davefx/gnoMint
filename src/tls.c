@@ -324,6 +324,85 @@ tls_generate_eddsa_keys (TlsCreationData *creation_data G_GNUC_UNUSED,
 	return NULL;
 }
 
+static gnutls_pk_algorithm_t
+__tls_mldsa_pk_for_level (gint level)
+{
+	switch (level) {
+	case 44: return GNUTLS_PK_MLDSA44;
+	case 65: return GNUTLS_PK_MLDSA65;
+	case 87:
+	default: return GNUTLS_PK_MLDSA87;
+	}
+}
+
+gboolean
+tls_mldsa_available (void)
+{
+	static gsize probed = 0;
+	static gboolean available = FALSE;
+
+	if (g_once_init_enter (&probed)) {
+		gnutls_x509_privkey_t probe;
+		if (gnutls_x509_privkey_init (&probe) == 0) {
+			/* ML-DSA-44 is the cheapest parameter set to generate. */
+			available = (gnutls_x509_privkey_generate (probe, GNUTLS_PK_MLDSA44, 0, 0) == 0);
+			gnutls_x509_privkey_deinit (probe);
+		}
+		g_once_init_leave (&probed, 1);
+	}
+	return available;
+}
+
+gnutls_digest_algorithm_t
+tls_sign_digest_for_pk (int pk, gnutls_digest_algorithm_t classic_default)
+{
+	switch (pk) {
+	case GNUTLS_PK_MLDSA44:
+	case GNUTLS_PK_MLDSA65:
+	case GNUTLS_PK_MLDSA87:
+		return GNUTLS_DIG_UNKNOWN;
+	default:
+		return classic_default;
+	}
+}
+
+/* ML-DSA keypair; creation_data->key_bitlength selects the parameter set
+ * (44, 65 or 87; anything else means 87, the CNSA 2.0 choice). */
+gchar *
+tls_generate_mldsa_keys (TlsCreationData *creation_data,
+                         gchar **private_key,
+                         gnutls_x509_privkey_t **key)
+{
+	size_t private_key_len = 0;
+	gint   error;
+
+	if (! tls_mldsa_available ())
+		return g_strdup (_("ML-DSA is not available: this GnuTLS has no post-quantum "
+		                   "support (it must be built with leancrypto)."));
+
+	*key = g_new0 (gnutls_x509_privkey_t, 1);
+	if (gnutls_x509_privkey_init (*key) < 0)
+		return g_strdup_printf (_("Error initializing private key structure."));
+
+	error = gnutls_x509_privkey_generate (**key,
+	                                      __tls_mldsa_pk_for_level (creation_data->key_bitlength),
+	                                      0, 0);
+	if (error < 0)
+		return g_strdup_printf (_("Error creating private key: %s"), gnutls_strerror (error));
+
+	*private_key = NULL;
+	gnutls_x509_privkey_export_pkcs8 (**key, GNUTLS_X509_FMT_PEM,
+	                                   NULL, GNUTLS_PKCS_PLAIN,
+	                                   *private_key, &private_key_len);
+	*private_key = g_new0 (gchar, private_key_len);
+	if (gnutls_x509_privkey_export_pkcs8 (**key, GNUTLS_X509_FMT_PEM,
+	                                       NULL, GNUTLS_PKCS_PLAIN,
+	                                       *private_key, &private_key_len) < 0)
+		return g_strdup_printf (_("Error exporting private key to PEM structure."));
+
+	return NULL;
+}
+
 gchar * tls_generate_pkcs8_encrypted_private_key (gchar *pem_private_key, gchar *passphrase)
 {
 	gnutls_datum_t pem_datum;
@@ -807,7 +886,9 @@ gchar * tls_generate_self_signed_certificate (TlsCreationData * creation_data,
 	//
 	//__add_ext (certificate, NID_netscape_comment, "gnoMint Generated Certificate");
 
-	if (gnutls_x509_crt_sign2(crt, crt, (* key), GNUTLS_DIG_SHA512, 0)) {
+	if (gnutls_x509_crt_sign2(crt, crt, (* key),
+	                          tls_sign_digest_for_pk (gnutls_x509_privkey_get_pk_algorithm (* key), GNUTLS_DIG_SHA512),
+	                          0)) {
 		gnutls_x509_crt_deinit (crt);
 		return g_strdup_printf(_("Error when signing self-signed certificate"));
 	}
@@ -895,7 +976,9 @@ gchar * tls_generate_csr (TlsCreationData * creation_data,
 		}
 	}
 
-	if (gnutls_x509_crq_privkey_sign(crq, pkey, GNUTLS_DIG_SHA512, 0)) {
+	if (gnutls_x509_crq_privkey_sign(crq, pkey,
+	                                 tls_sign_digest_for_pk (gnutls_privkey_get_pk_algorithm (pkey, NULL), GNUTLS_DIG_SHA512),
+	                                 0)) {
 		return g_strdup_printf(_("Error when signing self-signed csr"));
 	}
 	
@@ -1200,7 +1283,7 @@ gchar * tls_generate_certificate (TlsCertCreationData * creation_data,
 		else if (ca_pk == GNUTLS_PK_ECDSA)
 			dig = GNUTLS_DIG_SHA256;
 		else
-			dig = GNUTLS_DIG_SHA512;
+			dig = tls_sign_digest_for_pk (ca_pk, GNUTLS_DIG_SHA512);
 		gnutls_privkey_t abstract_key;
 		gnutls_privkey_init (&abstract_key);
 		gnutls_privkey_import_x509 (abstract_key, ca_pkey, 0);
@@ -2066,8 +2149,10 @@ gchar * tls_generate_crl (GList * revoked_certs,
 	}
 
 	
-        if (gnutls_x509_crl_privkey_sign (crl, ca_crt, ca_privkey, GNUTLS_DIG_SHA512, 0)) {
-		fprintf (stderr, "Error signing CRL: %d\n", gnutls_x509_crl_privkey_sign (crl, ca_crt, ca_privkey, GNUTLS_DIG_SHA512, 0));
+        gnutls_digest_algorithm_t crl_dig =
+                tls_sign_digest_for_pk (gnutls_privkey_get_pk_algorithm (ca_privkey, NULL), GNUTLS_DIG_SHA512);
+        if (gnutls_x509_crl_privkey_sign (crl, ca_crt, ca_privkey, crl_dig, 0)) {
+		fprintf (stderr, "Error signing CRL: %d\n", gnutls_x509_crl_privkey_sign (crl, ca_crt, ca_privkey, crl_dig, 0));
                 return NULL;
         }
 

@@ -19,7 +19,8 @@ TESTS = check_y2k38 check_ui_consistency \
         check_cli_keys.sh check_cli_banner.sh check_cli_import.sh \
         check_cli_importdir.sh check_cli_dhgen.sh check_cli_passphrase.py \
         check_cli_algorithms.sh check_cli_y2038.sh \
-        check_cli_y2038_import.sh check_cli_y2038_backfill.sh
+        check_cli_y2038_import.sh check_cli_y2038_backfill.sh \
+        check_cli_mldsa.sh
 check_PROGRAMS = check_y2k38 check_ui_consistency check_workflows
 
 EXTRA_DIST = run-headless.sh run-gui-test.sh \
@@ -31,7 +32,7 @@ EXTRA_DIST = run-headless.sh run-gui-test.sh \
              check_cli_importdir.sh check_cli_dhgen.sh \
              check_cli_passphrase.py check_cli_algorithms.sh \
              check_cli_y2038.sh check_cli_y2038_import.sh \
-             check_cli_y2038_backfill.sh
+             check_cli_y2038_backfill.sh check_cli_mldsa.sh
 
 # ---------------------------------------------------------------
 # Y2K38 verification — no GUI dependencies, just stdio + time.h.

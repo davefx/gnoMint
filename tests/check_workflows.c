@@ -1824,6 +1824,162 @@ out:
 }
 
 
+/* ------------------------------------------------------------------ */
+/*  Scenario: ML-DSA in the key type selectors (new CA / new CSR)     */
+/* ------------------------------------------------------------------ */
+
+#include "new_ca_window.h"
+#include "new_req_window.h"
+extern GtkBuilder *new_req_window_gtkb;
+
+/* One window's worth of checks. ids differ only by suffix ("" for the
+ * CA window, "1" for the CSR window). */
+static gboolean
+_mldsa_selector_check (const char *what, GtkBuilder *b, const char *sfx,
+                       void (*toggle) (GtkCheckButton *, gpointer),
+                       void (*read_choice) (gint *, gint *))
+{
+    gchar *id_radio = g_strdup_printf ("mldsa_radiobutton%s", sfx);
+    gchar *id_level = g_strdup_printf ("mldsa_level_combo%s", sfx);
+    gchar *id_curve = g_strdup_printf ("ecdsa_curve_combo%s", sfx);
+    gchar *id_rsa   = g_strdup_printf ("rsa_radiobutton%s", sfx);
+    GtkWidget *radio = GTK_WIDGET (gtk_builder_get_object (b, id_radio));
+    GtkWidget *level = GTK_WIDGET (gtk_builder_get_object (b, id_level));
+    GtkWidget *curve = GTK_WIDGET (gtk_builder_get_object (b, id_curve));
+    GtkWidget *rsa   = GTK_WIDGET (gtk_builder_get_object (b, id_rsa));
+    gboolean ok = FALSE;
+    gint type = -1, bits = -1;
+
+    if (!radio || !level || !curve || !rsa) {
+        fail_test ("mldsa-selector", "%s: missing %s / %s", what, id_radio, id_level);
+        goto out;
+    }
+
+    gboolean avail = tls_mldsa_available ();
+    if (gtk_widget_get_sensitive (radio) != avail) {
+        fail_test ("mldsa-selector", "%s: ML-DSA radio sensitive=%d but tls_mldsa_available()=%d",
+                   what, gtk_widget_get_sensitive (radio), avail);
+        goto out;
+    }
+
+    if (!avail) {
+        const char *tip = gtk_widget_get_tooltip_text (radio);
+        if (!tip || !strstr (tip, "leancrypto")) {
+            fail_test ("mldsa-selector", "%s: disabled ML-DSA radio has no explanatory tooltip", what);
+            goto out;
+        }
+        fprintf (stderr, "    %s: ML-DSA unavailable here, radio disabled with tooltip OK\n", what);
+        ok = TRUE;
+        goto out;
+    }
+
+    gtk_check_button_set_active (GTK_CHECK_BUTTON (radio), TRUE);
+    drain_events ();
+    toggle (NULL, NULL);
+    drain_events ();
+    if (!gtk_widget_get_visible (level) || gtk_widget_get_visible (curve)) {
+        fail_test ("mldsa-selector", "%s: ML-DSA should show the parameter set and hide the curve", what);
+        goto out;
+    }
+    read_choice (&type, &bits);
+    if (type != TLS_KEY_TYPE_MLDSA || bits != 87) {
+        fail_test ("mldsa-selector", "%s: default choice = (%d,%d), expected (ML-DSA,87)", what, type, bits);
+        goto out;
+    }
+    gtk_drop_down_set_selected (GTK_DROP_DOWN (level), 0);
+    read_choice (&type, &bits);
+    if (type != TLS_KEY_TYPE_MLDSA || bits != 44) {
+        fail_test ("mldsa-selector", "%s: first entry = (%d,%d), expected (ML-DSA,44)", what, type, bits);
+        goto out;
+    }
+
+    gtk_check_button_set_active (GTK_CHECK_BUTTON (rsa), TRUE);
+    drain_events ();
+    toggle (NULL, NULL);
+    drain_events ();
+    if (gtk_widget_get_visible (level)) {
+        fail_test ("mldsa-selector", "%s: back on RSA, the ML-DSA parameter set is still shown", what);
+        goto out;
+    }
+    read_choice (&type, &bits);
+    if (type != TLS_KEY_TYPE_RSA) {
+        fail_test ("mldsa-selector", "%s: back on RSA, choice type = %d", what, type);
+        goto out;
+    }
+    fprintf (stderr, "    %s: ML-DSA selectable, 87 by default, 44 selectable, RSA restores OK\n", what);
+    ok = TRUE;
+
+out:
+    g_free (id_radio); g_free (id_level); g_free (id_curve); g_free (id_rsa);
+    return ok;
+}
+
+static void
+_mldsa_close (GtkBuilder **b, const char *win_id)
+{
+    if (*b) {
+        GObject *win = gtk_builder_get_object (*b, win_id);
+        if (win && GTK_IS_WIDGET (win))
+            gtk_window_destroy (GTK_WINDOW (GTK_WIDGET (win)));
+        g_object_unref (*b);
+        *b = NULL;
+    }
+    drain_events ();
+}
+
+static int
+scenario_mldsa_selectors (void)
+{
+    int rc = 1;
+    fprintf (stderr, "==> scenario: ML-DSA in key type selectors\n");
+
+    if (!test_init_main_window ())
+        return 1;
+
+    new_ca_window_display ();
+    drain_events ();
+    if (!new_ca_window_gtkb ||
+        !_mldsa_selector_check ("new CA", new_ca_window_gtkb, "",
+                                on_new_ca_privkey_type_toggle,
+                                new_ca_window_read_key_choice)) {
+        if (!new_ca_window_gtkb)
+            fail_test ("mldsa-selector", "new_ca_window_gtkb is NULL");
+        _mldsa_close (&new_ca_window_gtkb, "new_ca_window");
+        goto out;
+    }
+    _mldsa_close (&new_ca_window_gtkb, "new_ca_window");
+
+    /* The CSR window lists the CAs to inherit fields from, so it needs
+     * an open database. */
+    if (!fixture_setup () || !ca_open (g_strdup (fixture_path), FALSE)) {
+        fail_test ("mldsa-selector", "could not open the fixture database");
+        goto out;
+    }
+    new_req_window_display ();
+    drain_events ();
+    if (!new_req_window_gtkb ||
+        !_mldsa_selector_check ("new CSR", new_req_window_gtkb, "1",
+                                on_new_req_privkey_type_toggle,
+                                new_req_window_read_key_choice)) {
+        if (!new_req_window_gtkb)
+            fail_test ("mldsa-selector", "new_req_window_gtkb is NULL");
+        _mldsa_close (&new_req_window_gtkb, "new_req_window");
+        goto out;
+    }
+    _mldsa_close (&new_req_window_gtkb, "new_req_window");
+    rc = 0;
+
+out:
+    if (fixture_path[0]) {
+        ca_file_close ();
+        fixture_teardown ();
+    }
+    {
+        int crits = critical_messages_check_and_reset ("mldsa-selector");
+        return (rc == 0 && crits == 0) ? 0 : 1;
+    }
+}
+
 /* Verify the country GtkDropDown has a search expression set and that
  * the expression correctly resolves item strings for filtering.
  * Regression test for the missing gtk_drop_down_set_expression() fix. */
@@ -2305,6 +2461,7 @@ main (int argc, char **argv)
         scenario_import_certificate ();
         scenario_wizard_window ();
         scenario_keylength_selector ();
+        scenario_mldsa_selectors ();
         scenario_country_search ();
         scenario_expiry_banner ();
         scenario_search_filter ();

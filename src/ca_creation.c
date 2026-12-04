@@ -133,6 +133,26 @@ gpointer ca_creation_thread (gpointer data)
 		}
 
 		break;
+
+	case 4: /* ML-DSA */
+		g_mutex_lock(&ca_creation_thread_status_mutex);
+		ca_creation_message = g_strdup_printf (_("Generating new ML-DSA-%d key pair"),
+		                                  creation_data->key_bitlength ? creation_data->key_bitlength : 87);
+		g_mutex_unlock (&ca_creation_thread_status_mutex);
+
+		error_message = tls_generate_mldsa_keys (creation_data, &private_key, &ca_key);
+
+		if (error_message) {
+			printf ("%s\n\n", error_message);
+			g_mutex_lock(&ca_creation_thread_status_mutex);
+			ca_creation_message = g_strdup_printf ("%s:\n%s",_("Key generation failed"), error_message);
+			ca_creation_thread_status = -1;
+			g_mutex_unlock (&ca_creation_thread_status_mutex);
+			tls_creation_data_free (creation_data);
+			return ca_creation_message;
+		}
+
+		break;
 	}
 
 	g_mutex_lock(&ca_creation_thread_status_mutex);

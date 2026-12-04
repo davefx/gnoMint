@@ -173,7 +173,26 @@ typedef enum {
 	TLS_KEY_TYPE_DSA   = 1,
 	TLS_KEY_TYPE_ECDSA = 2,
 	TLS_KEY_TYPE_EDDSA = 3,
+	/* ML-DSA (FIPS 204). key_bitlength holds the parameter set:
+	 * 44, 65 or 87. Only usable when tls_mldsa_available(). */
+	TLS_KEY_TYPE_MLDSA = 4,
 } TlsKeyType;
+
+/* TRUE when the GnuTLS we run against can actually generate and sign with
+ * ML-DSA keys. GnuTLS >= 3.8.10 declares the algorithms in its headers but
+ * only implements them when built with leancrypto, so this is a runtime
+ * probe (done once, then cached). */
+gboolean tls_mldsa_available (void);
+
+/* Digest to pass to GnuTLS signing calls for a key of algorithm `pk`:
+ * ML-DSA signs the message itself (GNUTLS_DIG_UNKNOWN); every other
+ * algorithm keeps `classic_default`. */
+gnutls_digest_algorithm_t tls_sign_digest_for_pk (int pk,
+                                                  gnutls_digest_algorithm_t classic_default);
+
+gchar * tls_generate_mldsa_keys (TlsCreationData *creation_data,
+                                 gchar **private_key,
+                                 gnutls_x509_privkey_t **key);
 
 gchar * tls_generate_pkcs8_encrypted_private_key (gchar *private_key, gchar *passphrase);
 gchar * tls_load_pkcs8_private_key (gchar *pem, gchar *passphrase, const gchar * key_id, gint *tls_error);

@@ -459,6 +459,22 @@ subject.&lt;/small&gt;</property>
                             <property name="selected">0</property>
                           </object>
                         </child>
+                        <child>
+                          <object class="GtkDropDown" id="mldsa_level_combo1">
+                            <property name="visible">0</property>
+                            <property name="hexpand">1</property>
+                            <property name="model">
+                              <object class="GtkStringList" id="mldsa_level_model1">
+                                <items>
+                                  <item translatable="yes">ML-DSA-44 (NIST level 2)</item>
+                                  <item translatable="yes">ML-DSA-65 (NIST level 3)</item>
+                                  <item translatable="yes">ML-DSA-87 (NIST level 5, CNSA 2.0)</item>
+                                </items>
+                              </object>
+                            </property>
+                            <property name="selected">2</property>
+                          </object>
+                        </child>
                       </object>
                     </child>
                     <child>
@@ -499,6 +515,15 @@ subject.&lt;/small&gt;</property>
                           <object class="GtkCheckButton" id="eddsa_radiobutton1">
                             <property name="halign">center</property>
                             <property name="label" translatable="1">Ed25519</property>
+                            <property name="focusable">1</property>
+                            <property name="use_underline">1</property>
+                            <property name="group">rsa_radiobutton1</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkCheckButton" id="mldsa_radiobutton1">
+                            <property name="halign">center</property>
+                            <property name="label" translatable="1">ML-DSA</property>
                             <property name="focusable">1</property>
                             <property name="use_underline">1</property>
                             <property name="group">rsa_radiobutton1</property>

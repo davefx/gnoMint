@@ -23,6 +23,8 @@
 #ifndef GNOMINTCLI
 
 void new_ca_window_display (void);
+void new_ca_window_read_key_choice (gint *key_type, gint *key_bitlength);
+void on_new_ca_privkey_type_toggle (GtkCheckButton *button, gpointer user_data);
 void new_ca_tab_activate (int tab_number);
 void on_cn_entry_changed (GtkEditable *editable,
                           gpointer user_data) ;

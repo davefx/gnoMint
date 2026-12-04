@@ -86,6 +86,17 @@ void new_ca_window_display()
 	if (w) g_signal_connect(w, "notify::active", G_CALLBACK(on_new_ca_privkey_type_toggle), NULL);
 	w = GTK_WIDGET(gtk_builder_get_object(new_ca_window_gtkb, "eddsa_radiobutton"));
 	if (w) g_signal_connect(w, "notify::active", G_CALLBACK(on_new_ca_privkey_type_toggle), NULL);
+	w = GTK_WIDGET(gtk_builder_get_object(new_ca_window_gtkb, "mldsa_radiobutton"));
+	if (w) {
+		g_signal_connect(w, "notify::active", G_CALLBACK(on_new_ca_privkey_type_toggle), NULL);
+		/* ML-DSA needs a GnuTLS built with leancrypto: offer it only
+		 * when the runtime probe says it works, and say why if not. */
+		if (! tls_mldsa_available ()) {
+			gtk_widget_set_sensitive (w, FALSE);
+			gtk_widget_set_tooltip_text (w, _("Not available: this GnuTLS has no post-quantum "
+			                                  "support (it must be built with leancrypto)."));
+		}
+	}
 
 	w = GTK_WIDGET(gtk_builder_get_object(new_ca_window_gtkb, "new_ca_pwd_protect_yes_radiobutton"));
 	if (w) g_signal_connect(w, "toggled", G_CALLBACK(on_new_ca_pwd_protect_radiobutton_toggled), NULL);
@@ -154,6 +165,8 @@ G_MODULE_EXPORT void on_new_ca_privkey_type_toggle (GtkCheckButton *button,
 	GtkCheckButton *rsatoggle   = GTK_CHECK_BUTTON (gtk_builder_get_object (new_ca_window_gtkb, "rsa_radiobutton"));
 	GtkCheckButton *dsatoggle   = GTK_CHECK_BUTTON (gtk_builder_get_object (new_ca_window_gtkb, "dsa_radiobutton"));
 	GtkCheckButton *ecdsatoggle = GTK_CHECK_BUTTON (gtk_builder_get_object (new_ca_window_gtkb, "ecdsa_radiobutton"));
+	GtkCheckButton *mldsatoggle = GTK_CHECK_BUTTON (gtk_builder_get_object (new_ca_window_gtkb, "mldsa_radiobutton"));
+	GtkWidget      *mldsa_combo = GTK_WIDGET (gtk_builder_get_object (new_ca_window_gtkb, "mldsa_level_combo"));
 	GtkCheckButton *eddsatoggle = GTK_CHECK_BUTTON (gtk_builder_get_object (new_ca_window_gtkb, "eddsa_radiobutton"));
 
 	GtkAdjustment *adj = GTK_ADJUSTMENT (gtk_builder_get_object (new_ca_window_gtkb, "adjustmentCAKeyLength"));
@@ -161,6 +174,9 @@ G_MODULE_EXPORT void on_new_ca_privkey_type_toggle (GtkCheckButton *button,
 	GtkWidget *combo   = GTK_WIDGET (gtk_builder_get_object (new_ca_window_gtkb, "ecdsa_curve_combo"));
 	GtkLabel  *label   = GTK_LABEL  (gtk_builder_get_object (new_ca_window_gtkb, "label21"));
 	gdouble    value   = gtk_spin_button_get_value (GTK_SPIN_BUTTON (spin));
+
+	if (mldsa_combo)
+		gtk_widget_set_visible (mldsa_combo, FALSE);
 
 	if (rsatoggle && gtk_check_button_get_active (rsatoggle)) {
 		gtk_adjustment_set_upper (adj, 10240);
@@ -189,6 +205,14 @@ G_MODULE_EXPORT void on_new_ca_privkey_type_toggle (GtkCheckButton *button,
 		}
 		if (label) {
 			gtk_label_set_text (label, _("ECDSA curve:"));
+			gtk_widget_set_visible(GTK_WIDGET(label), TRUE);
+		}
+	} else if (mldsatoggle && gtk_check_button_get_active (mldsatoggle)) {
+		gtk_widget_set_visible(spin, FALSE);
+		if (combo) gtk_widget_set_visible(combo, FALSE);
+		if (mldsa_combo) gtk_widget_set_visible (mldsa_combo, TRUE);
+		if (label) {
+			gtk_label_set_text (label, _("ML-DSA parameter set:"));
 			gtk_widget_set_visible(GTK_WIDGET(label), TRUE);
 		}
 	} else if (eddsatoggle && gtk_check_button_get_active(eddsatoggle)) {
@@ -321,6 +345,47 @@ __new_ca_commit_password_cb (gchar *password, gpointer user_data)
 	creation_process_window_ca_display (ca_creation_data);
 }
 
+/* Key type and size currently chosen in the window: TLS_KEY_TYPE_* and
+ * bit length (RSA/DSA), curve size (ECDSA), 0 (Ed25519) or ML-DSA
+ * parameter set (44/65/87). Walks the radios most specific first. */
+void
+new_ca_window_read_key_choice (gint *key_type, gint *key_bitlength)
+{
+	GtkWidget *mldsa = GTK_WIDGET (gtk_builder_get_object (new_ca_window_gtkb, "mldsa_radiobutton"));
+	GtkWidget *eddsa = GTK_WIDGET (gtk_builder_get_object (new_ca_window_gtkb, "eddsa_radiobutton"));
+	GtkWidget *ecdsa = GTK_WIDGET (gtk_builder_get_object (new_ca_window_gtkb, "ecdsa_radiobutton"));
+	GtkWidget *dsa   = GTK_WIDGET (gtk_builder_get_object (new_ca_window_gtkb, "dsa_radiobutton"));
+
+	if (mldsa && gtk_widget_get_sensitive (mldsa) &&
+	    gtk_check_button_get_active (GTK_CHECK_BUTTON (mldsa)))
+		*key_type = TLS_KEY_TYPE_MLDSA;
+	else if (eddsa && gtk_check_button_get_active (GTK_CHECK_BUTTON (eddsa)))
+		*key_type = TLS_KEY_TYPE_EDDSA;
+	else if (ecdsa && gtk_check_button_get_active (GTK_CHECK_BUTTON (ecdsa)))
+		*key_type = TLS_KEY_TYPE_ECDSA;
+	else if (dsa && gtk_check_button_get_active (GTK_CHECK_BUTTON (dsa)))
+		*key_type = TLS_KEY_TYPE_DSA;
+	else
+		*key_type = TLS_KEY_TYPE_RSA;
+
+	if (*key_type == TLS_KEY_TYPE_MLDSA) {
+		static const int levels[] = { 44, 65, 87 };
+		GtkDropDown *dd = GTK_DROP_DOWN (gtk_builder_get_object (new_ca_window_gtkb, "mldsa_level_combo"));
+		guint sel = dd ? gtk_drop_down_get_selected (dd) : GTK_INVALID_LIST_POSITION;
+		*key_bitlength = (sel < G_N_ELEMENTS (levels)) ? levels[sel] : 87;
+	} else if (*key_type == TLS_KEY_TYPE_ECDSA) {
+		static const int ecdsa_bitlengths[] = { 256, 384, 521 };
+		GtkDropDown *dd = GTK_DROP_DOWN (gtk_builder_get_object (new_ca_window_gtkb, "ecdsa_curve_combo"));
+		guint sel = dd ? gtk_drop_down_get_selected (dd) : GTK_INVALID_LIST_POSITION;
+		*key_bitlength = (sel < G_N_ELEMENTS (ecdsa_bitlengths)) ? ecdsa_bitlengths[sel] : 256;
+	} else if (*key_type == TLS_KEY_TYPE_EDDSA) {
+		*key_bitlength = 0;  /* fixed by the curve */
+	} else {
+		GtkWidget *spin = GTK_WIDGET (gtk_builder_get_object (new_ca_window_gtkb, "keylength_spinbutton"));
+		*key_bitlength = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (spin));
+	}
+}
+
 G_MODULE_EXPORT void on_new_ca_commit_clicked (GtkButton *widg,
 			       gpointer user_data)
 {
@@ -399,40 +464,7 @@ G_MODULE_EXPORT void on_new_ca_commit_clicked (GtkButton *widg,
 		ca_creation_data->subject_alt_name = NULL;
 	}
 
-	{
-		/* Walk the radio group in priority order so the most
-		 * specific selection wins (eddsa > ecdsa > dsa > rsa). */
-		GtkWidget *eddsa = GTK_WIDGET (
-		    gtk_builder_get_object (new_ca_window_gtkb, "eddsa_radiobutton"));
-		GtkWidget *ecdsa = GTK_WIDGET (
-		    gtk_builder_get_object (new_ca_window_gtkb, "ecdsa_radiobutton"));
-		GtkWidget *dsa   = GTK_WIDGET (
-		    gtk_builder_get_object (new_ca_window_gtkb, "dsa_radiobutton"));
-		if (eddsa && gtk_check_button_get_active (GTK_CHECK_BUTTON (eddsa)))
-			ca_creation_data->key_type = 3; /* EdDSA */
-		else if (ecdsa && gtk_check_button_get_active (GTK_CHECK_BUTTON (ecdsa)))
-			ca_creation_data->key_type = 2; /* ECDSA */
-		else if (dsa && gtk_check_button_get_active (GTK_CHECK_BUTTON (dsa)))
-			ca_creation_data->key_type = 1; /* DSA */
-		else
-			ca_creation_data->key_type = 0; /* RSA */
-	}
-
-	if (ca_creation_data->key_type == 2 /* ECDSA */) {
-		/* Read the curve from the ECDSA dropdown.
-		 * Index 0=P-256, 1=P-384, 2=P-521. */
-		static const int ecdsa_bitlengths[] = { 256, 384, 521 };
-		GtkDropDown *curve_dd = GTK_DROP_DOWN (
-			gtk_builder_get_object (new_ca_window_gtkb, "ecdsa_curve_combo"));
-		guint sel = curve_dd ? gtk_drop_down_get_selected (curve_dd) : GTK_INVALID_LIST_POSITION;
-		ca_creation_data->key_bitlength = (sel < G_N_ELEMENTS (ecdsa_bitlengths)) ? ecdsa_bitlengths[sel] : 256;
-	} else if (ca_creation_data->key_type == 3 /* EdDSA */) {
-		ca_creation_data->key_bitlength = 0;  /* fixed by the curve */
-	} else {
-		widget = GTK_WIDGET (gtk_builder_get_object (new_ca_window_gtkb, "keylength_spinbutton"));
-		active = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON (widget));
-		ca_creation_data->key_bitlength = active;
-	}
+	new_ca_window_read_key_choice (&ca_creation_data->key_type, &ca_creation_data->key_bitlength);
 
 	widget = GTK_WIDGET(gtk_builder_get_object (new_ca_window_gtkb, "months_before_expiration_spinbutton"));
 	active = gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON(widget));

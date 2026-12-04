@@ -285,6 +285,68 @@ int ca_cli_callback_listcsr (int argc, char **argv)
 
 
 
+/* ---- Key type prompts shared by addca and addcsr ---------------------- */
+
+static gboolean
+__ca_cli_is_mldsa_word (const gchar *word)
+{
+	return ! g_ascii_strcasecmp (word, "ML-DSA") || ! g_ascii_strcasecmp (word, "MLDSA");
+}
+
+/* TRUE if `word` names a key type we can create. Choosing ML-DSA on a
+ * GnuTLS without post-quantum support explains why and asks again. */
+static gboolean
+__ca_cli_key_type_word_ok (const gchar *word)
+{
+	if (! word)
+		return FALSE;
+	if (__ca_cli_is_mldsa_word (word)) {
+		if (tls_mldsa_available ())
+			return TRUE;
+		printf (_("ML-DSA is not available: this GnuTLS has no post-quantum "
+		          "support (it must be built with leancrypto). Please choose "
+		          "another key type.\n"));
+		return FALSE;
+	}
+	return ! g_ascii_strcasecmp (word, "RSA") ||
+	       ! g_ascii_strcasecmp (word, "DSA") ||
+	       ! g_ascii_strcasecmp (word, "ECDSA") ||
+	       ! g_ascii_strcasecmp (word, "Ed25519");
+}
+
+static const gchar *
+__ca_cli_key_type_prompt (void)
+{
+	return tls_mldsa_available ()
+	    ? _("Enter type of key you are going to create (RSA/DSA/ECDSA/Ed25519/ML-DSA)")
+	    : _("Enter type of key you are going to create (RSA/DSA/ECDSA/Ed25519)");
+}
+
+static const gchar *
+__ca_cli_key_type_name (gint key_type)
+{
+	switch (key_type) {
+	case TLS_KEY_TYPE_MLDSA: return "ML-DSA";
+	case TLS_KEY_TYPE_EDDSA: return "Ed25519";
+	case TLS_KEY_TYPE_ECDSA: return "ECDSA";
+	case TLS_KEY_TYPE_DSA:   return "DSA";
+	default:                 return "RSA";
+	}
+}
+
+/* ML-DSA parameter set: 44, 65 or 87 (default 87, the CNSA 2.0 one). */
+static gint
+__ca_cli_ask_mldsa_level (gint current)
+{
+	gint level;
+	gint def = (current == 44 || current == 65 || current == 87) ? current : 87;
+	do {
+		level = dialog_ask_for_number (_("Enter ML-DSA parameter set (44, 65 or 87)"),
+		                               44, 87, def);
+	} while (level != 44 && level != 65 && level != 87);
+	return level;
+}
+
 int ca_cli_callback_addcsr (int argc, char **argv)
 {
 	gboolean with_ca_id = FALSE;
@@ -430,16 +492,9 @@ int ca_cli_callback_addcsr (int argc, char **argv)
 				g_free (aux);
 
 			aux = dialog_ask_for_string (
-			    _("Enter type of key you are going to create "
-			      "(RSA/DSA/ECDSA/Ed25519)"),
-			    csr_creation_data->key_type == 3 ? "Ed25519" :
-			    csr_creation_data->key_type == 2 ? "ECDSA" :
-			    csr_creation_data->key_type == 1 ? "DSA" : "RSA");
-		} while (g_ascii_strcasecmp (aux, "RSA") &&
-		         g_ascii_strcasecmp (aux, "DSA") &&
-		         g_ascii_strcasecmp (aux, "ECDSA") &&
-		         g_ascii_strcasecmp (aux, "Ed25519") &&
-		         g_ascii_strcasecmp (aux, "ED25519"));
+			    (gchar *) __ca_cli_key_type_prompt (),
+			    (gchar *) __ca_cli_key_type_name (csr_creation_data->key_type));
+		} while (! __ca_cli_key_type_word_ok (aux));
 
 		if (! g_ascii_strcasecmp (aux, "RSA")) {
 			csr_creation_data->key_type = 0;
@@ -450,6 +505,9 @@ int ca_cli_callback_addcsr (int argc, char **argv)
 		} else if (! g_ascii_strcasecmp (aux, "ECDSA")) {
 			csr_creation_data->key_type = 2;
 			max_key_length = 521;
+		} else if (__ca_cli_is_mldsa_word (aux)) {
+			csr_creation_data->key_type = TLS_KEY_TYPE_MLDSA;
+			max_key_length = 0; /* parameter set, asked below */
 		} else {
 			csr_creation_data->key_type = 3; /* Ed25519 */
 			max_key_length = 0; /* fixed */
@@ -474,6 +532,8 @@ int ca_cli_callback_addcsr (int argc, char **argv)
 			} while (csr_creation_data->key_bitlength != 256 &&
 			         csr_creation_data->key_bitlength != 384 &&
 			         csr_creation_data->key_bitlength != 521);
+		} else if (csr_creation_data->key_type == TLS_KEY_TYPE_MLDSA) {
+			csr_creation_data->key_bitlength = __ca_cli_ask_mldsa_level (csr_creation_data->key_bitlength);
 		} else if (csr_creation_data->key_type == 3 /* Ed25519 */) {
 			csr_creation_data->key_bitlength = 0;
 		} else {
@@ -505,12 +565,11 @@ int ca_cli_callback_addcsr (int argc, char **argv)
 			printf (_("\tSubject Alternative Names: %s\n"), csr_creation_data->subject_alt_name);
 		printf (_("Key pair\n"));
 		{
-			const gchar *type_name =
-			    csr_creation_data->key_type == 3 ? "Ed25519" :
-			    csr_creation_data->key_type == 2 ? "ECDSA" :
-			    csr_creation_data->key_type == 1 ? "DSA" : "RSA";
+			const gchar *type_name = __ca_cli_key_type_name (csr_creation_data->key_type);
 			printf (_("\tType: %s\n"), type_name);
-			if (csr_creation_data->key_type == 3)
+			if (csr_creation_data->key_type == TLS_KEY_TYPE_MLDSA)
+				printf (_("\tParameter set: ML-DSA-%d\n"), csr_creation_data->key_bitlength);
+			else if (csr_creation_data->key_type == 3)
 				printf (_("\tKey size: fixed (Ed25519)\n"));
 			else if (csr_creation_data->key_type == 2)
 				printf (_("\tCurve: P-%d\n"), csr_creation_data->key_bitlength);
@@ -622,16 +681,9 @@ int ca_cli_callback_addca (int argc, char **argv)
 				g_free (aux);
 
 			aux = dialog_ask_for_string (
-			    _("Enter type of key you are going to create "
-			      "(RSA/DSA/ECDSA/Ed25519)"),
-			    ca_creation_data->key_type == 3 ? "Ed25519" :
-			    ca_creation_data->key_type == 2 ? "ECDSA" :
-			    ca_creation_data->key_type == 1 ? "DSA" : "RSA");
-		} while (g_ascii_strcasecmp (aux, "RSA") &&
-		         g_ascii_strcasecmp (aux, "DSA") &&
-		         g_ascii_strcasecmp (aux, "ECDSA") &&
-		         g_ascii_strcasecmp (aux, "Ed25519") &&
-		         g_ascii_strcasecmp (aux, "ED25519"));
+			    (gchar *) __ca_cli_key_type_prompt (),
+			    (gchar *) __ca_cli_key_type_name (ca_creation_data->key_type));
+		} while (! __ca_cli_key_type_word_ok (aux));
 
 		if (! g_ascii_strcasecmp (aux, "RSA")) {
 			ca_creation_data->key_type = 0;
@@ -639,6 +691,8 @@ int ca_cli_callback_addca (int argc, char **argv)
 			ca_creation_data->key_type = 1;
 		} else if (! g_ascii_strcasecmp (aux, "ECDSA")) {
 			ca_creation_data->key_type = 2;
+		} else if (__ca_cli_is_mldsa_word (aux)) {
+			ca_creation_data->key_type = TLS_KEY_TYPE_MLDSA;
 		} else {
 			ca_creation_data->key_type = 3; /* Ed25519 */
 		}
@@ -658,6 +712,8 @@ int ca_cli_callback_addca (int argc, char **argv)
 			} while (ca_creation_data->key_bitlength != 256 &&
 			         ca_creation_data->key_bitlength != 384 &&
 			         ca_creation_data->key_bitlength != 521);
+		} else if (ca_creation_data->key_type == TLS_KEY_TYPE_MLDSA) {
+			ca_creation_data->key_bitlength = __ca_cli_ask_mldsa_level (ca_creation_data->key_bitlength);
 		} else if (ca_creation_data->key_type == 3 /* Ed25519 */) {
 			ca_creation_data->key_bitlength = 0;
 		} else {
@@ -720,13 +776,13 @@ int ca_cli_callback_addca (int argc, char **argv)
 			printf (_("\tSubject Alternative Names: %s\n"), ca_creation_data->subject_alt_name);
 		printf (_("Key pair\n"));
 		{
-			const gchar *type_name =
-			    ca_creation_data->key_type == 3 ? "Ed25519" :
-			    ca_creation_data->key_type == 2 ? "ECDSA" :
-			    ca_creation_data->key_type == 1 ? "DSA" : "RSA";
+			const gchar *type_name = __ca_cli_key_type_name (ca_creation_data->key_type);
 			printf (_("\tType: %s\n"), type_name);
 		}
-		printf (_("\tKey bitlength: %d\n"), ca_creation_data->key_bitlength);
+		if (ca_creation_data->key_type == TLS_KEY_TYPE_MLDSA)
+			printf (_("\tParameter set: ML-DSA-%d\n"), ca_creation_data->key_bitlength);
+		else
+			printf (_("\tKey bitlength: %d\n"), ca_creation_data->key_bitlength);
 		printf (_("Validity\n"));
 		printf (_("Validity:\n"));
 		gnomint_gmtime (ca_creation_data->activation, &timer);
