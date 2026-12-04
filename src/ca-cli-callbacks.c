@@ -984,6 +984,7 @@ int ca_cli_callback_sign (int argc, char **argv)
 	if (cert_creation_data->key_months_before_expiration == 0) {
 		g_free (cert_creation_data);
 		printf (_("Operation cancelled.\n"));
+		return 0;
 	}
 
 	cert_creation_data->ca = ca_file_policy_get_int (ca_id, "CA");
