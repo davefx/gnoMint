@@ -26,7 +26,7 @@ jobs:
             libgtk-4-dev libglib2.0-dev \
             libgnutls28-dev gnutls-bin \
             libsqlite3-dev libgcrypt20-dev libreadline-dev \
-            libgdk-pixbuf2.0-dev \
+            libgdk-pixbuf-2.0-dev \
             gettext autopoint intltool iso-codes \
             weston mutter \
             python3-gi gir1.2-atspi-2.0 at-spi2-core dbus-x11 \
