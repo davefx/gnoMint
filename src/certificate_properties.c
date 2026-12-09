@@ -356,7 +356,7 @@ G_MODULE_EXPORT void certificate_properties_close_clicked (const char *certifica
 
 gchar * __certificate_properties_dump_raw_data(const unsigned char *buffer, size_t buffer_size)
 {
-	const gint BYTES_PER_LINE = 16;
+	enum { BYTES_PER_LINE = 16 };
 	gchar *result = g_new0 (gchar, 4 * buffer_size);
 	size_t i;
 	gchar *result_iterator = result;
@@ -451,7 +451,7 @@ gchar * __certificate_properties_dump_RDNSequence(const gchar *buffer, gsize buf
 
 gchar * __certificate_properties_dump_key_usage(guint key_usage)
 {
-	const gint BUFFER_SIZE_MAX = 1024;
+	enum { BUFFER_SIZE_MAX = 1024 };
 	gchar *result = g_new0 (gchar, BUFFER_SIZE_MAX + 1);
 	gchar *buffer_iterator = result;
 	if (key_usage & GNUTLS_KEY_DIGITAL_SIGNATURE)
@@ -835,7 +835,7 @@ void __certificate_properties_fill_cert_ext_SubjectKeyIdentifier (GnomintPropNod
 {
 	guint critical;
 	gint result;
-	const gint BUFFER_SIZE_MAX = 256;
+	enum { BUFFER_SIZE_MAX = 256 };
 	gchar buffer[BUFFER_SIZE_MAX];
 	gsize buffer_size = BUFFER_SIZE_MAX;
 	gchar *hex_buffer;
@@ -890,7 +890,7 @@ static void __certificate_properties_fill_cert_ext_AltName (GnomintPropNode *par
 	{
 		gint result;
 		guint critical;
-		const gint BUFFER_SIZE_MAX = 1024;
+		enum { BUFFER_SIZE_MAX = 1024 };
 		gchar buffer[BUFFER_SIZE_MAX];
 		gsize buffer_size = BUFFER_SIZE_MAX;
 		gchar *hex_buffer;
@@ -1049,7 +1049,7 @@ void __certificate_properties_fill_cert_ext_CRLDistributionPoints (GnomintPropNo
 	{
 		gint result;
 		guint critical;
-		const gint BUFFER_SIZE_MAX = 1024;
+		enum { BUFFER_SIZE_MAX = 1024 };
 		gchar buffer[BUFFER_SIZE_MAX];
 		gsize buffer_size = BUFFER_SIZE_MAX;
 		gchar *hex_buffer;
@@ -1126,7 +1126,7 @@ void __certificate_properties_fill_cert_ext_AuthorityKeyIdentifier (GnomintPropN
 {
 	gint result;
 	guint critical;
-	const gint BUFFER_SIZE_MAX = 256;
+	enum { BUFFER_SIZE_MAX = 256 };
 	gchar buffer[BUFFER_SIZE_MAX];
 	gsize buffer_size = BUFFER_SIZE_MAX;
 	gchar *hex_buffer = NULL;
@@ -1149,7 +1149,7 @@ void __certificate_properties_fill_cert_ext_ExtKeyUsage (GnomintPropNode *parent
 							  gnutls_x509_crt_t *certificate)
 {
 	gint i;
-	const gint BUFFER_SIZE_MAX = 1024;
+	enum { BUFFER_SIZE_MAX = 1024 };
 	gchar usage_buffer[BUFFER_SIZE_MAX];
 	gchar *usage_buffer_iterator = usage_buffer;
 
@@ -1186,7 +1186,7 @@ void __certificate_properties_fill_cert_ext (GnomintPropNode *parent,
 					      gnutls_x509_crt_t *certificate)
 {
 	gint result;
-	const gint OID_SIZE_MAX = 128;
+	enum { OID_SIZE_MAX = 128 };
 	gchar oid[OID_SIZE_MAX];
 	gsize oid_size = OID_SIZE_MAX;
 	guint critical;
@@ -1227,7 +1227,7 @@ void __certificate_properties_fill_cert_ext (GnomintPropNode *parent,
 		if (function)
 			function(ext_item, certificate);
 		else {
-			const gint BUFFER_SIZE_MAX = 1024;
+			enum { BUFFER_SIZE_MAX = 1024 };
 			gchar buffer[BUFFER_SIZE_MAX];
 			gsize buffer_size = BUFFER_SIZE_MAX;
                         gchar *hex_buffer = NULL;
