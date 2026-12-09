@@ -22,7 +22,8 @@ TESTS = check_y2k38 check_ui_consistency \
         check_cli_y2038_import.sh check_cli_y2038_backfill.sh \
         check_cli_mldsa.sh check_build_without_mldsa.sh \
         check_cli_expired_ca.sh check_cli_sign_cancel.sh \
-        check_cli_crl_reasons.sh check_cli_ian.sh
+        check_cli_crl_reasons.sh check_cli_ian.sh \
+        check_cli_import_match.sh
 check_PROGRAMS = check_y2k38 check_ui_consistency check_workflows
 
 EXTRA_DIST = run-headless.sh run-gui-test.sh \
@@ -37,7 +38,7 @@ EXTRA_DIST = run-headless.sh run-gui-test.sh \
              check_cli_y2038_backfill.sh check_cli_mldsa.sh \
              check_build_without_mldsa.sh check_cli_expired_ca.sh \
              check_cli_sign_cancel.sh check_cli_crl_reasons.sh \
-             check_cli_ian.sh
+             check_cli_ian.sh check_cli_import_match.sh
 
 AM_TESTS_ENVIRONMENT = \
 	CC='$(CC)' abs_top_srcdir='$(abs_top_srcdir)' \

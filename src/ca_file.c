@@ -2081,6 +2081,108 @@ gchar * ca_file_insert_imported_privkey (const gchar *privkey_pem)
 
 }
 
+/* After importing a certificate that has no private key of its own, look for a
+ * pending CSR in the database that was generated for the same key pair (same
+ * public key id) and still holds its private key. If found, copy that private
+ * key onto the certificate, so the imported cert becomes immediately usable.
+ *
+ * The stored private key is encrypted with a key derived from the subject DN
+ * (see pkey_manage_crypt_w_pwd), so adoption is only performed when the
+ * certificate and the CSR share the same subject DN — which is the case when
+ * the certificate is the signed form of that CSR. The encrypted blob is then
+ * copied verbatim; no password is needed.
+ *
+ * When `commit` is FALSE the database is left unchanged (a dry run that only
+ * reports whether a match exists), so callers can confirm with the user before
+ * the second, committing call. Returns TRUE if a matching CSR was found;
+ * *matched_csr_id (if non-NULL) is set to the source CSR's id (0 when nothing
+ * matched). */
+gboolean ca_file_adopt_csr_key_for_cert (guint64 cert_id, gboolean commit, guint64 *matched_csr_id)
+{
+        if (matched_csr_id)
+                *matched_csr_id = 0;
+
+#ifdef ADVANCED_GNUTLS
+        gchar *cert_pem = NULL, *cert_pubkey_id = NULL, *cert_dn = NULL;
+        gchar *error = NULL, **table = NULL;
+        gint rows = 0, cols = 0, i;
+        gboolean adopted = FALSE;
+        gchar **krow;
+        TlsCert *cert = NULL;
+        /* Only adopt when the certificate has no key of its own yet. */
+        krow = __ca_file_get_single_row (ca_db,
+            "SELECT private_key_in_db FROM certificates WHERE id=%"GNOMINT_GUINT64_FORMAT, cert_id);
+        if (! krow)
+                return FALSE;
+        if (krow[0] && atoi (krow[0])) {
+                g_strfreev (krow);
+                return FALSE;
+        }
+        g_strfreev (krow);
+
+        cert_pem = ca_file_get_public_pem_from_id (CA_FILE_ELEMENT_TYPE_CERT, cert_id);
+        if (! cert_pem)
+                return FALSE;
+        cert = tls_parse_cert_pem (cert_pem);
+        cert_pubkey_id = tls_get_public_key_id (cert_pem);
+        cert_dn = (cert && cert->dn) ? g_strdup (cert->dn) : NULL;
+        g_free (cert_pem);
+        if (cert)
+                tls_cert_free (cert);
+        if (! cert_pubkey_id || ! cert_dn) {
+                g_free (cert_pubkey_id);
+                g_free (cert_dn);
+                return FALSE;
+        }
+
+        if (sqlite3_get_table (ca_db,
+            "SELECT id, pem, private_key, dn FROM cert_requests WHERE private_key_in_db=1;",
+            &table, &rows, &cols, &error)) {
+                g_free (error);
+                g_free (cert_pubkey_id);
+                g_free (cert_dn);
+                return FALSE;
+        }
+
+        for (i = 1; i <= rows; i++) {
+                gchar *csr_pubkey_id = tls_get_csr_public_key_id (table[(i * cols) + 1]);
+                const gchar *csr_dn = table[(i * cols) + 3];
+
+                if (csr_pubkey_id && ! strcmp (cert_pubkey_id, csr_pubkey_id) &&
+                    csr_dn && ! strcmp (cert_dn, csr_dn)) {
+                        if (matched_csr_id)
+                                *matched_csr_id = g_ascii_strtoull (table[i * cols], NULL, 10);
+
+                        if (! commit) {
+                                adopted = TRUE;   /* a match exists */
+                        } else {
+                                gchar *sql = sqlite3_mprintf (
+                                    "UPDATE certificates SET private_key_in_db=1, private_key='%q' "
+                                    "WHERE id=%"GNOMINT_GUINT64_FORMAT, table[(i * cols) + 2], cert_id);
+                                if (! sqlite3_exec (ca_db, sql, NULL, NULL, &error)) {
+                                        adopted = TRUE;
+                                } else {
+                                        g_free (error);
+                                        error = NULL;
+                                }
+                                sqlite3_free (sql);
+                        }
+                        g_free (csr_pubkey_id);
+                        break;
+                }
+                g_free (csr_pubkey_id);
+        }
+
+        sqlite3_free_table (table);
+        g_free (cert_pubkey_id);
+        g_free (cert_dn);
+        return adopted;
+#else
+        (void) cert_id;
+        return FALSE;
+#endif
+}
+
 
 int __ca_file_get_revoked_certs_add_certificate (void *pArg, int argc, char **argv, char **columnNames)
 {
