@@ -47,6 +47,7 @@ modernised codebase, a test suite, and a batch of new conveniences.
 | DSA | Legacy, included for compatibility. |
 | ECDSA | NIST prime curves: P-256, P-384, P-521. |
 | Ed25519 | Modern, fixed-size, fast signatures. |
+| ML-DSA *(new in 1.7.0)* | Post-quantum (FIPS 204): ML-DSA-44, -65 and -87. Needs a GnuTLS built with leancrypto. |
 
 ECDSA and Ed25519 support [landed in 1.4.0](https://github.com/davefx/gnoMint/issues/49)
 and is available from both the New-CA and New-CSR dialogs.
@@ -115,13 +116,19 @@ carry those per-entry reason codes and a monotonic **CRL Number**
 extension, both required by RFC 5280 for standards-compliant revocation
 lists.
 
+### No signing with an expired CA *(new in 1.7.0)*
+
+A certificate signed by a CA that has already expired is born expired
+and can never validate, so gnoMint refuses to issue it (GUI and CLI,
+including renewal).
+
 ### Full-chain export (issue [#52](https://github.com/davefx/gnoMint/issues/52))
 
 Right-click any leaf cert and choose **Export full certificate chain**.
 You get a single PEM bundle in web-server order — leaf first, root last
 — ready to drop into Apache, nginx, HAProxy, etc.
 
-### Renewal *(in progress for the next release)*
+### Renewal
 
 Take an existing cert and re-issue it with a fresh validity period,
 keeping subject, SAN, extensions and key.

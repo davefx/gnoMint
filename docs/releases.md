@@ -15,6 +15,33 @@ file.
 
 ---
 
+## 1.7.0 — "Quantum Forge" (2026-12-09)
+
+Post-quantum keys, standards-compliant revocation and a new application ID.
+
+Highlights:
+
+- **ML-DSA (FIPS 204) keys** for CAs and requests: ML-DSA-44, -65 and -87.
+  Available when GnuTLS (3.8.10 or later) was built with leancrypto;
+  otherwise the option is greyed out and gnoMint tells you why.
+- **Issuer Alternative Name**, copied from the CA's SAN by default and
+  editable when signing.
+- **Revocation reason codes and CRL numbers** (RFC 5280), from the GUI
+  and from `revoke --reason` in the CLI.
+- **Importing a signed certificate completes its pending request**: the
+  request's private key is attached automatically.
+- **No more signing with an expired CA.**
+- **New application ID `io.github.davefx.gnoMint`** (was
+  `org.gnome.gnomint`). Saved preferences reset to their defaults once.
+
+The CA database is upgraded from version 12 to 13 on first open; older
+gnoMint versions can't open the upgraded file.
+
+See the full [NEWS](https://github.com/davefx/gnoMint/blob/master/NEWS)
+for the complete list.
+
+---
+
 ## 1.6.7 — "Tempered Anvil" (2026-06-16)
 
 Import fix.

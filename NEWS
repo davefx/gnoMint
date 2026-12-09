@@ -1,6 +1,46 @@
-* Version 1.7.0 (unreleased)
+* Version 1.7.0 "Quantum Forge" (2026.12.09)
 
-Application ID change.
+Post-quantum keys, standards-compliant revocation and a new application ID.
+
+- FEATURE: ML-DSA (FIPS 204) keys for CAs and certificate requests, with
+  the ML-DSA-44, ML-DSA-65 and ML-DSA-87 parameter sets (87 by default,
+  as CNSA 2.0 requires). GnuTLS 3.8.10 and later declares ML-DSA, but only
+  implements it when it was built with leancrypto (Fedora's is; Debian's
+  and Ubuntu's are not yet), so gnoMint checks at runtime whether it
+  really works. When it doesn't, the option is greyed out in the GUI and
+  refused in gnomint-cli, with the reason. gnoMint still builds against
+  GnuTLS older than 3.8.10, without ML-DSA.
+
+- FEATURE: Issuer Alternative Name (RFC 5280 4.2.1.7). Signed
+  certificates get an IAN copied from the issuing CA's Subject Alternative
+  Names. It can be edited or removed in the GUI sign dialog and in the
+  CLI `sign` command (type "none" to omit it). Certificate properties and
+  `showcert` display it.
+
+- FEATURE: Revocation reason codes and CRL numbers (RFC 5280 5.3.1 and
+  5.2.3). Revoking a certificate lets you pick a reason (GUI dropdown, or
+  `revoke --reason` and `revokemany --reason` in the CLI), and CRLs now
+  carry the per-entry reasonCode and a monotonic CRL Number. The CA
+  database goes from version 12 to 13 (a new column); the upgrade is
+  automatic, but older gnoMint versions can't open the upgraded file.
+
+- FEATURE: Importing a certificate that is the signed form of a pending
+  request (same public key and subject) now attaches the request's
+  private key to it, so a CSR generated in gnoMint and signed by an
+  external CA is usable as soon as you import the result.
+
+- FIX: gnoMint no longer signs certificates with a CA whose own
+  certificate has expired. Those certificates were born expired and could
+  never validate. Signing, addservercert and renewal refuse it, in the GUI
+  and in the CLI. A hidden GSettings key, allow-expired-ca-signing, lets
+  you override this, at your own risk.
+
+- FIX: Entering 0 months in gnomint-cli `sign` printed "Operation
+  cancelled." and then signed the certificate anyway (using already freed
+  data). It really cancels now.
+
+- FIX: The key-type radio buttons in the new CSR window formed a group
+  cycle that made GTK loop forever once a fifth button (ML-DSA) was added.
 
 - PACKAGING: The application ID has been changed from "org.gnome.gnomint"
   to "io.github.davefx.gnoMint". gnoMint is not part of the GNOME project,
@@ -9,7 +49,11 @@ Application ID change.
   file, AppStream metainfo, MIME package, icons and GSettings schema are
   all renamed accordingly. As a result, any preferences saved under the
   old GSettings schema are reset to their defaults on first run of this
-  version (only the brief 1.6.8 series used the org.gnome ID).
+  version (only the brief 1.6.8 series used the org.gnome ID). The
+  application/x-gnomint MIME type itself is unchanged.
+
+- PACKAGING: The AppStream homepage now points at the project site,
+  https://davefx.github.io/gnoMint/.
 
 
 * Version 1.6.8 "Tempered Anvil" (2026.06.20)
