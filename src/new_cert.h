@@ -41,6 +41,13 @@ void on_new_cert_commit_clicked (GtkButton *widg,
 				 gpointer user_data);
 #endif
 
+/* Decides whether the CA certificate in ca_pem may issue certificates now.
+ * Reads the hidden allow-expired-ca-signing preference into
+ * cd->allow_expired_ca. Returns a newly allocated error (expired CA, no
+ * override) or NULL; when the override lets an expired CA through, it warns
+ * the user that the result is non-compliant. Shared by GUI and CLI. */
+gchar *new_cert_check_ca_usable (const gchar *ca_pem, TlsCertCreationData *cd);
+
 #ifdef GNOMINTCLI
 const gchar *new_cert_sign_csr (guint64 csr_id, guint64 ca_id, TlsCertCreationData *cert_creation_data);
 #else

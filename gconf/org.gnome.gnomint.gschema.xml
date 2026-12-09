@@ -42,6 +42,21 @@
       </description>
     </key>
 
+    <key name="allow-expired-ca-signing" type="b">
+      <default>false</default>
+      <summary>Allow issuing certificates with an expired CA (non-compliant)</summary>
+      <description>
+        By default gnoMint refuses to sign certificates with a CA whose
+        own certificate has already expired, because RFC 5280 path
+        validation rejects any certificate whose issuer was not valid
+        at the time. Setting this to true lifts that restriction (with a
+        warning each time). The resulting certificates are non-compliant
+        and will not validate; this exists only for testing and for
+        recovering legacy setups. Deliberately not shown in the
+        Preferences dialog.
+      </description>
+    </key>
+
     <key name="crq-visible" type="b">
       <default>true</default>
       <summary>Certificate requests visibility</summary>

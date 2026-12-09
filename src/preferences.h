@@ -27,6 +27,8 @@ void preferences_set_gnome_keyring_export (gboolean new_value);
 
 gint preferences_get_expire_warning_days (void);
 
+gboolean preferences_get_allow_expired_ca_signing (void);
+
 void preferences_deinit (void);
 
 

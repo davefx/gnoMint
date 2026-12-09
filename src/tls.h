@@ -85,6 +85,11 @@ typedef struct {
 
 	gchar * subject_alt_name; // Comma-separated list of SANs (e.g., "DNS:example.com,DNS:*.example.com,IP:192.168.1.1")
 
+	/* Non-compliant override: let tls_generate_certificate sign with a CA
+	 * whose certificate has already expired. FALSE (the g_new0 default)
+	 * means refuse. Set from the hidden allow-expired-ca-signing key. */
+	gboolean allow_expired_ca;
+
 } TlsCertCreationData;
 
 typedef struct __TlsCert {	
@@ -208,6 +213,12 @@ gchar * tls_generate_self_signed_certificate (TlsCreationData * creation_data,
 gchar * tls_generate_csr (TlsCreationData * creation_data, 
 			  gnutls_x509_privkey_t *key,
 			  gchar ** csr);
+
+/* Returns a newly allocated, user-readable error if the CA certificate in
+ * ca_cert_pem must not issue certificates at time `now` (i.e. it has
+ * expired), or NULL if it may. allow_expired turns the expiry refusal off. */
+gchar * tls_ca_check_can_issue (const gchar *ca_cert_pem, time_t now,
+				gboolean allow_expired);
 
 gchar * tls_generate_certificate (TlsCertCreationData * creation_data,
 				  gchar *csr_pem,

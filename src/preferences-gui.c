@@ -167,6 +167,28 @@ void preferences_set_gnome_keyring_export (gboolean new_value)
 }
 
 
+gboolean preferences_get_allow_expired_ca_signing (void)
+{
+        /* Hidden, non-compliant override (no widget in the Preferences
+         * dialog). Defaults to FALSE when settings are not initialised. */
+        if (!preferences_settings)
+                return FALSE;
+        {
+                /* The key is newer than the rest of the schema: an older
+                 * installed gschema must yield the safe default instead of
+                 * making GLib abort. */
+                GSettingsSchema *schema = NULL;
+                gboolean has_key;
+                g_object_get (preferences_settings, "settings-schema", &schema, NULL);
+                has_key = schema && g_settings_schema_has_key (schema, "allow-expired-ca-signing");
+                if (schema)
+                        g_settings_schema_unref (schema);
+                if (! has_key)
+                        return FALSE;
+        }
+        return g_settings_get_boolean (preferences_settings, "allow-expired-ca-signing");
+}
+
 void preferences_deinit ()
 {
         g_object_unref (preferences_settings);
