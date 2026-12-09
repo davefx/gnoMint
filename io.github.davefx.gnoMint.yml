@@ -37,10 +37,7 @@ modules:
       # GSettings schema isn't compiled into a staged install, so do it here.
       - glib-compile-schemas /app/share/glib-2.0/schemas/
     sources:
-      # NOTE: the app ID is now io.github.davefx.gnoMint, but v1.6.8 still
-      # builds org.gnome.gnomint-named artifacts. Bump tag/commit to the first
-      # release that contains the app-ID rename before submitting to Flathub.
       - type: git
         url: https://github.com/davefx/gnoMint.git
-        tag: v1.6.8
-        commit: 3b4566950adecaa47acacb6889bd6a564d812f6d
+        tag: v1.7.0
+        commit: 9757ac1ceb1797d618b51d8e26d8229f8956d473

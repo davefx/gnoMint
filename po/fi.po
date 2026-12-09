@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnomint\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-06 18:48+0200\n"
+"Report-Msgid-Bugs-To: davefx@gmail.com\n"
+"POT-Creation-Date: 2026-12-09 05:46+0100\n"
 "PO-Revision-Date: 2009-06-03 22:28+0000\n"
 "Last-Translator: Ilkka Tuohela <hile@iki.fi>\n"
 "Language-Team: Finnish <fi@li.org>\n"
@@ -18,3069 +18,85 @@ msgstr ""
 "X-Launchpad-Export-Date: 2010-08-11 09:00+0000\n"
 "X-Generator: Launchpad (build Unknown)\n"
 
-#: src/ca.c:188
-#, c-format
-msgid "Bulk revoke completed with errors. First error: %s"
-msgstr ""
+#: gconf/io.github.davefx.gnoMint.gschema.xml:7
+msgid "Window size"
+msgstr "Ikkunan koko"
 
-#: src/ca.c:195
-#, fuzzy, c-format
-msgid "%d certificate revoked."
-msgid_plural "%d certificates revoked."
-msgstr[0] "Varmennuspyyntöjen näkyvyys"
-msgstr[1] "Varmennuspyyntöjen näkyvyys"
-
-#: src/ca.c:221
-#, c-format
-msgid "Bulk delete completed with errors. First error: %s"
-msgstr ""
-
-#: src/ca.c:236
+#: gconf/io.github.davefx.gnoMint.gschema.xml:8
 msgid ""
-"Certificate renewed. A new certificate with a fresh keypair has been added "
-"to the database alongside the original."
+"The (width,length) size gnoMint should take when started. This cannot be "
+"smaller than (320,200)."
 msgstr ""
 
-#: src/ca.c:590 src/ca-cli-callbacks.c:174 src/ca-cli-callbacks.c:188
-#: src/ca-cli-callbacks.c:203 src/ca-cli-callbacks.c:716
-#: src/ca-cli-callbacks.c:725 src/ca-cli-callbacks.c:1345
-#: src/ca-cli-callbacks.c:1354 src/certificate_properties.c:189
-#: src/certificate_properties.c:199
-msgid "%m/%d/%Y %R GMT"
-msgstr ""
-
-#: src/ca.c:593 src/ca-cli-callbacks.c:177 src/ca-cli-callbacks.c:191
-#: src/ca-cli-callbacks.c:206 src/ca-cli-callbacks.c:719
-#: src/ca-cli-callbacks.c:728 src/ca-cli-callbacks.c:1348
-#: src/ca-cli-callbacks.c:1357 src/certificate_properties.c:192
-#: src/certificate_properties.c:202
-msgid "%m/%d/%Y %H:%M GMT"
-msgstr ""
-
-#: src/ca.c:794 src/ca.c:1915 src/ca.c:1946 src/ca.c:2081 src/ca.c:2309
-#: src/ca.c:2337
-msgid "Yes"
-msgstr ""
-
-#: src/ca.c:918 src/ca_selector.c:247 src/certificate_properties.c:602
-msgid "Subject"
-msgstr ""
-
-#: src/ca.c:953 src/cert_diff.c:123
-msgid "Serial"
-msgstr ""
-
-#: src/ca.c:966 src/cert_diff.c:124
-msgid "Activation"
-msgstr ""
-
-#: src/ca.c:979 src/cert_diff.c:125
-msgid "Expiration"
-msgstr ""
-
-#: src/ca.c:992
-msgid "Revocation"
-msgstr ""
-
-#: src/ca.c:1035
-#, c-format
-msgid ""
-"Showing only the <b>%d certificate</b> expiring in the next %d days. Close "
-"this banner to show everything again."
-msgid_plural ""
-"Showing only the <b>%d certificates</b> expiring in the next %d days. Close "
-"this banner to show everything again."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ca.c:1046
-#, c-format
-msgid ""
-"<b>%d certificate</b> expires in the next %d days. Right-click it to renew "
-"with a fresh key."
-msgid_plural ""
-"<b>%d certificates</b> expire in the next %d days. Right-click each one to "
-"renew with a fresh key."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ca.c:1357 src/ca.c:1392 src/ca.c:1404 src/export.c:558 src/export.c:637
-msgid "There was an error while exporting certificate."
-msgstr ""
-
-#: src/ca.c:1359 src/ca.c:1394 src/ca.c:1406
-msgid "There was an error while exporting CSR."
-msgstr ""
-
-#: src/ca.c:1414 src/ca.c:1578
-msgid "Certificate exported successfully"
-msgstr ""
-
-#: src/ca.c:1415
-msgid "Certificate signing request exported successfully"
-msgstr ""
-
-#: src/ca.c:1433
-msgid "Export certificate"
-msgstr ""
-
-#: src/ca.c:1435
-msgid "Export certificate signing request"
-msgstr ""
-
-#: src/ca.c:1449 src/ca.c:1511 src/ca.c:1969
-msgid "Private key exported successfully"
-msgstr ""
-
-#: src/ca.c:1497 src/ca.c:2045
-msgid "Export crypted private key"
-msgstr ""
-
-#: src/ca.c:1556
-msgid "Export unencrypted private key"
-msgstr ""
-
-#: src/ca.c:1621
-msgid "Export whole certificate in PKCS#12 package"
-msgstr ""
-
-#: src/ca.c:1664
-msgid "Unexpected error"
-msgstr ""
-
-#: src/ca.c:1700
-msgid "Export CSR - gnoMint"
-msgstr ""
-
-#: src/ca.c:1705
-msgid ""
-"Please, choose which part of the saved Certificate Signing Request you want "
-"to export:"
-msgstr ""
-
-#: src/ca.c:1710
-msgid ""
-"<i>Export the Certificate Signing Request to a public file, in PEM format.</"
-"i>"
-msgstr ""
-
-#: src/ca.c:1715
-msgid ""
-"<i>Export the saved private key to a PKCS#8 password-protected file. This "
-"file should only be accessed by the subject of the Certificate Signing "
-"Request.</i>"
-msgstr ""
-
-#: src/ca.c:1762
-msgid "Could not build certificate chain."
-msgstr ""
-
-#: src/ca.c:1769
-#, fuzzy, c-format
-msgid "Failed to write chain: %s"
-msgstr "Virhe allekirjoitettaessa varmennetta"
-
-#: src/ca.c:1774
+#: gconf/io.github.davefx.gnoMint.gschema.xml:16
 #, fuzzy
-msgid "Certificate chain exported successfully."
+msgid "Revoked certificates visibility"
+msgstr "Peruttujen varmenteiden näkyvyys"
+
+#: gconf/io.github.davefx.gnoMint.gschema.xml:17
+msgid "Whether the revoked certificates should be visible."
+msgstr "Näytetäänkö perutut varmenteet."
+
+#: gconf/io.github.davefx.gnoMint.gschema.xml:24
+#, fuzzy
+msgid "Expired certificates visibility"
+msgstr "Peruttujen varmenteiden näkyvyys"
+
+#: gconf/io.github.davefx.gnoMint.gschema.xml:25
+msgid ""
+"Whether already-expired certificates should be visible in the certificates "
+"tree. CAs are always visible regardless of this setting so that any still-"
+"valid certificates they signed remain reachable."
+msgstr ""
+
+#: gconf/io.github.davefx.gnoMint.gschema.xml:35
+msgid "Days before expiration to highlight certificates in amber"
+msgstr ""
+
+#: gconf/io.github.davefx.gnoMint.gschema.xml:36
+msgid ""
+"Certificates whose effective validity ends within this many days are shown "
+"in amber in the certificates tree, as a heads-up that they should be renewed "
+"soon. Setting this to 0 disables the amber highlight (certificates appear "
+"either normally or in gray for already-expired)."
+msgstr ""
+
+#: gconf/io.github.davefx.gnoMint.gschema.xml:47
+msgid "Allow issuing certificates with an expired CA (non-compliant)"
+msgstr ""
+
+#: gconf/io.github.davefx.gnoMint.gschema.xml:48
+msgid ""
+"By default gnoMint refuses to sign certificates with a CA whose own "
+"certificate has already expired, because RFC 5280 path validation rejects "
+"any certificate whose issuer was not valid at the time. Setting this to true "
+"lifts that restriction (with a warning each time). The resulting "
+"certificates are non-compliant and will not validate; this exists only for "
+"testing and for recovering legacy setups. Deliberately not shown in the "
+"Preferences dialog."
+msgstr ""
+
+#: gconf/io.github.davefx.gnoMint.gschema.xml:62
+#, fuzzy
+msgid "Certificate requests visibility"
 msgstr "Varmennuspyyntöjen näkyvyys"
 
-#: src/ca.c:1795
-msgid "Please select a certificate to export its chain."
-msgstr ""
-
-#: src/ca.c:1819
+#: gconf/io.github.davefx.gnoMint.gschema.xml:63
 #, fuzzy
-msgid "Export certificate chain"
-msgstr "Peruttujen varmenteiden näkyvyys"
+msgid "Whether the certificate requests should be visible."
+msgstr "Näytetäänkö perutut varmenteet."
 
-#: src/ca.c:1899
-msgid "Please select one or more certificates to revoke."
-msgstr ""
-
-#: src/ca.c:1904
-#, c-format
-msgid "Are you sure you want to revoke %d certificate?"
-msgid_plural "Are you sure you want to revoke %d certificates?"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ca.c:1908
-msgid ""
-"Revoking a certificate will include it in the next CRL, marking it as "
-"invalid. CSRs in the selection (if any) are not affected; use \"Delete "
-"selected CSRs\" for those."
-msgstr ""
-
-#: src/ca.c:1915 src/ca.c:1946 src/ca.c:2081 src/ca.c:2309 src/ca.c:2337
-msgid "No"
-msgstr ""
-
-#: src/ca.c:1936
-msgid "Please select one or more CSRs to delete."
-msgstr ""
-
-#: src/ca.c:1941
-#, c-format
-msgid "Are you sure you want to delete %d Certificate Signing Request?"
-msgid_plural "Are you sure you want to delete %d Certificate Signing Requests?"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ca.c:2064 src/ca-cli-callbacks.c:1920
-msgid ""
-"CA certificates cannot be renewed. A renewed CA would have a different key, "
-"so certificates previously signed by the old CA would no longer chain to it."
-msgstr ""
-
-#: src/ca.c:2075
-msgid ""
-"Renew this certificate?\n"
-"\n"
-"gnoMint will issue a new certificate with the same subject and SAN as the "
-"selected one, signed by the same CA, with a freshly-generated keypair. The "
-"old certificate will remain in the database — revoke it manually after you "
-"have deployed the new one."
-msgstr ""
-
-#: src/ca.c:2106
-#, c-format
-msgid "Certificate diff — %d difference"
-msgid_plural "Certificate diff — %d differences"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ca.c:2135
-msgid "Left"
-msgstr ""
-
-#: src/ca.c:2139
-msgid "Right"
-msgstr ""
-
-#: src/ca.c:2187 gui/certificate_properties_dialog.ui:1189
-#: gui/csr_properties_dialog.ui:221
-msgid "_Close"
-msgstr ""
-
-#: src/ca.c:2228 src/ca-cli-callbacks.c:2127
+#: gconf/io.github.davefx.gnoMint.gschema.xml:70
 #, fuzzy
-msgid "Cannot read file."
-msgstr "Virhe allekirjoitettaessa varmennetta"
+msgid "Automatic exporting of certificates for gnome-keyring"
+msgstr "Varmenteiden automaattinen vienti gnome-keyring -avainnippuun"
 
-#: src/ca.c:2239
-msgid "Selected"
-msgstr ""
-
-#: src/ca.c:2265
+#: gconf/io.github.davefx.gnoMint.gschema.xml:71
 #, fuzzy
-msgid "Cannot read PEM of the selected certificate."
-msgstr "Peruttujen varmenteiden näkyvyys"
-
-#: src/ca.c:2277
-msgid "Compare with PEM file…"
-msgstr ""
-
-#: src/ca.c:2299
-msgid "Are you sure you want to revoke this certificate?"
-msgstr ""
-
-#: src/ca.c:2300
 msgid ""
-"Revoking a certificate will include it in the next CRL, marking it as "
-"invalid. This way, any future use of the certificate will be denied (as long "
-"as the CRL is checked)."
-msgstr ""
-
-#: src/ca.c:2303
-msgid "Are you sure you want to revoke this CA certificate?"
-msgstr ""
-
-#: src/ca.c:2304
-msgid ""
-"Revoking a certificate will include it in the next CRL, marking it as "
-"invalid. This way, any future use of the certificate will be denied (as long "
-"as the CRL is checked). \n"
-"\n"
-"Moreover, revoking a CA certificate can invalidate all the certificates "
-"generated with it, so all them should be regenerated with a new CA "
-"certificate."
-msgstr ""
-
-#: src/ca.c:2336
-msgid "Are you sure you want to delete this Certificate Signing Request?"
-msgstr ""
-
-#: src/ca.c:2559
-msgid ""
-"The current password you have entered  doesn't match with the actual current "
-"database password."
-msgstr ""
-
-#: src/ca.c:2575
-msgid "Error while changing database password. The operation was cancelled."
-msgstr ""
-
-#: src/ca.c:2580
-msgid "Password changed successfully"
-msgstr ""
-
-#: src/ca.c:2588 src/ca-cli-callbacks.c:1178
-msgid ""
-"Error while establishing database password. The operation was cancelled."
-msgstr ""
-
-#: src/ca.c:2593
-msgid "Password established successfully"
-msgstr ""
-
-#: src/ca.c:2603
-msgid "Error while removing database password. The operation was cancelled."
-msgstr ""
-
-#: src/ca.c:2608
-msgid "Password removed successfully"
-msgstr ""
-
-#: src/ca.c:2695
-msgid "Change CA password - gnoMint"
-msgstr ""
-
-#: src/ca.c:2826
-msgid "Diffie-Hellman parameters saved successfully"
-msgstr ""
-
-#: src/ca.c:2858
-msgid "Save Diffie-Hellman parameters"
-msgstr ""
-
-#: src/ca.c:2936
-#, c-format
-msgid "Problem when importing '%s' file"
-msgstr ""
-
-#: src/ca.c:2997
-msgid "Select PEM file to import"
-msgstr ""
-
-#: src/ca.c:3003
-msgid "Select directory to import"
-msgstr ""
-
-#: src/ca-cli.c:40
-msgid "newdb <filename>"
-msgstr ""
-
-#: src/ca-cli.c:40
-msgid "Close current file and create a new database with given filename"
-msgstr ""
-
-#. 0
-#: src/ca-cli.c:41
-msgid "opendb <filename>"
-msgstr ""
-
-#: src/ca-cli.c:41
-msgid "Close current file and open the file with given filename"
-msgstr ""
-
-#. 1
-#: src/ca-cli.c:42
-msgid "savedbas <filename>"
-msgstr ""
-
-#: src/ca-cli.c:42
-msgid "Save the current file with a different filename"
-msgstr ""
-
-#. 2
-#: src/ca-cli.c:43
-msgid "Get current status (opened file, no. of certificates, etc...)"
-msgstr ""
-
-#. 3
-#: src/ca-cli.c:44
-msgid ""
-"List the certificates in database. With option --see-revoked, lists also the "
-"revoked ones"
-msgstr ""
-
-#. 4
-#: src/ca-cli.c:46
-msgid "List the CSRs in database"
-msgstr ""
-
-#. 5
-#: src/ca-cli.c:47
-msgid "addcsr [ca-id-for-inherit-fields]"
-msgstr ""
-
-#: src/ca-cli.c:47
-msgid "Start a new CSR creation process"
-msgstr ""
-
-#. 6
-#: src/ca-cli.c:48
-msgid "Start a new self-signed CA creation process"
-msgstr ""
-
-#. 7
-#: src/ca-cli.c:49
-msgid "extractcertpkey <cert-id> <filename>"
-msgstr ""
-
-#: src/ca-cli.c:49
-msgid ""
-"Extract the private key of the certificate with the given internal id and "
-"saves it into the given file"
-msgstr ""
-
-#. 8
-#: src/ca-cli.c:52
-msgid "extractcsrpkey <csr-id> <filename>"
-msgstr ""
-
-#: src/ca-cli.c:52
-msgid ""
-"Extract the private key of the CSR with the given internal id and saves it "
-"into the given file"
-msgstr ""
-
-#. 9
-#: src/ca-cli.c:55
-msgid "revoke <cert-id>"
-msgstr ""
-
-#: src/ca-cli.c:55
-msgid "Revoke the certificate with the given internal ID"
-msgstr ""
-
-#. 10
-#: src/ca-cli.c:56
-msgid "sign <csr-id> <ca-cert-id>"
-msgstr ""
-
-#: src/ca-cli.c:56
-msgid "Generate a certificate signing the given CSR with the given CA"
-msgstr ""
-
-#. 11
-#: src/ca-cli.c:57
-msgid "delete <csr-id>"
-msgstr ""
-
-#: src/ca-cli.c:57
-msgid "Delete the given CSR from the database"
-msgstr ""
-
-#. 12
-#: src/ca-cli.c:58
-msgid "crlgen <ca-id> <filename>"
-msgstr ""
-
-#: src/ca-cli.c:58
-msgid "Generate a new CRL for the given CA, saving it into the file <filename>"
-msgstr ""
-
-#. 13
-#: src/ca-cli.c:59
-msgid "dhgen <prime-bitlength> <filename>"
-msgstr ""
-
-#: src/ca-cli.c:59
-msgid "Generate a new DH-parameter set, saving it into the file <filename>"
-msgstr ""
-
-#. 14
-#: src/ca-cli.c:60
-msgid "Change password for the current database"
-msgstr ""
-
-#. 15
-#: src/ca-cli.c:61
-msgid "importfile <filename>"
-msgstr ""
-
-#: src/ca-cli.c:61
-msgid "Import the file with the given name <filename>"
-msgstr ""
-
-#. 16
-#: src/ca-cli.c:62
-msgid "importdir <dirname>"
-msgstr ""
-
-#: src/ca-cli.c:62
-msgid "Import the given directory, as a OpenSSL-CA directory"
-msgstr ""
-
-#. 17
-#: src/ca-cli.c:63
-msgid "showcert <cert-id>"
-msgstr ""
-
-#: src/ca-cli.c:63
-msgid "Show properties of the given certificate"
-msgstr ""
-
-#. 18
-#: src/ca-cli.c:64
-msgid "showcsr <csr-id>"
-msgstr ""
-
-#: src/ca-cli.c:64
-msgid "Show properties of the given CSR"
-msgstr ""
-
-#. 19
-#: src/ca-cli.c:65
-msgid "showpolicy <ca-id>"
-msgstr ""
-
-#: src/ca-cli.c:65
-msgid "Show CA policy"
-msgstr ""
-
-#. 20
-#: src/ca-cli.c:66
-msgid "setpolicy <ca-id> <policy-id> <value>"
-msgstr ""
-
-#: src/ca-cli.c:66
-msgid "Change the given CA policy"
-msgstr ""
-
-#. 21
-#: src/ca-cli.c:67
-msgid "Show program preferences"
-msgstr ""
-
-#. 22
-#: src/ca-cli.c:68
-msgid "setpreference <preference-id> <value>"
-msgstr ""
-
-#: src/ca-cli.c:68
-msgid "Set the given program preference"
-msgstr ""
-
-#. 23
-#: src/ca-cli.c:69
-msgid "addservercert <ca-id> <cert-type> <server-name>"
-msgstr ""
-
-#: src/ca-cli.c:69
-msgid "Quick server certificate generation (cert-type: 'web' or 'email')"
-msgstr ""
-
-#. 24
-#: src/ca-cli.c:70
-msgid "renewcert <cert-id>"
-msgstr ""
-
-#: src/ca-cli.c:70
-msgid ""
-"Reissue a non-CA certificate with the same subject + SAN and a fresh "
-"keypair. The old certificate remains in the database. CA certificates cannot "
-"be renewed."
-msgstr ""
-
-#: src/ca-cli.c:71
-msgid "exportchain <cert-id> <filename>"
-msgstr ""
-
-#: src/ca-cli.c:71
-msgid ""
-"Export the full certificate chain (leaf → root) for the given certificate as "
-"a PEM bundle."
-msgstr ""
-
-#: src/ca-cli.c:72
-msgid "revokemany <cert-id> [cert-id ...]"
-msgstr ""
-
-#: src/ca-cli.c:72
-msgid "Revoke many certificates at once. Non-cert ids are silently skipped."
-msgstr ""
-
-#: src/ca-cli.c:73
-msgid "deletemany <csr-id> [csr-id ...]"
-msgstr ""
-
-#: src/ca-cli.c:73
-msgid "Delete many CSRs at once. Non-CSR ids are silently skipped."
-msgstr ""
-
-#: src/ca-cli.c:74
-msgid "search <pattern>"
-msgstr ""
-
-#: src/ca-cli.c:74
-msgid ""
-"List certificates and CSRs whose subject or serial contains <pattern> (case-"
-"insensitive)."
-msgstr ""
-
-#: src/ca-cli.c:75
-msgid "diff <cert-id-or-path> <cert-id-or-path>"
-msgstr ""
-
-#: src/ca-cli.c:75
-msgid ""
-"Side-by-side diff of two certificates. Each argument is either a numeric DB "
-"id or a path to a PEM file."
-msgstr ""
-
-#: src/ca-cli.c:76
-msgid "Show about message"
-msgstr ""
-
-#. 25
-#: src/ca-cli.c:77
-msgid "Show warranty information"
-msgstr ""
-
-#. 26
-#: src/ca-cli.c:78
-msgid "Show distribution information"
-msgstr ""
-
-#. 27
-#: src/ca-cli.c:79
-msgid "Show version information"
-msgstr ""
-
-#. 28
-#: src/ca-cli.c:80
-msgid "Show (this) help message"
-msgstr ""
-
-#. 29
-#. 30
-#. 31
-#: src/ca-cli.c:81 src/ca-cli.c:82 src/ca-cli.c:83
-msgid "Close database and exit program"
-msgstr ""
-
-#: src/ca-cli.c:130
-#, c-format
-msgid "Opening database %s..."
-msgstr ""
-
-#: src/ca-cli.c:134
-#, c-format
-msgid " OK.\n"
-msgstr ""
-
-#: src/ca-cli.c:136
-#, c-format
-msgid " Error.\n"
-msgstr ""
-
-#: src/ca-cli.c:151
-#, c-format
-msgid ""
-"Notice: %d certificate expires within the next %d days. Use `renewcert <id>` "
-"to reissue.\n"
-msgid_plural ""
-"Notice: %d certificates expire within the next %d days. Use `renewcert <id>` "
-"to reissue.\n"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ca-cli.c:185
-#, c-format
-msgid ""
-"\n"
-"\n"
-"%s version %s\n"
-"%s\n"
-"\n"
-msgstr ""
-
-#: src/ca-cli.c:186
-#, c-format
-msgid ""
-"This program comes with ABSOLUTELY NO WARRANTY;\n"
-"for details type 'warranty'.\n"
-msgstr ""
-
-#: src/ca-cli.c:187
-#, c-format
-msgid ""
-"This is free software, and you are welcome to redistribute it\n"
-"under certain conditions; type 'distribution' for details.\n"
-"\n"
-msgstr ""
-
-#. Unpaired quotes
-#: src/ca-cli.c:229
-#, c-format
-msgid "Unpaired quotes\n"
-msgstr ""
-
-#: src/ca-cli.c:307
-#, c-format
-msgid ""
-"Invalid command. Try 'help' for getting a list of recognized commands.\n"
-msgstr ""
-
-#: src/ca-cli.c:311
-#, c-format
-msgid "Incorrect number of parameters.\n"
-msgstr ""
-
-#: src/ca-cli.c:312
-#, c-format
-msgid "Syntax: %s\n"
-msgstr ""
-
-#. The file already exists. We ask the user about overwriting it
-#: src/ca-cli-callbacks.c:59 src/ca-cli-callbacks.c:108
-msgid "The file already exists, so it will be overwritten."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:59 src/ca-cli-callbacks.c:108
-#: src/ca-cli-callbacks.c:816
-msgid "Are you sure? Yes/[No] "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:81
-#, c-format
-msgid "Problem when opening new '%s' CA database\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:85
-#, c-format
-msgid "File '%s' opened\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:95
-#, c-format
-msgid "Problem when opening '%s' CA database\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:129
-#, c-format
-msgid "Current opened file: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:130
-#, c-format
-msgid "Number of certificates in file: %d\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:131
-#, c-format
-msgid "Number of CSRs in file: %d\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:225
-#, c-format
-msgid "Certificates in Database:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:226
-#, c-format
-msgid "Id.\tIs CA?\tCertificate Subject\tKey in DB?\tActivation\t\tExpiration"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:229
-#, c-format
-msgid "\t\tRevocation\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:264
-#, c-format
-msgid "Certificate Requests in Database:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:265
-#, c-format
-msgid "Id.\tParent Id.\tCSR Subject\t\tKey in DB?\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:295 src/ca-cli-callbacks.c:1121
-#: src/ca-cli-callbacks.c:1508 src/ca-cli-callbacks.c:1537
-msgid "The given CA id. is not valid"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:348
-#, c-format
-msgid ""
-"Please enter data corresponding to subject of the Certificate Signing "
-"Request:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:351 src/ca-cli-callbacks.c:557
-msgid "Enter country (C)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:359 src/ca-cli-callbacks.c:563
-msgid "Enter state or province (ST)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:368 src/ca-cli-callbacks.c:569
-msgid "Enter locality or city (L)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:376 src/ca-cli-callbacks.c:575
-msgid "Enter organization (O)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:384 src/ca-cli-callbacks.c:581
-msgid "Enter organizational unit (OU)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:391 src/ca-cli-callbacks.c:587
-msgid "Enter common name (CN)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:397 src/ca-cli-callbacks.c:593
-msgid "Enter email address (leave blank for none)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:408 src/ca-cli-callbacks.c:604
-msgid ""
-"Enter Subject Alternative Names (SAN) [format: "
-"DNS:example.com,IP:192.168.1.1]"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:419 src/ca-cli-callbacks.c:615
-msgid "Enter type of key you are going to create (RSA/DSA/ECDSA/Ed25519)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:458 src/ca-cli-callbacks.c:646
-msgid "Enter curve size for ECDSA (256, 384, or 521)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:468 src/ca-cli-callbacks.c:657
-msgid "Enter bitlength for the key (it must be a whole multiple of 1024)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:473
-#, c-format
-msgid "These are the provided CSR properties:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:475 src/ca-cli-callbacks.c:686
-#: src/ca-cli-callbacks.c:1332 src/ca-cli-callbacks.c:1397
-#, c-format
-msgid "Subject:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:476 src/ca-cli-callbacks.c:687
-#, c-format
-msgid "\tDistinguished Name: "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:491 src/ca-cli-callbacks.c:702
-#: src/ca-cli-callbacks.c:1336 src/ca-cli-callbacks.c:1400
-#, c-format
-msgid "\tSubject Alternative Names: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:492 src/ca-cli-callbacks.c:703
-#, c-format
-msgid "Key pair\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:498 src/ca-cli-callbacks.c:709
-#, c-format
-msgid "\tType: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:500
-#, c-format
-msgid "\tKey size: fixed (Ed25519)\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:502
-#, c-format
-msgid "\tCurve: P-%d\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:504 src/ca-cli-callbacks.c:711
-#, c-format
-msgid "\tKey bitlength: %d\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:507 src/ca-cli-callbacks.c:732
-msgid "Do you want to change anything? Yes/[No] "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:511
-msgid ""
-"You are about to create a Certificate Signing Request with these properties."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:512 src/ca-cli-callbacks.c:737
-msgid "Are you sure? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:517 src/ca-cli-callbacks.c:742
-#: src/ca-cli-callbacks.c:826 src/ca-cli-callbacks.c:957
-#: src/ca-cli-callbacks.c:1078 src/ca-cli-callbacks.c:1107
-#: src/ca-cli-callbacks.c:1173 src/ca-cli-callbacks.c:1200
-#: src/ca-cli-callbacks.c:1228 src/ca-cli-callbacks.c:1243
-#: src/ca-cli-callbacks.c:1567 src/ca-cli-callbacks.c:1610
-#: src/ca-cli-callbacks.c:1931
-#, c-format
-msgid "Operation cancelled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:555
-#, c-format
-msgid ""
-"Please enter data corresponding to subject of the new Certification "
-"Authority:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:663
-msgid ""
-"Introduce number of months before expiration of the new certification "
-"authority"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:684
-#, c-format
-msgid "These are the provided new CA properties:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:712
-#, c-format
-msgid "Validity\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:713 src/ca-cli-callbacks.c:1342
-#, c-format
-msgid "Validity:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:721 src/ca-cli-callbacks.c:1350
-#, c-format
-msgid "\tActivated on: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:730 src/ca-cli-callbacks.c:1359
-#, c-format
-msgid "\tExpires on: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:736
-msgid ""
-"You are about to create a new Certification Authority with these properties."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:762 src/ca-cli-callbacks.c:810
-#: src/ca-cli-callbacks.c:1317
-msgid "The given certificate id. is not valid"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:769 src/ca-cli-callbacks.c:793
-#, c-format
-msgid "Private key extracted successfully into file '%s'\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:786 src/ca-cli-callbacks.c:938
-#: src/ca-cli-callbacks.c:1091 src/ca-cli-callbacks.c:1386
-msgid "The given CSR id. is not valid"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:816
-msgid "This certificate will be revoked."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:822
-#, c-format
-msgid "Certificate revoked.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:836 src/ca-cli-callbacks.c:1367
-#, c-format
-msgid "Certificate uses:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:839
-#, c-format
-msgid "* Certification Authority use enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:841
-#, c-format
-msgid "* Certification Authority use disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:845
-#, c-format
-msgid "* CRL signing use enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:847
-#, c-format
-msgid "* CRL signing use disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:851
-#, c-format
-msgid "* Digital Signature use enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:853
-#, c-format
-msgid "* Digital Signature use disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:857 src/ca-cli-callbacks.c:859
-#, c-format
-msgid "* Data Encipherment use enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:863
-#, c-format
-msgid "* Key Encipherment use enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:865
-#, c-format
-msgid "* Key Encipherment use disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:869
-#, c-format
-msgid "* Non Repudiation use enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:871
-#, c-format
-msgid "* Non Repudiation use disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:875
-#, c-format
-msgid "* Key Agreement use enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:877
-#, c-format
-msgid "* Key Agreement use disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:880
-#, c-format
-msgid "Certificate purposes:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:883
-#, c-format
-msgid "* Email Protection purpose enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:885
-#, c-format
-msgid "* Email Protection purpose disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:889
-#, c-format
-msgid "* Code Signing purpose enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:891
-#, c-format
-msgid "* Code Signing purpose disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:895
-#, c-format
-msgid "* TLS Web Client purpose enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:897
-#, c-format
-msgid "* TLS Web Client purpose disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:901
-#, c-format
-msgid "* TLS Web Server purpose enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:903
-#, c-format
-msgid "* TLS Web Server purpose disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:907
-#, c-format
-msgid "* Time Stamping purpose enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:909
-#, c-format
-msgid "* Time Stamping purpose disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:913
-#, c-format
-msgid "* OCSP Signing purpose enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:915
-#, c-format
-msgid "* OCSP Signing purpose disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:919
-#, c-format
-msgid "* Any purpose enabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:921
-#, c-format
-msgid "* Any purpose disabled.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:945
-#, c-format
-msgid "You are about to sign the following Certificate Signing Request:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:947
-#, c-format
-msgid "with the certificate corresponding to the next CA:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:950
-msgid ""
-"Introduce number of months before expiration of the new certificate (0 to "
-"cancel)"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:976 src/ca-cli-callbacks.c:1064
-#, c-format
-msgid ""
-"The new certificate will be created with the following uses and purposes:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:979
-msgid "Do you want to change any property of the new certificate? Yes/[No] "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:982
-msgid "* Enable Certification Authority use? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:984
-#, c-format
-msgid "* Certification Authority use disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:988
-msgid "* Enable CRL Signing? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:990
-#, c-format
-msgid "* CRL signing use disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:994
-msgid "* Enable Digital Signature use? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:996
-#, c-format
-msgid "* Digital Signature use disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1000
-msgid "Enable Data Encipherment use? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1002
-#, c-format
-msgid "* Data Encipherment use disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1006
-msgid "Enable Key Encipherment use? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1008
-#, c-format
-msgid "* Key Encipherment use disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1012
-msgid "Enable Non Repudiation use? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1014
-#, c-format
-msgid "* Non Repudiation use disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1018
-msgid "Enable Key Agreement use? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1020
-#, c-format
-msgid "* Key Agreement use disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1024
-msgid "Enable Email Protection purpose? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1026
-#, c-format
-msgid "* Email Protection purpose disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1030
-msgid "Enable Code Signing purpose? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1032
-#, c-format
-msgid "* Code Signing purpose disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1036
-msgid "Enable TLS Web Client purpose? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1038
-#, c-format
-msgid "* TLS Web Client purpose disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1042
-msgid "Enable TLS Web Server purpose? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1044
-#, c-format
-msgid "* TLS Web Server purpose disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1048
-msgid "Enable Time Stamping purpose? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1050
-#, c-format
-msgid "* Time Stamping purpose disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1054
-msgid "Enable OCSP Signing purpose? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1055
-#, c-format
-msgid "* OCSP Signing purpose disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1059
-msgid "Enable any purpose? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1061
-#, c-format
-msgid "* Any purpose disabled by policy\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1069
-msgid ""
-"All the mandatory data for the certificate generation has been gathered."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1069
-msgid "Do you want to proceed with the signing? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1075
-#, c-format
-msgid "Certificate signed.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1097
-msgid "This Certificate Signing Request will be deleted."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1097
-msgid "This operation cannot be undone. Are you sure? Yes/[No] "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1103
-#, c-format
-msgid "Certificate Signing Request deleted.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1128
-#, c-format
-msgid "CRL generated successfully into file '%s'\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1145
-msgid "The bit-length of the prime number must be whole multiple of 1024"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1154
-#, c-format
-msgid "Diffie-Hellman parameters created and saved successfully in file '%s'\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1166
-msgid "Currently, the database is not password-protected."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1166
-msgid "Do you want to password protect it? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1167
-msgid ""
-"OK. You need to supply a password for protecting the private keys in the\n"
-"database, so nobody else but authorized people can use them. This password\n"
-"will be asked any time gnoMint will make use of any private key in database."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1170
-msgid "Insert password:"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1170
-msgid "Insert password (confirm):"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1171 src/ca-cli-callbacks.c:1241
-msgid "The introduced passwords are distinct."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1182
-#, c-format
-msgid "Password established successfully.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1189
-#, c-format
-msgid "Nothing done.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1193
-msgid "Currently, the database IS password-protected."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1193
-msgid "Do you want to remove this password protection? Yes/[No] "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1197
-#, c-format
-msgid ""
-"For removing the password-protection, the current database password\n"
-"must be supplied.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1198 src/ca-cli-callbacks.c:1226
-msgid "Please, insert the current database password (Empty to cancel): "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1205 src/ca-cli-callbacks.c:1233
-msgid ""
-"The current password you have entered\n"
-"doesn't match with the actual current database password."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1210
-msgid ""
-"Error while removing database password. \n"
-"The operation was cancelled."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1215
-#, c-format
-msgid "Password removed successfully.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1225
-#, c-format
-msgid ""
-"You must supply the current database password before changing the password.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1237
-msgid ""
-"OK. Now you must supply a new password for protecting the private keys in "
-"the\n"
-"database, so nobody else but authorized people can use them. This password\n"
-"will be asked any time gnoMint will make use of any private key in database."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1240
-msgid "Insert new password:"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1240
-msgid "Insert new password (confirm):"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1249
-msgid ""
-"Error while changing database password. \n"
-"The operation was cancelled."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1255
-#, c-format
-msgid "Password changed successfully.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1273
-msgid "Problem when importing the given file."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1276
-#, c-format
-msgid "File imported successfully.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1292
-#, c-format
-msgid "Directory imported successfully.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1325
-#, c-format
-msgid "Certificate:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1329
-#, c-format
-msgid "\tSerial number: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1333 src/ca-cli-callbacks.c:1339
-#: src/ca-cli-callbacks.c:1398
-#, c-format
-msgid "\tDistinguished Name: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1333 src/ca-cli-callbacks.c:1334
-#: src/ca-cli-callbacks.c:1339 src/ca-cli-callbacks.c:1340
-msgid "None."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1334 src/ca-cli-callbacks.c:1340
-#: src/ca-cli-callbacks.c:1402
-#, c-format
-msgid "\tUnique ID: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1338
-#, c-format
-msgid "Issuer:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1361
-#, c-format
-msgid "Fingerprints:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1362
-#, c-format
-msgid "\tSHA1 fingerprint: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1363
-#, c-format
-msgid "\tMD5 fingerprint: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1364
-#, c-format
-msgid "\tSHA256 fingerprint: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1395
-#, c-format
-msgid "Certificate Signing Request:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1472
-msgid "Generated certs inherit Country from CA                           "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1473
-msgid "Generated certs inherit State from CA                             "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1474
-msgid "Generated certs inherit Locality from CA                          "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1475
-msgid "Generated certs inherit Organization from CA                      "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1476
-msgid "Generated certs inherit Organizational Unit from CA               "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1477
-msgid "Country in generated certs must be the same than in CA            "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1478
-msgid "State in generated certs must be the same than in CA              "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1479
-msgid "Locality in generated certs must be the same than in CA           "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1480
-msgid "Organization in generated certs must be the same than in CA       "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1481
-msgid "Organizational Unit in generated certs must be the same than in CA"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1482
-msgid "Maximum number of hours between CRL updates                       "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1483
-msgid "CRL distribution point (URL where CRL is published)               "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1484
-msgid "Maximum number of months before expiration of new certs           "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1485
-msgid "CA use enabled in generated certs                                 "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1486
-msgid "CRL Sign use enabled in generated certs                           "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1487
-msgid "Non reputation use enabled in generated certs                     "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1488
-msgid "Digital signature use enabled in generated certs                  "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1489
-msgid "Key encipherment use enabled in generated certs                   "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1490
-msgid "Key agreement use enabled in generated certs                      "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1491
-msgid "Data encipherment use enabled in generated certs                  "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1492
-msgid "TLS web server purpose enabled in generated certs                 "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1493
-msgid "TLS web client purpose enabled in generated certs                 "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1494
-msgid "Time stamping purpose enabled in generated certs                  "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1495
-msgid "Code signing server purpose enabled in generated certs            "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1496
-msgid "Email protection purpose enabled in generated certs               "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1497
-msgid "OCSP signing purpose enabled in generated certs                   "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1498
-msgid "Any purpose enabled in generated certs                            "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1512
-#, c-format
-msgid "Showing policies of the following certificate:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1514
-#, c-format
-msgid ""
-"\n"
-"Policies:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1516
-#, c-format
-msgid "Id.\tDescription\t\t\t\t\t\t\t\tValue\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1542
-msgid "The given policy id is not valid"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1554
-#, c-format
-msgid ""
-"You are about to assign to the policy\n"
-"'%s' the new value '%s'."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1558 src/ca-cli-callbacks.c:1602
-msgid "Are you sure? Yes/[No] : "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1563
-#, c-format
-msgid "Policy set correctly to '%s'.\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1577
-#, c-format
-msgid "gnoMint-cli current preferences:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1579
-#, c-format
-msgid "Id.\tName\t\t\tValue\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1580
-#, c-format
-msgid "0\tGnome keyring support\t%d\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1592
-msgid "The given preference id is not valid"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1598
-#, c-format
-msgid ""
-"You are about to assign to the preference 'Gnome keyring support' the new "
-"value '%d'."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1620
-#, c-format
-msgid ""
-"%s version %s\n"
-"%s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1621
-#, c-format
-msgid ""
-"\n"
-"Authors:\n"
-"%s\n"
-"\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1622 src/ca-cli-callbacks.c:1623 src/main.c:737
-msgid "translator-credits"
-msgstr ""
-"Launchpad Contributions:\n"
-"  Ilkka Tuohela https://launchpad.net/~hile"
-
-#: src/ca-cli-callbacks.c:1623
-#, c-format
-msgid ""
-"Translators:\n"
-"%s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1630
-msgid ""
-"THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY\n"
-"APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT\n"
-"HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM \"AS IS\" WITHOUT WARRANTY\n"
-"OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,\n"
-"THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR\n"
-"PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM\n"
-"IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF\n"
-"ALL NECESSARY SERVICING, REPAIR OR CORRECTION.\n"
-"\n"
-"For more information about warranty, see section 15 onwards of the GNU\n"
-"General Public License. You should have received a copy of the GNU General\n"
-"Public License along with this program. If not, see\n"
-"<http://www.gnu.org/licenses/>.\n"
-"\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1648
-msgid ""
-"This program is free software: you can redistribute it and/or modify\n"
-"it under the terms of the GNU General Public License as published by\n"
-"the Free Software Foundation, either version 3 of the License, or\n"
-"(at your option) any later version.\n"
-"\n"
-"This program is distributed in the hope that it will be useful,\n"
-"but WITHOUT ANY WARRANTY; without even the implied warranty of\n"
-"MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n"
-"GNU General Public License for more details.\n"
-"\n"
-"You should have received a copy of the GNU General Public License\n"
-"along with this program.  If not, see <http://www.gnu.org/licenses/>.\n"
-"\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1663
-#, c-format
-msgid "%s version %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1672
-#, c-format
-msgid "Available commands:\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1673
-#, c-format
-msgid "===================\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1683
-#, c-format
-msgid "Exiting gnomint-cli...\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1724
-msgid "The given CA id is not valid"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1736
-msgid "Certificate type must be 'web' or 'email'"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1742
-msgid "Server name cannot be empty"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1746
-#, c-format
-msgid "Creating %s certificate for: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1747
-msgid "web server"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1747
-msgid "email server"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1823
-#, c-format
-msgid "Error: Key generation failed: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1831
-#, c-format
-msgid "Error: CSR generation failed: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1840
-#, c-format
-msgid "Error: Failed to parse generated CSR\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1851
-#, c-format
-msgid "Error: Failed to save CSR: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1865
-msgid "CSR created with ID: %"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1889
-#, fuzzy, c-format
-msgid "Error: Failed to sign certificate: %s\n"
-msgstr "Virhe allekirjoitettaessa varmennetta"
-
-#: src/ca-cli-callbacks.c:1896
-#, c-format
-msgid "Certificate generated successfully for: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1897
-#, c-format
-msgid "Certificate type: %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1897
-msgid "Web Server"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1897
-msgid "Email Server"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1911
-msgid "Usage: renewcert <cert-id>"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1916 src/ca-cli-callbacks.c:1954
-msgid "The given certificate id is not valid"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1927
-msgid ""
-"gnoMint will issue a new certificate with the same subject and SAN as this "
-"one, signed by the same CA, with a fresh keypair. The old certificate stays "
-"in place."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1930
-msgid "Renew? [Yes]/No "
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1941
-msgid "Certificate renewed. New certificate id: %"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1949
-msgid "Usage: exportchain <cert-id> <filename>"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1960
-msgid "Cannot build chain PEM for that certificate."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1965
-#, fuzzy
-msgid "Cannot write chain file."
-msgstr "Virhe allekirjoitettaessa varmennetta"
-
-#: src/ca-cli-callbacks.c:1971
-#, c-format
-msgid "Full chain (leaf → root) written to %s\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1978
-msgid "Usage: revokemany <cert-id> [cert-id ...]"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:1994
-#, fuzzy, c-format
-msgid "%d certificate revoked.\n"
-msgid_plural "%d certificates revoked.\n"
-msgstr[0] "Varmennuspyyntöjen näkyvyys"
-msgstr[1] "Varmennuspyyntöjen näkyvyys"
-
-#: src/ca-cli-callbacks.c:2002
-msgid "Usage: deletemany <csr-id> [csr-id ...]"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:2018
-#, c-format
-msgid "%d CSR deleted.\n"
-msgid_plural "%d CSRs deleted.\n"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ca-cli-callbacks.c:2078
-msgid "Usage: search <pattern>"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:2085
-#, c-format
-msgid "Matches (id\tserial\tsubject):\n"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:2088
-#, c-format
-msgid "%d match.\n"
-msgid_plural "%d matches.\n"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ca-cli-callbacks.c:2112
-#, c-format
-msgid "'%s' is not a certificate id in this database."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:2120
-#, c-format
-msgid "Cannot read PEM for cert id %s."
-msgstr ""
-
-#: src/ca-cli-callbacks.c:2138
-msgid "Usage: diff <cert-id-or-path> <cert-id-or-path>"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:2154
-msgid "Field"
-msgstr ""
-
-#: src/ca-cli-callbacks.c:2167
-#, c-format
-msgid ""
-"\n"
-"%d field differs.\n"
-msgid_plural ""
-"\n"
-"%d fields differ.\n"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ca_creation.c:53 src/csr_creation.c:55
-msgid "Generating new RSA key pair"
-msgstr ""
-
-#: src/ca_creation.c:62 src/ca_creation.c:86 src/ca_creation.c:107
-#: src/ca_creation.c:126 src/csr_creation.c:64 src/csr_creation.c:85
-#: src/csr_creation.c:102 src/csr_creation.c:119
-msgid "Key generation failed"
-msgstr ""
-
-#: src/ca_creation.c:76 src/csr_creation.c:77
-msgid "Generating new DSA key pair"
-msgstr ""
-
-#: src/ca_creation.c:99 src/csr_creation.c:95
-msgid "Generating new ECDSA key pair"
-msgstr ""
-
-#: src/ca_creation.c:118 src/csr_creation.c:112
-msgid "Generating new Ed25519 key pair"
-msgstr ""
-
-#: src/ca_creation.c:137
-msgid "Generating self-signed CA-Root cert"
-msgstr ""
-
-#: src/ca_creation.c:145
-msgid "Certificate generation failed"
-msgstr ""
-
-#: src/ca_creation.c:157
-msgid "Creating CA database"
-msgstr ""
-
-#: src/ca_creation.c:166
-msgid "CA database creation failed"
-msgstr ""
-
-#: src/ca_creation.c:178
-msgid "CA generated successfully"
-msgstr ""
-
-#: src/ca_file.c:204
-#, c-format
-msgid "Error opening filename '%s'"
-msgstr ""
-
-#: src/ca_file.c:307
-msgid ""
-"The selected database has been created with a newer version of gnoMint than "
-"the currently installed."
-msgstr ""
-
-#: src/ca_file.c:1139
-msgid "Cannot find last assigned serial number"
-msgstr ""
-
-#: src/ca_file.c:1328
-msgid "Cannot find parent CA in database"
-msgstr ""
-
-#: src/ca_file.c:1518
-msgid ""
-"This certificate already exists in the database: cannot insert it twice."
-msgstr ""
-
-#: src/ca_file.c:1947
-msgid ""
-"The given file contains a valid private key. However, it has not been "
-"imported to the database because it doesn't match any key-less certificate "
-"or certificate request in the database."
-msgstr ""
-
-#: src/ca_file.c:1950
-msgid ""
-"The given file contains a valid private key. However, it has not been "
-"imported to the database because it doesn't match any key-less certificate "
-"in the database."
-msgstr ""
-
-#: src/cert_diff.c:71
-#, fuzzy
-msgid "Cannot parse left certificate"
-msgstr "Peruttujen varmenteiden näkyvyys"
-
-#: src/cert_diff.c:73
-#, fuzzy
-msgid "Cannot parse right certificate"
-msgstr "Peruttujen varmenteiden näkyvyys"
-
-#: src/cert_diff.c:114
-msgid "Subject CN"
-msgstr ""
-
-#: src/cert_diff.c:115
-msgid "Subject O"
-msgstr ""
-
-#: src/cert_diff.c:116
-msgid "Subject OU"
-msgstr ""
-
-#: src/cert_diff.c:117
-msgid "Subject Country"
-msgstr ""
-
-#: src/cert_diff.c:118
-#, fuzzy
-msgid "Subject State"
-msgstr "Virhe asetettaessa CSR-versiota"
-
-#: src/cert_diff.c:119
-msgid "Subject Locality"
-msgstr ""
-
-#: src/cert_diff.c:120
-msgid "Subject email"
-msgstr ""
-
-#: src/cert_diff.c:121
-msgid "Subject DN"
-msgstr ""
-
-#: src/cert_diff.c:122
-msgid "Issuer DN"
-msgstr ""
-
-#: src/cert_diff.c:126
-msgid "SAN"
-msgstr ""
-
-#: src/cert_diff.c:127
-msgid "Key usage / EKU"
-msgstr ""
-
-#: src/cert_diff.c:128
-msgid "Subject Key ID"
-msgstr ""
-
-#: src/cert_diff.c:129
-msgid "Authority Key ID"
-msgstr ""
-
-#: src/cert_diff.c:130
-msgid "CRL distribution"
-msgstr ""
-
-#: src/cert_diff.c:131
-msgid "SHA-1 fingerprint"
-msgstr ""
-
-#: src/cert_diff.c:132
-msgid "SHA-256 fingerprint"
-msgstr ""
-
-#: src/certificate_properties.c:333
-msgid "Unknown"
-msgstr ""
-
-#: src/certificate_properties.c:393 src/tls.c:1433
-#: gui/certificate_properties_dialog.ui:1010 gui/new_cert_window.ui:452
-msgid "Digital signature"
-msgstr ""
-
-#: src/certificate_properties.c:395 src/tls.c:1435
-#: gui/certificate_properties_dialog.ui:963 gui/new_cert_window.ui:487
-msgid "Non repudiation"
-msgstr ""
-
-#: src/certificate_properties.c:397 src/tls.c:1437
-#: gui/certificate_properties_dialog.ui:974 gui/new_cert_window.ui:440
-msgid "Key encipherment"
-msgstr ""
-
-#: src/certificate_properties.c:399 src/tls.c:1439
-#: gui/certificate_properties_dialog.ui:986 gui/new_cert_window.ui:428
-msgid "Data encipherment"
-msgstr ""
-
-#: src/certificate_properties.c:401 src/tls.c:1441
-#: gui/certificate_properties_dialog.ui:998 gui/new_cert_window.ui:475
-msgid "Key agreement"
-msgstr ""
-
-#: src/certificate_properties.c:403 src/tls.c:1443
-msgid "Certificate signing"
-msgstr ""
-
-#: src/certificate_properties.c:405 src/tls.c:1445
-#: gui/certificate_properties_dialog.ui:1022 gui/new_cert_window.ui:498
-msgid "CRL signing"
-msgstr ""
-
-#: src/certificate_properties.c:407
-msgid "Key encipherment only"
-msgstr ""
-
-#: src/certificate_properties.c:409
-msgid "Key decipherment only"
-msgstr ""
-
-#: src/certificate_properties.c:422
-msgid "Version"
-msgstr ""
-
-#: src/certificate_properties.c:457
-msgid "Serial Number"
-msgstr ""
-
-#: src/certificate_properties.c:472 src/certificate_properties.c:1211
-msgid "Signature"
-msgstr ""
-
-#: src/certificate_properties.c:475 src/certificate_properties.c:625
-#: src/certificate_properties.c:628 src/certificate_properties.c:1177
-msgid "Algorithm"
-msgstr ""
-
-#: src/certificate_properties.c:479 src/certificate_properties.c:635
-#: src/certificate_properties.c:675 src/certificate_properties.c:712
-#: src/certificate_properties.c:1181
-msgid "Parameters"
-msgstr ""
-
-#: src/certificate_properties.c:479 src/certificate_properties.c:635
-#: src/certificate_properties.c:712 src/certificate_properties.c:716
-#: src/certificate_properties.c:730 src/certificate_properties.c:739
-#: src/certificate_properties.c:1181
-msgid "(unknown)"
-msgstr ""
-
-#: src/certificate_properties.c:513
-msgid "Issuer"
-msgstr ""
-
-#: src/certificate_properties.c:561
-msgid "Validity"
-msgstr ""
-
-#: src/certificate_properties.c:564
-msgid "Not Before"
-msgstr ""
-
-#: src/certificate_properties.c:568
-msgid "Not After"
-msgstr ""
-
-#: src/certificate_properties.c:622
-msgid "Subject Public Key Info"
-msgstr ""
-
-#: src/certificate_properties.c:639
-msgid "RSA PublicKey"
-msgstr ""
-
-#: src/certificate_properties.c:651
-msgid "Modulus"
-msgstr ""
-
-#: src/certificate_properties.c:659
-msgid "Public Exponent"
-msgstr ""
-
-#: src/certificate_properties.c:704
-msgid "DSA PublicKey"
-msgstr ""
-
-#: src/certificate_properties.c:716
-msgid "Subject Public Key"
-msgstr ""
-
-#: src/certificate_properties.c:730
-msgid "Issuer Unique ID"
-msgstr ""
-
-#: src/certificate_properties.c:739
-msgid "Subject Unique ID"
-msgstr ""
-
-#: src/certificate_properties.c:762 src/certificate_properties.c:785
-#: src/certificate_properties.c:894 src/certificate_properties.c:1007
-#: src/certificate_properties.c:1034 src/certificate_properties.c:1073
-#: src/certificate_properties.c:1131 src/certificate_properties.c:1406
-#: src/san_manager.c:399
-msgid "Value"
-msgstr ""
-
-#: src/certificate_properties.c:824 src/certificate_properties.c:967
-msgid "DNS Name"
-msgstr ""
-
-#: src/certificate_properties.c:831 src/certificate_properties.c:974
-msgid "RFC822 Name"
-msgstr ""
-
-#: src/certificate_properties.c:838 src/certificate_properties.c:981
-#: gui/san_editor_dialog.ui:38
-msgid "URI"
-msgstr ""
-
-#: src/certificate_properties.c:849 src/certificate_properties.c:863
-#: src/certificate_properties.c:989 gui/san_editor_dialog.ui:36
-msgid "IP Address"
-msgstr ""
-
-#: src/certificate_properties.c:854 src/certificate_properties.c:868
-#: src/certificate_properties.c:876
-msgid "IP"
-msgstr ""
-
-#: src/certificate_properties.c:885 src/certificate_properties.c:998
-msgid "Directory Name"
-msgstr ""
-
-#: src/certificate_properties.c:922 src/certificate_properties.c:1113
-msgid "TRUE"
-msgstr ""
-
-#: src/certificate_properties.c:922 src/certificate_properties.c:1113
-msgid "FALSE"
-msgstr ""
-
-#: src/certificate_properties.c:926
-msgid "CA"
-msgstr ""
-
-#: src/certificate_properties.c:930
-msgid "Path Length Constraint"
-msgstr ""
-
-#: src/certificate_properties.c:1103
-msgid "Extensions"
-msgstr ""
-
-#: src/certificate_properties.c:1115
-msgid "Critical"
-msgstr ""
-
-#: src/certificate_properties.c:1148
-msgid "Certificate"
-msgstr ""
-
-#: src/certificate_properties.c:1174
-msgid "Signature Algorithm"
-msgstr ""
-
-#: src/certificate_properties.c:1395
-msgid "Name"
-msgstr ""
-
-#: src/certificate_properties.c:1426 src/tls.c:1459
-msgid "TLS WWW Server"
-msgstr ""
-
-#: src/certificate_properties.c:1427
-msgid "TLS WWW Client"
-msgstr ""
-
-#: src/certificate_properties.c:1428 src/tls.c:1463
-#: gui/certificate_properties_dialog.ui:1079 gui/new_cert_window.ui:610
-msgid "Code signing"
-msgstr ""
-
-#: src/certificate_properties.c:1429 src/tls.c:1465
-#: gui/certificate_properties_dialog.ui:1067 gui/new_cert_window.ui:621
-msgid "Email protection"
-msgstr ""
-
-#: src/certificate_properties.c:1430 src/tls.c:1467
-#: gui/certificate_properties_dialog.ui:1114 gui/new_cert_window.ui:575
-msgid "Time stamping"
-msgstr ""
-
-#: src/certificate_properties.c:1431 src/tls.c:1469
-#: gui/certificate_properties_dialog.ui:1136 gui/new_cert_window.ui:553
-msgid "OCSP signing"
-msgstr ""
-
-#: src/certificate_properties.c:1432 src/tls.c:1471
-#: gui/certificate_properties_dialog.ui:1125 gui/new_cert_window.ui:564
-msgid "Any purpose"
-msgstr ""
-
-#: src/certificate_properties.c:1433
-msgid "Subject Directory Attributes"
-msgstr ""
-
-#: src/certificate_properties.c:1434
-msgid "Subject Key Identifier"
-msgstr ""
-
-#: src/certificate_properties.c:1435
-msgid "Key Usage"
-msgstr ""
-
-#: src/certificate_properties.c:1436
-msgid "Private Key Usage Period"
-msgstr ""
-
-#: src/certificate_properties.c:1437 gui/san_editor_dialog.ui:9
-msgid "Subject Alternative Name"
-msgstr ""
-
-#: src/certificate_properties.c:1438
-msgid "Basic Constraints"
-msgstr ""
-
-#: src/certificate_properties.c:1439
-msgid "Name Constraints"
-msgstr ""
-
-#: src/certificate_properties.c:1440
-msgid "CRL Distribution Points"
-msgstr ""
-
-#: src/certificate_properties.c:1441
-msgid "Certificate Policies"
-msgstr ""
-
-#: src/certificate_properties.c:1442
-msgid "Policy Mappings"
-msgstr ""
-
-#: src/certificate_properties.c:1443
-msgid "Authority Key Identifier"
-msgstr ""
-
-#: src/certificate_properties.c:1444
-msgid "Policy Constraints"
-msgstr ""
-
-#: src/certificate_properties.c:1445
-msgid "Extended Key Usage"
-msgstr ""
-
-#: src/certificate_properties.c:1446
-msgid "Delta CRL Distribution Point"
-msgstr ""
-
-#: src/certificate_properties.c:1447
-msgid "Inhibit Any-Policy"
-msgstr ""
-
-#: src/cert_renewal.c:109
-msgid "Cannot parse generated CSR."
-msgstr ""
-
-#: src/cert_renewal.c:123
-msgid "Cannot encrypt new private key."
-msgstr ""
-
-#: src/cert_renewal.c:179 src/cert_renewal.c:339
-msgid "Cannot read certificate PEM from database."
-msgstr ""
-
-#: src/cert_renewal.c:184 src/cert_renewal.c:345
-#, fuzzy
-msgid "Cannot parse certificate."
-msgstr "Peruttujen varmenteiden näkyvyys"
-
-#: src/cert_renewal.c:191 src/cert_renewal.c:352
-#, c-format
-msgid "Cannot find issuer CA in this database (issuer DN: %s)."
-msgstr ""
-
-#: src/cert_renewal.c:202 src/cert_renewal.c:313
-msgid "Cannot load parent CA material from database."
-msgstr ""
-
-#: src/cert_renewal.c:210 src/cert_renewal.c:219 src/cert_renewal.c:263
-#: src/cert_renewal.c:278
-msgid "Cannot decrypt parent CA's private key."
-msgstr ""
-
-#: src/creation_process_window.c:67
-msgid "CA creation process finished"
-msgstr ""
-
-#: src/creation_process_window.c:190
-msgid "Creation process cancelled"
-msgstr ""
-
-#: src/creation_process_window.c:212
-msgid "CSR creation process finished"
-msgstr ""
-
-#: src/creation_process_window.c:285
-msgid "Creating Certificate Signing Request"
-msgstr ""
-
-#: src/crl.c:99
-msgid "CRL generated successfully"
-msgstr ""
-
-#: src/crl.c:144
-msgid "Export Certificate Revocation List"
-msgstr ""
-
-#: src/crl.c:178 src/crl.c:251 src/crl.c:297
-msgid "There was an error while generating CRL."
-msgstr ""
-
-#: src/crl.c:187
-msgid "There was an error while writing CRL."
-msgstr ""
-
-#: src/crl.c:199 src/crl.c:225 src/crl.c:266 src/crl.c:328 src/crl.c:349
-msgid "There was an error while exporting CRL."
-msgstr ""
-
-#: src/crl.c:236 src/crl.c:367
-msgid "There was an error while getting revoked certificates."
-msgstr ""
-
-#: src/csr_creation.c:129
-msgid "Generating CSR"
-msgstr ""
-
-#: src/csr_creation.c:138
-msgid "CSR generation failed"
-msgstr ""
-
-#: src/csr_creation.c:149
-msgid "Saving CSR in database"
-msgstr ""
-
-#: src/csr_creation.c:167
-msgid "CSR couldn't be saved"
-msgstr ""
-
-#: src/csr_creation.c:178
-msgid "CSR generated successfully"
-msgstr ""
-
-#: src/csr_properties.c:78 src/new_cert.c:102 gui/csr_properties_dialog.ui:74
-#: gui/new_cert_window.ui:230
-msgid "None"
-msgstr ""
-
-#: src/csr_properties.c:83
-msgid ""
-"<b>This Certificate Signing Request has its corresponding private key saved "
-"in a external file.</b>"
-msgstr ""
-
-#: src/dialog.c:108
-#, c-format
-msgid ""
-"\n"
-"The password must have, at least, %d characters\n"
-msgstr ""
-
-#: src/dialog.c:565
-msgid "To do. Feature not implemented yet."
-msgstr ""
-
-#: src/export.c:41 src/export.c:46 src/export.c:51
-msgid "There was an error while saving Diffie-Hellman parameters."
-msgstr ""
-
-#: src/export.c:77 src/export.c:136 src/export.c:144 src/export.c:198
-#: src/export.c:208 src/export.c:302 src/export.c:339 src/export.c:374
-#: src/export.c:382 src/export.c:422 src/export.c:431 src/export.c:472
-msgid "There was an error while exporting private key."
-msgstr ""
-
-#: src/export.c:97 src/export.c:282 src/export.c:355 src/export.c:453
-msgid "There was an error while getting private key."
-msgstr ""
-
-#: src/export.c:108 src/export.c:246
-msgid "There was an error while uncrypting private key."
-msgstr ""
-
-#: src/export.c:111 src/export.c:262
-msgid ""
-"You need to supply a passphrase for protecting the exported private key, so "
-"nobody else but authorized people can use it. This passphrase will be asked "
-"by any application that will make use of the private key."
-msgstr ""
-
-#: src/export.c:114 src/export.c:265 src/export.c:534 src/export.c:713
-msgid "Insert passphrase (8 characters or more):"
-msgstr ""
-
-#: src/export.c:114 src/export.c:265 src/export.c:534 src/export.c:713
-msgid "Insert passphrase (confirm):"
-msgstr ""
-
-#: src/export.c:115 src/export.c:266 src/export.c:535 src/export.c:714
-msgid "The introduced passphrases are distinct."
-msgstr ""
-
-#: src/export.c:118 src/export.c:176
-msgid "Operation cancelled."
-msgstr ""
-
-#: src/export.c:128 src/export.c:188
-msgid "There was an error while password-protecting private key."
-msgstr ""
-
-#: src/export.c:366 src/export.c:413
-msgid "There was an error while decrypting private key."
-msgstr ""
-
-#: src/export.c:511 src/export.c:745
-msgid "Unsupported operation: you cannot generate a PKCS#12 for a CSR."
-msgstr ""
-
-#: src/export.c:519 src/export.c:528 src/export.c:693 src/export.c:729
-msgid ""
-"There was an error while getting the certificate and private key from the "
-"internal database."
-msgstr ""
-
-#: src/export.c:531 src/export.c:710
-msgid ""
-"You need to supply a passphrase for protecting the exported certificate, so "
-"nobody else but authorized people can use it. This passphrase will be asked "
-"by any application that will import the certificate."
-msgstr ""
-
-#: src/export.c:553 src/export.c:627
-msgid "There was an error while generating the PKCS#12 package."
-msgstr ""
-
-#: src/export.c:567 src/export.c:576 src/export.c:650 src/export.c:661
-msgid "There was an error while exporting the certificate."
-msgstr ""
-
-#: src/gnomint-cli.c:57
-msgid "- A Certification Authority manager"
-msgstr ""
-
-#: src/gnomint-cli.c:60
-#, c-format
-msgid "Failed to initialize: %s\n"
-msgstr ""
-
-#: src/import.c:168
-#, c-format
-msgid ""
-"The whole selected file, or some of its elements, seems to\n"
-"be cyphered using a password or passphrase. For importing\n"
-"the file into gnoMint database, you must provide an \n"
-"appropriate password.\n"
-msgstr ""
-
-#: src/import.c:173
-#, c-format
-msgid "Please introduce password for `%s'"
-msgstr ""
-
-#: src/import.c:215
-#, c-format
-msgid ""
-"Couldn't import the certificate request. \n"
-"The database returned this error: \n"
-"\n"
-"'%s'"
-msgstr ""
-
-#: src/import.c:292
-#, c-format
-msgid ""
-"Couldn't import the certificate. \n"
-"The database returned this error: \n"
-"\n"
-"'%s'"
-msgstr ""
-
-#. We launch a window for asking the password.
-#: src/import.c:648 src/import.c:834
-msgid "PKCS#8 crypted private key"
-msgstr ""
-
-#: src/import.c:659 src/import.c:844
-msgid "The given password doesn't match the one used for crypting this part"
-msgstr ""
-
-#: src/import.c:753
-msgid "Encrypted PKCS#12 bag"
-msgstr ""
-
-#: src/import.c:770
-msgid ""
-"The given password doesn't match with the password used for encrypting this "
-"part."
-msgstr ""
-
-#: src/import.c:981
-msgid "Couldn't find any supported format in the given file"
-msgstr ""
-
-#: src/import.c:994 src/import.c:1345
-#, c-format
-msgid "Couldn't open %s file. Check permissions."
-msgstr ""
-
-#: src/import.c:1021
-#, c-format
-msgid "Couldn't recognize the file %s as a RSA or DSA private key."
-msgstr ""
-
-#: src/import.c:1037
-#, c-format
-msgid "Private key for %s"
-msgstr ""
-
-#: src/import.c:1039
-#, c-format
-msgid "Private key %s"
-msgstr ""
-
-#: src/import.c:1074
-msgid "Problem while calling to openssl for decyphering private key."
-msgstr ""
-
-#: src/import.c:1082
-#, c-format
-msgid ""
-"OpenSSL has returned the following error while trying to decypher the "
-"private key:\n"
-"\n"
-"%s"
-msgstr ""
-
-#: src/import.c:1193
-msgid "There was a problem while importing the public CA root certificate"
-msgstr ""
-
-#: src/import.c:1207
-msgid "CA Root certificate"
-msgstr ""
-
-#: src/import.c:1209
-msgid ""
-"There was a problem while importing the private key corresponding to CA root "
-"certificate"
-msgstr ""
-
-#: src/import.c:1219
-msgid "There was a problem while opening the directory certs/."
-msgstr ""
-
-#: src/import.c:1243
-msgid "There was a problem while opening the directory newcerts/."
-msgstr ""
-
-#: src/import.c:1270
-msgid "There was a problem while opening the directory req."
-msgstr ""
-
-#: src/import.c:1296
-msgid "There was a problem while opening the directory crl/."
-msgstr ""
-
-#: src/import.c:1318
-msgid "There was a problem while opening the directory keys/."
-msgstr ""
-
-#: src/import.c:1376
-msgid "Files in the directory don't belong to any supported CA format."
-msgstr ""
-
-#: src/main.c:562
-#, c-format
-msgid ""
-"Problem when creating '%s' CA database:\n"
-"%s"
-msgstr ""
-
-#: src/main.c:572
-#, c-format
-msgid "Problem when opening new '%s' CA database"
-msgstr ""
-
-#: src/main.c:586
-msgid "Create new CA database"
-msgstr ""
-
-#: src/main.c:611
-#, c-format
-msgid "Problem when opening '%s' CA database"
-msgstr ""
-
-#: src/main.c:625
-msgid "Open CA database"
-msgstr ""
-
-#: src/main.c:657
-msgid "Save CA database as..."
-msgstr ""
-
-#: src/main.c:717
-msgid ""
-"gnoMint is a program for creating and managing Certification Authorities, "
-"and their certificates"
-msgstr ""
-
-#: src/main.c:720
-msgid ""
-"This program is free software; you can redistribute it and/or modify it "
-"under the terms of the GNU General Public License as published by the Free "
-"Software Foundation; either version 3 of the License, or (at your option) "
-"any later version.\n"
-"\n"
-"This program is distributed in the hope that it will be useful, but WITHOUT "
-"ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or "
-"FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for "
-"more details.\n"
-"\n"
-"You should have received a copy of the GNU General Public License along with "
-"this program; if not, write to the Free Software Foundation, Inc., 51 "
-"Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA."
-msgstr ""
-
-#: src/main.c:736
-msgid "Code collaborators"
-msgstr ""
-
-#: src/new_ca_window.c:165 src/new_ca_window.c:175 src/new_req_window.c:197
-#: src/new_req_window.c:207 gui/new_ca_window.ui:428 gui/new_req_window.ui:512
-msgid "Private key bit length:"
-msgstr ""
-
-#: src/new_ca_window.c:186 src/new_req_window.c:218
-msgid "ECDSA curve:"
-msgstr ""
-
-#: src/new_ca_window.c:214
-msgid "Please enter a Common Name (CN) for the CA."
-msgstr ""
-
-#: src/new_cert.c:192
-msgid ""
-"The policy of this CA obligue the country field of the certificates to be "
-"the same as the one in the CA cert."
-msgstr ""
-
-#: src/new_cert.c:198
-msgid ""
-"The policy of this CA obligue the state/province field of the certificates "
-"to be the same as the one in the CA cert."
-msgstr ""
-
-#: src/new_cert.c:204
-msgid ""
-"The policy of this CA obligue the locality/city field of the certificates to "
-"be the same as the one in the CA cert."
-msgstr ""
-
-#: src/new_cert.c:210
-msgid ""
-"The policy of this CA obligue the organization field of the certificates to "
-"be the same as the one in the CA cert."
-msgstr ""
-
-#: src/new_cert.c:216
-msgid ""
-"The policy of this CA obligue the organizational unit field of the "
-"certificates to be the same as the one in the CA cert."
-msgstr ""
-
-#: src/new_cert.c:654
-msgid ""
-"The expiration date of the new certificate is after the expiration date of "
-"the CA certificate.\n"
-"\n"
-"According to the current standards, this is not allowed. The new certificate "
-"will be created with the same expiration date as the CA certificate."
-msgstr ""
-
-#: src/new_cert.c:757 src/new_cert.c:796 src/new_cert.c:825
-msgid "Error while signing CSR."
-msgstr ""
-
-#: src/new_req_window.c:370
-msgid "Please enter a Common Name (CN) for the certificate request."
-msgstr ""
-
-#: src/pkey_manage.c:122
-#, c-format
-msgid ""
-"The file that holds private key for certificate '%s' is password-protected.\n"
-"\n"
-"Please, insert the password corresponding to this file."
-msgstr ""
-
-#: src/pkey_manage.c:161
-#, c-format
-msgid ""
-"The file that holds private key for certificate\n"
-"'%s' is password-protected.\n"
-"\n"
-msgstr ""
-
-#: src/pkey_manage.c:209 src/pkey_manage.c:301
-msgid ""
-"The given password doesn't match with the one used while crypting the file."
-msgstr ""
-
-#: src/pkey_manage.c:224 src/pkey_manage.c:313 src/pkey_manage.c:474
-msgid ""
-"The file designated in database contains a private key, but it is not the "
-"private key corresponding to the certificate."
-msgstr ""
-
-#: src/pkey_manage.c:227 src/pkey_manage.c:316 src/pkey_manage.c:477
-msgid ""
-"The file designated in database doesn't contain any recognized private key."
-msgstr ""
-
-#: src/pkey_manage.c:231 src/pkey_manage.c:498
-msgid "The file designated in database couldn't be opened."
-msgstr ""
-
-#: src/pkey_manage.c:234 src/pkey_manage.c:501
-msgid "The file designated in database doesn't exist."
-msgstr ""
-
-#: src/pkey_manage.c:358
-msgid "Select private key file"
-msgstr ""
-
-#: src/pkey_manage.c:1067 src/pkey_manage.c:1162
-msgid "The given password doesn't match the one used in the database"
-msgstr ""
-
-#: src/pkey_manage.c:1149
-#, c-format
-msgid ""
-"This action requires using one or more private keys saved in the database.\n"
-msgstr ""
-
-#: src/pkey_manage.c:1150
-msgid "Please insert the database password:"
-msgstr ""
-
-#: src/san_manager.c:64
-msgid "Value cannot be empty"
-msgstr ""
-
-#: src/san_manager.c:82
-msgid "Invalid DNS name. Use format: example.com or *.example.com"
-msgstr ""
-
-#: src/san_manager.c:93
-msgid "Invalid IP address. Use IPv4 (e.g., 192.168.1.1) or IPv6 format"
-msgstr ""
-
-#: src/san_manager.c:103
-msgid "Invalid email address. Use format: user@example.com"
-msgstr ""
-
-#: src/san_manager.c:113
-msgid "Invalid URI. Must start with http://, https://, ftp://, or ldap://"
-msgstr ""
-
-#: src/san_manager.c:389
-msgid "Type"
-msgstr ""
-
-#: src/tls.c:191 src/tls.c:224 src/tls.c:269 src/tls.c:300
-msgid "Error initializing private key structure."
-msgstr ""
-
-#: src/tls.c:197 src/tls.c:230 src/tls.c:274 src/tls.c:304
-#, c-format
-msgid "Error creating private key: %d"
-msgstr ""
-
-#: src/tls.c:208 src/tls.c:241 src/tls.c:282 src/tls.c:314 src/tls.c:787
-#: src/tls.c:1197
-msgid "Error exporting private key to PEM structure."
-msgstr ""
-
-#: src/tls.c:649
-msgid "Error when initializing certificate structure"
-msgstr ""
-
-#: src/tls.c:655 src/tls.c:949
-msgid "Error when setting certificate version"
-msgstr ""
-
-#: src/tls.c:665 src/tls.c:962
-msgid "Error when setting certificate serial number"
-msgstr ""
-
-#: src/tls.c:674 src/tls.c:971
-msgid "Error when setting activation time"
-msgstr ""
-
-#: src/tls.c:679 src/tls.c:979
-msgid "Error when setting expiration time"
-msgstr ""
-
-#: src/tls.c:733 src/tls.c:1033
-msgid "Error when setting basicConstraint extension"
-msgstr ""
-
-#: src/tls.c:738 src/tls.c:1075
-msgid "Error when setting keyUsage extension"
-msgstr ""
-
-#: src/tls.c:749 src/tls.c:857 src/tls.c:1113
-#, fuzzy
-msgid "Error when setting Subject Alternative Name extension"
-msgstr "Virhe asetettaessa CSR-versiota"
-
-#: src/tls.c:761 src/tls.c:1049
-msgid "Error when setting subject key identifier extension"
-msgstr ""
-
-#: src/tls.c:765 src/tls.c:1023
-msgid "Error when setting authority key identifier extension"
-msgstr ""
-
-#: src/tls.c:775
-msgid "Error when signing self-signed certificate"
-msgstr ""
-
-#: src/tls.c:806
-#, fuzzy
-msgid "Error when initializing privkey structure"
-msgstr "Virhe alustettaessa CRT-rakennetta"
-
-#: src/tls.c:810
-#, fuzzy
-msgid "Error when importing private key into privkey structure"
-msgstr "Virhe kopioitaessa tietoja CSR:stä varmennerakenteeseen"
-
-#: src/tls.c:814
-msgid "Error when initializing csr structure"
-msgstr ""
-
-#: src/tls.c:818
-msgid "Error when setting csr version"
-msgstr "Virhe asetettaessa CSR-versiota"
-
-#: src/tls.c:862
-msgid "Error when signing self-signed csr"
-msgstr "Virhe allekirjoitettaessa itseallekirjoitettua CSR:ää"
-
-#: src/tls.c:873
-msgid "Error exporting CSR to PEM structure."
-msgstr "Virhe vietäessä CSR:ää PEM-rakenteeseen."
-
-#: src/tls.c:926
-#, fuzzy
-msgid "Error when importing CA private key"
-msgstr "Virhe kopioitaessa tietoja CSR:stä varmennerakenteeseen"
-
-#: src/tls.c:933
-msgid "Error when initializing crt structure"
-msgstr "Virhe alustettaessa CRT-rakennetta"
-
-#: src/tls.c:941
-msgid "Error when copying data from CSR to certificate structure"
-msgstr "Virhe kopioitaessa tietoja CSR:stä varmennerakenteeseen"
-
-#: src/tls.c:1175
-#, fuzzy, c-format
-msgid "Error when signing certificate: %s"
-msgstr "Virhe allekirjoitettaessa varmennetta"
-
-#: src/tls.c:1428 gui/certificate_properties_dialog.ui:952
-#: gui/new_cert_window.ui:464
-msgid "Certification Authority"
-msgstr ""
-
-#: src/tls.c:1447
-msgid "Key encipher only"
-msgstr "Avain vain salaukseen"
-
-#: src/tls.c:1449
-msgid "Key decipher only"
-msgstr "Avain vain salauksen purkuun"
-
-#: src/tls.c:1461
-msgid "TLS WWW Client."
-msgstr "TLS WWW-asiakas"
-
-#: src/wizard_window.c:236
-#, c-format
-msgid ""
-"Key generation failed:\n"
-"%s"
-msgstr ""
-
-#: src/wizard_window.c:246
-#, c-format
-msgid ""
-"CSR generation failed:\n"
-"%s"
-msgstr ""
-
-#: src/wizard_window.c:257
-msgid "Failed to parse generated CSR."
-msgstr ""
-
-#: src/wizard_window.c:268
-#, c-format
-msgid ""
-"Failed to save CSR:\n"
-"%s"
-msgstr ""
-
-#: src/wizard_window.c:291
-#, fuzzy, c-format
-msgid ""
-"Failed to sign certificate:\n"
-"%s"
-msgstr "Virhe allekirjoitettaessa varmennetta"
-
-#: src/wizard_window.c:294
-#, fuzzy
-msgid "Certificate generated successfully!"
-msgstr "Varmennuspyyntöjen näkyvyys"
-
-#: src/wizard_window.c:308
-msgid "Please enter a server name."
-msgstr ""
-
-#: src/wizard_window.c:315
-msgid "Please select a Certificate Authority."
-msgstr ""
-
-#: src/wizard_window.c:322
-msgid "Invalid Certificate Authority selected."
-msgstr ""
-
-#: src/wizard_window.c:409
-msgid "No Certificate Authority found. Please create a CA first."
-msgstr ""
+"Whether the created or imported certificates are automatically exported to "
+"gnome-keyring certificate-store."
+msgstr "Varmenteiden automaattinen vienti gnome-keyring -avainnippuun"
 
 #: gui/certificate_popup_menu.ui:7 gui/csr_popup_menu.ui:7
 #: gui/main_window.ui:45
@@ -3146,7 +162,7 @@ msgstr ""
 #: gui/certificate_properties_dialog.ui:176
 #: gui/certificate_properties_dialog.ui:231 gui/creation_process_window.ui:15
 #: gui/creation_process_window.ui:61 gui/csr_properties_dialog.ui:109
-#: gui/new_ca_window.ui:56 gui/new_ca_window.ui:306 gui/new_ca_window.ui:521
+#: gui/new_ca_window.ui:56 gui/new_ca_window.ui:306 gui/new_ca_window.ui:546
 #: gui/new_req_window.ui:46 gui/new_req_window.ui:157 gui/new_req_window.ui:413
 msgid " "
 msgstr " "
@@ -3361,10 +377,55 @@ msgstr ""
 msgid "<b>Inherited fields from CA subject</b>"
 msgstr "<B>CA-aiheesta perityt kentät</b>"
 
+#: gui/certificate_properties_dialog.ui:952 gui/new_cert_window.ui:464
+#: src/tls.c:1838
+msgid "Certification Authority"
+msgstr ""
+
+#: gui/certificate_properties_dialog.ui:963 gui/new_cert_window.ui:487
+#: src/certificate_properties.c:460 src/tls.c:1845
+msgid "Non repudiation"
+msgstr ""
+
+#: gui/certificate_properties_dialog.ui:974 gui/new_cert_window.ui:440
+#: src/certificate_properties.c:462 src/tls.c:1847
+msgid "Key encipherment"
+msgstr ""
+
+#: gui/certificate_properties_dialog.ui:986 gui/new_cert_window.ui:428
+#: src/certificate_properties.c:464 src/tls.c:1849
+msgid "Data encipherment"
+msgstr ""
+
+#: gui/certificate_properties_dialog.ui:998 gui/new_cert_window.ui:475
+#: src/certificate_properties.c:466 src/tls.c:1851
+msgid "Key agreement"
+msgstr ""
+
+#: gui/certificate_properties_dialog.ui:1010 gui/new_cert_window.ui:452
+#: src/certificate_properties.c:458 src/tls.c:1843
+msgid "Digital signature"
+msgstr ""
+
+#: gui/certificate_properties_dialog.ui:1022 gui/new_cert_window.ui:498
+#: src/certificate_properties.c:470 src/tls.c:1855
+msgid "CRL signing"
+msgstr ""
+
 #: gui/certificate_properties_dialog.ui:1043
 #, fuzzy
 msgid "<b>Uses of new generated certificates</b>"
 msgstr "<b>Uusien luotujen varmenteiden käyttökohteet</b>"
+
+#: gui/certificate_properties_dialog.ui:1067 gui/new_cert_window.ui:621
+#: src/certificate_properties.c:1536 src/tls.c:1875
+msgid "Email protection"
+msgstr ""
+
+#: gui/certificate_properties_dialog.ui:1079 gui/new_cert_window.ui:610
+#: src/certificate_properties.c:1535 src/tls.c:1873
+msgid "Code signing"
+msgstr ""
 
 #: gui/certificate_properties_dialog.ui:1090 gui/new_cert_window.ui:598
 #, fuzzy
@@ -3376,6 +437,21 @@ msgstr "TLS WWW-asiakas"
 msgid "TLS Web server"
 msgstr "TLS WWW-asiakas"
 
+#: gui/certificate_properties_dialog.ui:1114 gui/new_cert_window.ui:575
+#: src/certificate_properties.c:1537 src/tls.c:1877
+msgid "Time stamping"
+msgstr ""
+
+#: gui/certificate_properties_dialog.ui:1125 gui/new_cert_window.ui:564
+#: src/certificate_properties.c:1539 src/tls.c:1881
+msgid "Any purpose"
+msgstr ""
+
+#: gui/certificate_properties_dialog.ui:1136 gui/new_cert_window.ui:553
+#: src/certificate_properties.c:1538 src/tls.c:1879
+msgid "OCSP signing"
+msgstr ""
+
 #: gui/certificate_properties_dialog.ui:1159
 #, fuzzy
 msgid "<b>Purposes of new generated certificates</b>"
@@ -3383,6 +459,11 @@ msgstr "<b>Uusien luotujen varmenteiden käyttökohteet</b>"
 
 #: gui/certificate_properties_dialog.ui:1171
 msgid "CA Policy"
+msgstr ""
+
+#: gui/certificate_properties_dialog.ui:1189 gui/csr_properties_dialog.ui:221
+#: src/ca.c:2260
+msgid "_Close"
 msgstr ""
 
 #: gui/change_password_dialog.ui:9
@@ -3424,7 +505,7 @@ msgstr ""
 #: gui/change_password_dialog.ui:143 gui/export_certificate_dialog.ui:149
 #: gui/get_db_password_dialog.ui:74 gui/get_pkey_dialog.ui:78
 #: gui/import_file_or_directory_dialog.ui:94 gui/import_password_dialog.ui:90
-#: gui/new_crl_dialog.ui:53 gui/san_editor_dialog.ui:93
+#: gui/new_crl_dialog.ui:53 gui/san_editor_dialog.ui:93 src/ca.c:280
 msgid "Cancel"
 msgstr ""
 
@@ -3444,10 +525,10 @@ msgid "Creating CA Root Certificate"
 msgstr "Virhe allekirjoitettaessa varmennetta"
 
 #: gui/creation_process_window.ui:51 gui/get_password_dialog.ui:90
-#: gui/new_ca_window.ui:257 gui/new_ca_window.ui:464 gui/new_ca_window.ui:576
+#: gui/new_ca_window.ui:257 gui/new_ca_window.ui:489 gui/new_ca_window.ui:601
 #: gui/new_cert_window.ui:257 gui/new_cert_window.ui:339
-#: gui/new_cert_window.ui:661 gui/new_req_window.ui:107
-#: gui/new_req_window.ui:357 gui/new_req_window.ui:548 gui/wizard_window.ui:117
+#: gui/new_cert_window.ui:685 gui/new_req_window.ui:107
+#: gui/new_req_window.ui:357 gui/new_req_window.ui:572 gui/wizard_window.ui:117
 msgid "_Cancel"
 msgstr ""
 
@@ -3472,6 +553,11 @@ msgid ""
 msgstr ""
 "<b>Tälle varmennuspyynnölle on tallennettu pyyntöön liittyvä salainen avain "
 "sisäiseen tietokantaan.</b>"
+
+#: gui/csr_properties_dialog.ui:74 gui/new_cert_window.ui:230
+#: src/csr_properties.c:86 src/new_cert.c:106
+msgid "None"
+msgstr ""
 
 #: gui/csr_properties_dialog.ui:131
 #, fuzzy
@@ -3600,8 +686,8 @@ msgstr ""
 msgid "Password (confirm):"
 msgstr ""
 
-#: gui/get_password_dialog.ui:97 gui/new_ca_window.ui:592
-#: gui/new_cert_window.ui:676 gui/new_req_window.ui:564
+#: gui/get_password_dialog.ui:97 gui/new_ca_window.ui:617
+#: gui/new_cert_window.ui:700 gui/new_req_window.ui:588
 #: gui/preferences_dialog.ui:51
 msgid "_OK"
 msgstr ""
@@ -3630,6 +716,81 @@ msgstr ""
 
 #: gui/get_pkey_dialog.ui:62
 msgid "_Save filename in the database for automatic loading"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:7 gui/main_window.ui:62
+msgid "gnoMint"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:8
+msgid "X.509 Certification Authority management tool"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:11
+msgid ""
+"gnoMint is a tool for easily creating and managing certification authorities "
+"(CAs). It provides fancy visualization of all your certificates, and their "
+"properties, as well as an easy management of the CA activities."
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:16
+msgid "With gnoMint you can:"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:20
+msgid "Create and manage your own Certification Authority (CA)"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:21
+msgid "Create and sign certificates for servers and users"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:22
+#, fuzzy
+msgid "Create and manage Certificate Signing Requests (CSRs)"
+msgstr "Varmennuspyyntöjen näkyvyys"
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:23
+msgid ""
+"Export certificates and private keys in several formats (PEM, DER, PKCS#12)"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:24
+msgid "Revoke certificates and generate Certificate Revocation Lists (CRLs)"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:25
+#, fuzzy
+msgid "Import existing certificates and CAs"
+msgstr "Virhe allekirjoitettaessa varmennetta"
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:27
+msgid ""
+"gnoMint provides a simple and intuitive graphical interface based on GTK for "
+"all these operations, making certificate management accessible even for "
+"users without deep knowledge of X.509 standards and cryptography."
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:38
+#, fuzzy
+msgid "Main window showing certificate list"
+msgstr "Virhe allekirjoitettaessa varmennetta"
+
+#: gui/io.github.davefx.gnoMint.appdata.xml.in:48
+msgid "David Marín Carreño"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.desktop.in:2
+#: gui/io.github.davefx.gnoMint.desktop.in:3
+msgid "gnoMint X.509 CA Manager"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.desktop.in:4
+msgid "Manage X.509 certificates and CAs, easily and graphically"
+msgstr ""
+
+#: gui/io.github.davefx.gnoMint.desktop.in:5
+msgid "certificate;x.509;encryption;"
 msgstr ""
 
 #: gui/import_file_or_directory_dialog.ui:9
@@ -3750,7 +911,7 @@ msgstr ""
 msgid "_Quit"
 msgstr ""
 
-#: gui/main_window.ui:44 gui/san_manager_widget.ui:33
+#: gui/main_window.ui:44 gui/san_manager_widget.ui:34
 msgid "_Edit"
 msgstr ""
 
@@ -3777,19 +938,15 @@ msgstr "Peruttujen varmenteiden näkyvyys"
 msgid "E_xpired Certificates"
 msgstr "Peruttujen varmenteiden näkyvyys"
 
-#: gui/main_window.ui:57 gui/new_ca_window.ui:249 gui/new_ca_window.ui:456
-#: gui/new_ca_window.ui:568 gui/new_cert_window.ui:249
-#: gui/new_cert_window.ui:331 gui/new_cert_window.ui:653
-#: gui/new_req_window.ui:99 gui/new_req_window.ui:349 gui/new_req_window.ui:540
+#: gui/main_window.ui:57 gui/new_ca_window.ui:249 gui/new_ca_window.ui:481
+#: gui/new_ca_window.ui:593 gui/new_cert_window.ui:249
+#: gui/new_cert_window.ui:331 gui/new_cert_window.ui:677
+#: gui/new_req_window.ui:99 gui/new_req_window.ui:349 gui/new_req_window.ui:564
 msgid "_Help"
 msgstr ""
 
 #: gui/main_window.ui:58
 msgid "About"
-msgstr ""
-
-#: gui/main_window.ui:62
-msgid "gnoMint"
 msgstr ""
 
 #: gui/main_window.ui:80
@@ -3832,7 +989,7 @@ msgstr ""
 msgid "Revoke the selected certificate"
 msgstr "Peruttujen varmenteiden näkyvyys"
 
-#: gui/main_window.ui:143
+#: gui/main_window.ui:143 src/ca.c:281
 msgid "Revoke"
 msgstr ""
 
@@ -3921,7 +1078,7 @@ msgstr ""
 msgid "<b>Subject Alternative Names (SAN)</b>"
 msgstr "Virhe asetettaessa CSR-versiota"
 
-#: gui/new_ca_window.ui:265 gui/new_ca_window.ui:480 gui/new_req_window.ui:115
+#: gui/new_ca_window.ui:265 gui/new_ca_window.ui:505 gui/new_req_window.ui:115
 #: gui/new_req_window.ui:373
 msgid "_Next"
 msgstr ""
@@ -3953,46 +1110,67 @@ msgstr ""
 msgid "P-521 (521 bits)"
 msgstr ""
 
-#: gui/new_ca_window.ui:391 gui/new_req_window.ui:474
+#: gui/new_ca_window.ui:386 gui/new_req_window.ui:469
+msgid "ML-DSA-44 (NIST level 2)"
+msgstr ""
+
+#: gui/new_ca_window.ui:387 gui/new_req_window.ui:470
+msgid "ML-DSA-65 (NIST level 3)"
+msgstr ""
+
+#: gui/new_ca_window.ui:388 gui/new_req_window.ui:471
+msgid "ML-DSA-87 (NIST level 5, CNSA 2.0)"
+msgstr ""
+
+#: gui/new_ca_window.ui:407 gui/new_req_window.ui:490
 msgid "RSA"
 msgstr ""
 
-#: gui/new_ca_window.ui:400 gui/new_req_window.ui:484
+#: gui/new_ca_window.ui:416 gui/new_req_window.ui:499
 msgid "DSA"
 msgstr ""
 
-#: gui/new_ca_window.ui:409 gui/new_req_window.ui:493
+#: gui/new_ca_window.ui:425 gui/new_req_window.ui:508
 msgid "ECDSA"
 msgstr ""
 
-#: gui/new_ca_window.ui:418 gui/new_req_window.ui:502
+#: gui/new_ca_window.ui:434 gui/new_req_window.ui:517
 msgid "Ed25519"
 msgstr ""
 
-#: gui/new_ca_window.ui:439 gui/new_req_window.ui:523
+#: gui/new_ca_window.ui:443 gui/new_req_window.ui:526
+msgid "ML-DSA"
+msgstr ""
+
+#: gui/new_ca_window.ui:453 gui/new_req_window.ui:536 src/new_ca_window.c:188
+#: src/new_ca_window.c:198 src/new_req_window.c:219 src/new_req_window.c:229
+msgid "Private key bit length:"
+msgstr ""
+
+#: gui/new_ca_window.ui:464 gui/new_req_window.ui:547
 msgid "Private key type:"
 msgstr ""
 
-#: gui/new_ca_window.ui:472 gui/new_ca_window.ui:584 gui/new_req_window.ui:365
-#: gui/new_req_window.ui:556
+#: gui/new_ca_window.ui:497 gui/new_ca_window.ui:609 gui/new_req_window.ui:365
+#: gui/new_req_window.ui:580
 msgid "_Previous"
 msgstr ""
 
-#: gui/new_ca_window.ui:492 gui/new_req_window.ui:385
+#: gui/new_ca_window.ui:517 gui/new_req_window.ui:385
 #, fuzzy
 msgid "Root certificate prop"
 msgstr "Varmennuspyyntöjen näkyvyys"
 
-#: gui/new_ca_window.ui:511
+#: gui/new_ca_window.ui:536
 #, fuzzy
 msgid "<big>CA properties</big>\n"
 msgstr "<big>Salasanasuojaus</big>\n"
 
-#: gui/new_ca_window.ui:535
+#: gui/new_ca_window.ui:560
 msgid "CRL Distribution Point:"
 msgstr ""
 
-#: gui/new_ca_window.ui:542
+#: gui/new_ca_window.ui:567
 msgid ""
 "<small>Please, in this field enter an URL where the CRL for this CA will be "
 "available. \n"
@@ -4003,7 +1181,7 @@ msgid ""
 "</small>"
 msgstr ""
 
-#: gui/new_ca_window.ui:604
+#: gui/new_ca_window.ui:629
 #, fuzzy
 msgid "Password protect"
 msgstr "<big>Salasanasuojaus</big>\n"
@@ -4068,12 +1246,18 @@ msgstr "<b>Varmenteen käyttö</b>"
 msgid "<b>Certificate purposes</b>"
 msgstr "<b>Varmenteen käyttötarkoitus</b>"
 
-#: gui/new_cert_window.ui:688
+#: gui/new_cert_window.ui:652
+msgid ""
+"Issuer Alternative Names (copied from the signing CA; edit or clear if "
+"needed):"
+msgstr ""
+
+#: gui/new_cert_window.ui:712
 #, fuzzy
 msgid "Certificate properties"
 msgstr "Varmennuspyyntöjen näkyvyys"
 
-#: gui/new_crl_dialog.ui:9
+#: gui/new_crl_dialog.ui:5
 msgid "New CRL - gnoMint"
 msgstr ""
 
@@ -4122,7 +1306,7 @@ msgid ""
 " Common Name (CN):"
 msgstr ""
 
-#: gui/new_req_window.ui:576
+#: gui/new_req_window.ui:600
 msgid "page 3"
 msgstr ""
 
@@ -4142,6 +1326,10 @@ msgstr "Varmenteiden automaattinen vienti gnome-keyring -avainnippuun"
 msgid "Export options"
 msgstr ""
 
+#: gui/san_editor_dialog.ui:5 src/certificate_properties.c:1544
+msgid "Subject Alternative Name"
+msgstr ""
+
 #: gui/san_editor_dialog.ui:23
 msgid "Type:"
 msgstr ""
@@ -4150,8 +1338,18 @@ msgstr ""
 msgid "DNS"
 msgstr ""
 
+#: gui/san_editor_dialog.ui:36 src/certificate_properties.c:942
+#: src/certificate_properties.c:956 src/certificate_properties.c:1096
+msgid "IP Address"
+msgstr ""
+
 #: gui/san_editor_dialog.ui:37
 msgid "Email"
+msgstr ""
+
+#: gui/san_editor_dialog.ui:38 src/certificate_properties.c:931
+#: src/certificate_properties.c:1088
+msgid "URI"
 msgstr ""
 
 #: gui/san_editor_dialog.ui:51
@@ -4171,7 +1369,7 @@ msgstr ""
 msgid "_Add"
 msgstr ""
 
-#: gui/san_manager_widget.ui:41
+#: gui/san_manager_widget.ui:43
 msgid "_Remove"
 msgstr ""
 
@@ -4223,45 +1421,3198 @@ msgstr ""
 msgid "Email Server (TLS)"
 msgstr ""
 
-#~ msgid "Window size"
-#~ msgstr "Ikkunan koko"
+#: src/ca.c:207
+#, c-format
+msgid "Revocation completed with errors. First error: %s"
+msgstr ""
 
+#: src/ca.c:211
+#, fuzzy, c-format
+msgid "%d certificate revoked."
+msgid_plural "%d certificates revoked."
+msgstr[0] "Varmennuspyyntöjen näkyvyys"
+msgstr[1] "Varmennuspyyntöjen näkyvyys"
+
+#: src/ca.c:231
 #, fuzzy
-#~ msgid "Revoked certificates visibility"
-#~ msgstr "Peruttujen varmenteiden näkyvyys"
+msgid "Revoke certificate"
+msgstr "Peruttujen varmenteiden näkyvyys"
 
-#~ msgid "Whether the revoked certificates should be visible."
-#~ msgstr "Näytetäänkö perutut varmenteet."
+#: src/ca.c:259 src/certificate_properties.c:655
+msgid "Unspecified (no reason code)"
+msgstr ""
 
+#: src/ca.c:270
+msgid "Reason:"
+msgstr ""
+
+#: src/ca.c:310
+#, c-format
+msgid "Bulk delete completed with errors. First error: %s"
+msgstr ""
+
+#: src/ca.c:325
+msgid ""
+"Certificate renewed. A new certificate with a fresh keypair has been added "
+"to the database alongside the original."
+msgstr ""
+
+#: src/ca.c:674 src/ca-cli-callbacks.c:167 src/ca-cli-callbacks.c:221
+#: src/ca-cli-callbacks.c:788 src/ca-cli-callbacks.c:792
+#: src/ca-cli-callbacks.c:1531 src/ca-cli-callbacks.c:1538
+#: src/ca-cli-callbacks.c:1551 src/certificate_properties.c:261
+#: src/certificate_properties.c:267
+msgid "%m/%d/%Y %H:%M GMT"
+msgstr ""
+
+#: src/ca.c:874 src/ca.c:2019 src/ca.c:2154 src/ca.c:2403
+msgid "Yes"
+msgstr ""
+
+#: src/ca.c:998 src/certificate_properties.c:690
+msgid "Subject"
+msgstr ""
+
+#: src/ca.c:1033 src/cert_diff.c:122
+msgid "Serial"
+msgstr ""
+
+#: src/ca.c:1046 src/cert_diff.c:123
+msgid "Activation"
+msgstr ""
+
+#: src/ca.c:1059 src/cert_diff.c:124
+msgid "Expiration"
+msgstr ""
+
+#: src/ca.c:1072 src/certificate_properties.c:644
+msgid "Revocation"
+msgstr ""
+
+#: src/ca.c:1115
+#, c-format
+msgid ""
+"Showing only the <b>%d certificate</b> expiring in the next %d days. Close "
+"this banner to show everything again."
+msgid_plural ""
+"Showing only the <b>%d certificates</b> expiring in the next %d days. Close "
+"this banner to show everything again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ca.c:1126
+#, c-format
+msgid ""
+"<b>%d certificate</b> expires in the next %d days. Right-click it to renew "
+"with a fresh key."
+msgid_plural ""
+"<b>%d certificates</b> expire in the next %d days. Right-click each one to "
+"renew with a fresh key."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ca.c:1437 src/ca.c:1472 src/ca.c:1484 src/export.c:560 src/export.c:639
+msgid "There was an error while exporting certificate."
+msgstr ""
+
+#: src/ca.c:1439 src/ca.c:1474 src/ca.c:1486
+msgid "There was an error while exporting CSR."
+msgstr ""
+
+#: src/ca.c:1494 src/ca.c:1658
+msgid "Certificate exported successfully"
+msgstr ""
+
+#: src/ca.c:1495
+msgid "Certificate signing request exported successfully"
+msgstr ""
+
+#: src/ca.c:1513
+msgid "Export certificate"
+msgstr ""
+
+#: src/ca.c:1515
+msgid "Export certificate signing request"
+msgstr ""
+
+#: src/ca.c:1529 src/ca.c:1591 src/ca.c:2042
+msgid "Private key exported successfully"
+msgstr ""
+
+#: src/ca.c:1577 src/ca.c:2118
+msgid "Export crypted private key"
+msgstr ""
+
+#: src/ca.c:1636
+msgid "Export unencrypted private key"
+msgstr ""
+
+#: src/ca.c:1701
+msgid "Export whole certificate in PKCS#12 package"
+msgstr ""
+
+#: src/ca.c:1744
+msgid "Unexpected error"
+msgstr ""
+
+#: src/ca.c:1780
+msgid "Export CSR - gnoMint"
+msgstr ""
+
+#: src/ca.c:1785
+msgid ""
+"Please, choose which part of the saved Certificate Signing Request you want "
+"to export:"
+msgstr ""
+
+#: src/ca.c:1790
+msgid ""
+"<i>Export the Certificate Signing Request to a public file, in PEM format.</"
+"i>"
+msgstr ""
+
+#: src/ca.c:1795
+msgid ""
+"<i>Export the saved private key to a PKCS#8 password-protected file. This "
+"file should only be accessed by the subject of the Certificate Signing "
+"Request.</i>"
+msgstr ""
+
+#: src/ca.c:1842
+msgid "Could not build certificate chain."
+msgstr ""
+
+#: src/ca.c:1849
+#, fuzzy, c-format
+msgid "Failed to write chain: %s"
+msgstr "Virhe allekirjoitettaessa varmennetta"
+
+#: src/ca.c:1854
 #, fuzzy
-#~ msgid "Expired certificates visibility"
-#~ msgstr "Peruttujen varmenteiden näkyvyys"
+msgid "Certificate chain exported successfully."
+msgstr "Varmennuspyyntöjen näkyvyys"
 
-#, fuzzy
-#~ msgid "Certificate requests visibility"
-#~ msgstr "Varmennuspyyntöjen näkyvyys"
+#: src/ca.c:1875
+msgid "Please select a certificate to export its chain."
+msgstr ""
 
+#: src/ca.c:1899
 #, fuzzy
-#~ msgid "Whether the certificate requests should be visible."
-#~ msgstr "Näytetäänkö perutut varmenteet."
+msgid "Export certificate chain"
+msgstr "Peruttujen varmenteiden näkyvyys"
 
-#, fuzzy
-#~ msgid "Automatic exporting of certificates for gnome-keyring"
-#~ msgstr "Varmenteiden automaattinen vienti gnome-keyring -avainnippuun"
+#: src/ca.c:1979
+msgid "Please select one or more certificates to revoke."
+msgstr ""
 
-#, fuzzy
-#~ msgid ""
-#~ "Whether the created or imported certificates are automatically exported "
-#~ "to gnome-keyring certificate-store."
-#~ msgstr "Varmenteiden automaattinen vienti gnome-keyring -avainnippuun"
+#: src/ca.c:1984
+#, c-format
+msgid "Are you sure you want to revoke %d certificate?"
+msgid_plural "Are you sure you want to revoke %d certificates?"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
-#~ msgid "Import existing certificates and CAs"
-#~ msgstr "Virhe allekirjoitettaessa varmennetta"
+#: src/ca.c:1988
+msgid ""
+"Revoking a certificate will include it in the next CRL, marking it as "
+"invalid. CSRs in the selection (if any) are not affected; use \"Delete "
+"selected CSRs\" for those."
+msgstr ""
 
+#: src/ca.c:2009
+msgid "Please select one or more CSRs to delete."
+msgstr ""
+
+#: src/ca.c:2014
+#, c-format
+msgid "Are you sure you want to delete %d Certificate Signing Request?"
+msgid_plural "Are you sure you want to delete %d Certificate Signing Requests?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ca.c:2019 src/ca.c:2154 src/ca.c:2403
+msgid "No"
+msgstr ""
+
+#: src/ca.c:2137 src/ca-cli-callbacks.c:2122
+msgid ""
+"CA certificates cannot be renewed. A renewed CA would have a different key, "
+"so certificates previously signed by the old CA would no longer chain to it."
+msgstr ""
+
+#: src/ca.c:2148
+msgid ""
+"Renew this certificate?\n"
+"\n"
+"gnoMint will issue a new certificate with the same subject and SAN as the "
+"selected one, signed by the same CA, with a freshly-generated keypair. The "
+"old certificate will remain in the database — revoke it manually after you "
+"have deployed the new one."
+msgstr ""
+
+#: src/ca.c:2179
+#, c-format
+msgid "Certificate diff — %d difference"
+msgid_plural "Certificate diff — %d differences"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ca.c:2208
+msgid "Left"
+msgstr ""
+
+#: src/ca.c:2212
+msgid "Right"
+msgstr ""
+
+#: src/ca.c:2302 src/ca-cli-callbacks.c:2334
 #, fuzzy
-#~ msgid "Main window showing certificate list"
-#~ msgstr "Virhe allekirjoitettaessa varmennetta"
+msgid "Cannot read file."
+msgstr "Virhe allekirjoitettaessa varmennetta"
+
+#: src/ca.c:2313
+msgid "Selected"
+msgstr ""
+
+#: src/ca.c:2339
+#, fuzzy
+msgid "Cannot read PEM of the selected certificate."
+msgstr "Peruttujen varmenteiden näkyvyys"
+
+#: src/ca.c:2351
+msgid "Compare with PEM file…"
+msgstr ""
+
+#: src/ca.c:2373
+msgid "Are you sure you want to revoke this certificate?"
+msgstr ""
+
+#: src/ca.c:2374
+msgid ""
+"Revoking a certificate will include it in the next CRL, marking it as "
+"invalid. This way, any future use of the certificate will be denied (as long "
+"as the CRL is checked)."
+msgstr ""
+
+#: src/ca.c:2377
+msgid "Are you sure you want to revoke this CA certificate?"
+msgstr ""
+
+#: src/ca.c:2378
+msgid ""
+"Revoking a certificate will include it in the next CRL, marking it as "
+"invalid. This way, any future use of the certificate will be denied (as long "
+"as the CRL is checked). \n"
+"\n"
+"Moreover, revoking a CA certificate can invalidate all the certificates "
+"generated with it, so all them should be regenerated with a new CA "
+"certificate."
+msgstr ""
+
+#: src/ca.c:2402
+msgid "Are you sure you want to delete this Certificate Signing Request?"
+msgstr ""
+
+#: src/ca.c:2625
+msgid ""
+"The current password you have entered  doesn't match with the actual current "
+"database password."
+msgstr ""
+
+#: src/ca.c:2641
+msgid "Error while changing database password. The operation was cancelled."
+msgstr ""
+
+#: src/ca.c:2646
+msgid "Password changed successfully"
+msgstr ""
+
+#: src/ca.c:2654 src/ca-cli-callbacks.c:1353
+msgid ""
+"Error while establishing database password. The operation was cancelled."
+msgstr ""
+
+#: src/ca.c:2659
+msgid "Password established successfully"
+msgstr ""
+
+#: src/ca.c:2669
+msgid "Error while removing database password. The operation was cancelled."
+msgstr ""
+
+#: src/ca.c:2674
+msgid "Password removed successfully"
+msgstr ""
+
+#: src/ca.c:2761
+msgid "Change CA password - gnoMint"
+msgstr ""
+
+#: src/ca.c:2893
+msgid "Diffie-Hellman parameters saved successfully"
+msgstr ""
+
+#: src/ca.c:2925
+msgid "Save Diffie-Hellman parameters"
+msgstr ""
+
+#: src/ca.c:3004
+#, c-format
+msgid "Problem when importing '%s' file"
+msgstr ""
+
+#: src/ca.c:3091
+msgid "Select PEM file to import"
+msgstr ""
+
+#: src/ca.c:3097
+msgid "Select directory to import"
+msgstr ""
+
+#: src/cert_diff.c:70
+#, fuzzy
+msgid "Cannot parse left certificate"
+msgstr "Peruttujen varmenteiden näkyvyys"
+
+#: src/cert_diff.c:72
+#, fuzzy
+msgid "Cannot parse right certificate"
+msgstr "Peruttujen varmenteiden näkyvyys"
+
+#: src/cert_diff.c:113
+msgid "Subject CN"
+msgstr ""
+
+#: src/cert_diff.c:114
+msgid "Subject O"
+msgstr ""
+
+#: src/cert_diff.c:115
+msgid "Subject OU"
+msgstr ""
+
+#: src/cert_diff.c:116
+msgid "Subject Country"
+msgstr ""
+
+#: src/cert_diff.c:117
+#, fuzzy
+msgid "Subject State"
+msgstr "Virhe asetettaessa CSR-versiota"
+
+#: src/cert_diff.c:118
+msgid "Subject Locality"
+msgstr ""
+
+#: src/cert_diff.c:119
+msgid "Subject email"
+msgstr ""
+
+#: src/cert_diff.c:120
+msgid "Subject DN"
+msgstr ""
+
+#: src/cert_diff.c:121
+msgid "Issuer DN"
+msgstr ""
+
+#: src/cert_diff.c:125
+msgid "SAN"
+msgstr ""
+
+#: src/cert_diff.c:126
+msgid "Key usage / EKU"
+msgstr ""
+
+#: src/cert_diff.c:127
+msgid "Subject Key ID"
+msgstr ""
+
+#: src/cert_diff.c:128
+msgid "Authority Key ID"
+msgstr ""
+
+#: src/cert_diff.c:129
+msgid "CRL distribution"
+msgstr ""
+
+#: src/cert_diff.c:130
+msgid "SHA-1 fingerprint"
+msgstr ""
+
+#: src/cert_diff.c:131
+msgid "SHA-256 fingerprint"
+msgstr ""
+
+#: src/cert_renewal.c:117
+msgid "Cannot parse generated CSR."
+msgstr ""
+
+#: src/cert_renewal.c:131
+msgid "Cannot encrypt new private key."
+msgstr ""
+
+#: src/cert_renewal.c:188 src/cert_renewal.c:356
+msgid "Cannot read certificate PEM from database."
+msgstr ""
+
+#: src/cert_renewal.c:193 src/cert_renewal.c:362
+#, fuzzy
+msgid "Cannot parse certificate."
+msgstr "Peruttujen varmenteiden näkyvyys"
+
+#: src/cert_renewal.c:200 src/cert_renewal.c:369
+#, c-format
+msgid "Cannot find issuer CA in this database (issuer DN: %s)."
+msgstr ""
+
+#: src/cert_renewal.c:211 src/cert_renewal.c:330
+msgid "Cannot load parent CA material from database."
+msgstr ""
+
+#: src/cert_renewal.c:224 src/cert_renewal.c:233 src/cert_renewal.c:279
+#: src/cert_renewal.c:294
+msgid "Cannot decrypt parent CA's private key."
+msgstr ""
+
+#: src/ca-cli.c:42
+msgid "newdb <filename>"
+msgstr ""
+
+#: src/ca-cli.c:42
+msgid "Close current file and create a new database with given filename"
+msgstr ""
+
+#: src/ca-cli.c:43
+msgid "opendb <filename>"
+msgstr ""
+
+#: src/ca-cli.c:43
+msgid "Close current file and open the file with given filename"
+msgstr ""
+
+#: src/ca-cli.c:44
+msgid "savedbas <filename>"
+msgstr ""
+
+#: src/ca-cli.c:44
+msgid "Save the current file with a different filename"
+msgstr ""
+
+#: src/ca-cli.c:45
+msgid "Get current status (opened file, no. of certificates, etc...)"
+msgstr ""
+
+#: src/ca-cli.c:46
+msgid ""
+"List the certificates in database. With option --see-revoked, lists also the "
+"revoked ones"
+msgstr ""
+
+#: src/ca-cli.c:48
+msgid "List the CSRs in database"
+msgstr ""
+
+#: src/ca-cli.c:49
+msgid "addcsr [ca-id-for-inherit-fields]"
+msgstr ""
+
+#: src/ca-cli.c:49
+msgid "Start a new CSR creation process"
+msgstr ""
+
+#: src/ca-cli.c:50
+msgid "Start a new self-signed CA creation process"
+msgstr ""
+
+#: src/ca-cli.c:51
+msgid "extractcertpkey <cert-id> <filename>"
+msgstr ""
+
+#: src/ca-cli.c:51
+msgid ""
+"Extract the private key of the certificate with the given internal id and "
+"saves it into the given file"
+msgstr ""
+
+#: src/ca-cli.c:54
+msgid "extractcsrpkey <csr-id> <filename>"
+msgstr ""
+
+#: src/ca-cli.c:54
+msgid ""
+"Extract the private key of the CSR with the given internal id and saves it "
+"into the given file"
+msgstr ""
+
+#: src/ca-cli.c:57
+msgid "revoke <cert-id> [--reason <reason>]"
+msgstr ""
+
+#: src/ca-cli.c:57
+msgid ""
+"Revoke the certificate with the given internal ID. Optional --reason takes "
+"an RFC 5280 reason token (e.g. keyCompromise) or numeric code."
+msgstr ""
+
+#: src/ca-cli.c:58
+msgid "sign <csr-id> <ca-cert-id>"
+msgstr ""
+
+#: src/ca-cli.c:58
+msgid "Generate a certificate signing the given CSR with the given CA"
+msgstr ""
+
+#: src/ca-cli.c:59
+msgid "delete <csr-id>"
+msgstr ""
+
+#: src/ca-cli.c:59
+msgid "Delete the given CSR from the database"
+msgstr ""
+
+#: src/ca-cli.c:60
+msgid "crlgen <ca-id> <filename>"
+msgstr ""
+
+#: src/ca-cli.c:60
+msgid "Generate a new CRL for the given CA, saving it into the file <filename>"
+msgstr ""
+
+#: src/ca-cli.c:61
+msgid "dhgen <prime-bitlength> <filename>"
+msgstr ""
+
+#: src/ca-cli.c:61
+msgid "Generate a new DH-parameter set, saving it into the file <filename>"
+msgstr ""
+
+#: src/ca-cli.c:62
+msgid "Change password for the current database"
+msgstr ""
+
+#: src/ca-cli.c:63
+msgid "importfile <filename>"
+msgstr ""
+
+#: src/ca-cli.c:63
+msgid "Import the file with the given name <filename>"
+msgstr ""
+
+#: src/ca-cli.c:64
+msgid "importdir <dirname>"
+msgstr ""
+
+#: src/ca-cli.c:64
+msgid "Import the given directory, as a OpenSSL-CA directory"
+msgstr ""
+
+#: src/ca-cli.c:65
+msgid "showcert <cert-id>"
+msgstr ""
+
+#: src/ca-cli.c:65
+msgid "Show properties of the given certificate"
+msgstr ""
+
+#: src/ca-cli.c:66
+msgid "showcsr <csr-id>"
+msgstr ""
+
+#: src/ca-cli.c:66
+msgid "Show properties of the given CSR"
+msgstr ""
+
+#: src/ca-cli.c:67
+msgid "showpolicy <ca-id>"
+msgstr ""
+
+#: src/ca-cli.c:67
+msgid "Show CA policy"
+msgstr ""
+
+#: src/ca-cli.c:68
+msgid "setpolicy <ca-id> <policy-id> <value>"
+msgstr ""
+
+#: src/ca-cli.c:68
+msgid "Change the given CA policy"
+msgstr ""
+
+#: src/ca-cli.c:69
+msgid "Show program preferences"
+msgstr ""
+
+#: src/ca-cli.c:70
+msgid "setpreference <preference-id> <value>"
+msgstr ""
+
+#: src/ca-cli.c:70
+msgid "Set the given program preference"
+msgstr ""
+
+#: src/ca-cli.c:71
+msgid "addservercert <ca-id> <cert-type> <server-name>"
+msgstr ""
+
+#: src/ca-cli.c:71
+msgid "Quick server certificate generation (cert-type: 'web' or 'email')"
+msgstr ""
+
+#: src/ca-cli.c:72
+msgid "renewcert <cert-id>"
+msgstr ""
+
+#: src/ca-cli.c:72
+msgid ""
+"Reissue a non-CA certificate with the same subject + SAN and a fresh "
+"keypair. The old certificate remains in the database. CA certificates cannot "
+"be renewed."
+msgstr ""
+
+#: src/ca-cli.c:73
+msgid "exportchain <cert-id> <filename>"
+msgstr ""
+
+#: src/ca-cli.c:73
+msgid ""
+"Export the full certificate chain (leaf → root) for the given certificate as "
+"a PEM bundle."
+msgstr ""
+
+#: src/ca-cli.c:74
+msgid "revokemany <cert-id> [cert-id ...] [--reason <reason>]"
+msgstr ""
+
+#: src/ca-cli.c:74
+msgid ""
+"Revoke many certificates at once. Non-cert ids are silently skipped. "
+"Optional --reason takes an RFC 5280 reason token or numeric code applied to "
+"all."
+msgstr ""
+
+#: src/ca-cli.c:75
+msgid "deletemany <csr-id> [csr-id ...]"
+msgstr ""
+
+#: src/ca-cli.c:75
+msgid "Delete many CSRs at once. Non-CSR ids are silently skipped."
+msgstr ""
+
+#: src/ca-cli.c:76
+msgid "search <pattern>"
+msgstr ""
+
+#: src/ca-cli.c:76
+msgid ""
+"List certificates and CSRs whose subject or serial contains <pattern> (case-"
+"insensitive)."
+msgstr ""
+
+#: src/ca-cli.c:77
+msgid "diff <cert-id-or-path> <cert-id-or-path>"
+msgstr ""
+
+#: src/ca-cli.c:77
+msgid ""
+"Side-by-side diff of two certificates. Each argument is either a numeric DB "
+"id or a path to a PEM file."
+msgstr ""
+
+#: src/ca-cli.c:78
+msgid "Show about message"
+msgstr ""
+
+#: src/ca-cli.c:79
+msgid "Show warranty information"
+msgstr ""
+
+#: src/ca-cli.c:80
+msgid "Show distribution information"
+msgstr ""
+
+#: src/ca-cli.c:81
+msgid "Show version information"
+msgstr ""
+
+#: src/ca-cli.c:82
+msgid "Show (this) help message"
+msgstr ""
+
+#: src/ca-cli.c:83 src/ca-cli.c:84 src/ca-cli.c:85
+msgid "Close database and exit program"
+msgstr ""
+
+#: src/ca-cli.c:132
+#, c-format
+msgid "Opening database %s..."
+msgstr ""
+
+#: src/ca-cli.c:136
+#, c-format
+msgid " OK.\n"
+msgstr ""
+
+#: src/ca-cli.c:138
+#, c-format
+msgid " Error.\n"
+msgstr ""
+
+#: src/ca-cli.c:153
+#, c-format
+msgid ""
+"Notice: %d certificate expires within the next %d days. Use `renewcert <id>` "
+"to reissue.\n"
+msgid_plural ""
+"Notice: %d certificates expire within the next %d days. Use `renewcert <id>` "
+"to reissue.\n"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ca-cli.c:187
+#, c-format
+msgid ""
+"\n"
+"\n"
+"%s version %s \"%s\"\n"
+"%s\n"
+"\n"
+msgstr ""
+
+#: src/ca-cli.c:188
+#, c-format
+msgid ""
+"This program comes with ABSOLUTELY NO WARRANTY;\n"
+"for details type 'warranty'.\n"
+msgstr ""
+
+#: src/ca-cli.c:189
+#, c-format
+msgid ""
+"This is free software, and you are welcome to redistribute it\n"
+"under certain conditions; type 'distribution' for details.\n"
+"\n"
+msgstr ""
+
+#: src/ca-cli.c:231
+#, c-format
+msgid "Unpaired quotes\n"
+msgstr ""
+
+#: src/ca-cli.c:309
+#, c-format
+msgid ""
+"Invalid command. Try 'help' for getting a list of recognized commands.\n"
+msgstr ""
+
+#: src/ca-cli.c:313
+#, c-format
+msgid "Incorrect number of parameters.\n"
+msgstr ""
+
+#: src/ca-cli.c:314
+#, c-format
+msgid "Syntax: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:62 src/ca-cli-callbacks.c:111
+msgid "The file already exists, so it will be overwritten."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:62 src/ca-cli-callbacks.c:111
+#: src/ca-cli-callbacks.c:935
+msgid "Are you sure? Yes/[No] "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:84
+#, c-format
+msgid "Problem when opening new '%s' CA database\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:88
+#, c-format
+msgid "File '%s' opened\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:98
+#, c-format
+msgid "Problem when opening '%s' CA database\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:132
+#, c-format
+msgid "Current opened file: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:133
+#, c-format
+msgid "Number of certificates in file: %d\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:134
+#, c-format
+msgid "Number of CSRs in file: %d\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:169
+msgid " (after 2038?)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:239
+#, c-format
+msgid "Certificates in Database:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:240
+#, c-format
+msgid "Id.\tIs CA?\tCertificate Subject\tKey in DB?\tActivation\t\tExpiration"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:243
+#, c-format
+msgid "\t\tRevocation\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:278
+#, c-format
+msgid "Certificate Requests in Database:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:279
+#, c-format
+msgid "Id.\tParent Id.\tCSR Subject\t\tKey in DB?\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:306
+#, c-format
+msgid "ML-DSA is not available: %s Please choose another key type.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:320
+msgid ""
+"Enter type of key you are going to create (RSA/DSA/ECDSA/Ed25519/ML-DSA)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:321
+msgid "Enter type of key you are going to create (RSA/DSA/ECDSA/Ed25519)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:343
+msgid "Enter ML-DSA parameter set (44, 65 or 87)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:370 src/ca-cli-callbacks.c:1296
+#: src/ca-cli-callbacks.c:1706 src/ca-cli-callbacks.c:1735
+msgid "The given CA id. is not valid"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:423
+#, c-format
+msgid ""
+"Please enter data corresponding to subject of the Certificate Signing "
+"Request:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:426 src/ca-cli-callbacks.c:625
+msgid "Enter country (C)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:434 src/ca-cli-callbacks.c:631
+msgid "Enter state or province (ST)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:443 src/ca-cli-callbacks.c:637
+msgid "Enter locality or city (L)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:451 src/ca-cli-callbacks.c:643
+msgid "Enter organization (O)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:459 src/ca-cli-callbacks.c:649
+msgid "Enter organizational unit (OU)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:466 src/ca-cli-callbacks.c:655
+msgid "Enter common name (CN)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:472 src/ca-cli-callbacks.c:661
+msgid "Enter email address (leave blank for none)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:483 src/ca-cli-callbacks.c:672
+msgid ""
+"Enter Subject Alternative Names (SAN) [format: "
+"DNS:example.com,IP:192.168.1.1]"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:529 src/ca-cli-callbacks.c:709
+msgid "Enter curve size for ECDSA (256, 384, or 521)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:541 src/ca-cli-callbacks.c:722
+msgid "Enter bitlength for the key (it must be a whole multiple of 1024)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:546
+#, c-format
+msgid "These are the provided CSR properties:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:548 src/ca-cli-callbacks.c:759
+#: src/ca-cli-callbacks.c:1517 src/ca-cli-callbacks.c:1595
+#, c-format
+msgid "Subject:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:549 src/ca-cli-callbacks.c:760
+#, c-format
+msgid "\tDistinguished Name: "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:564 src/ca-cli-callbacks.c:775
+#: src/ca-cli-callbacks.c:1521 src/ca-cli-callbacks.c:1598
+#, c-format
+msgid "\tSubject Alternative Names: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:565 src/ca-cli-callbacks.c:776
+#, c-format
+msgid "Key pair\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:568 src/ca-cli-callbacks.c:779
+#, c-format
+msgid "\tType: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:570 src/ca-cli-callbacks.c:782
+#, c-format
+msgid "\tParameter set: ML-DSA-%d\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:572
+#, c-format
+msgid "\tKey size: fixed (Ed25519)\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:574
+#, c-format
+msgid "\tCurve: P-%d\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:576 src/ca-cli-callbacks.c:784
+#, c-format
+msgid "\tKey bitlength: %d\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:579 src/ca-cli-callbacks.c:795
+msgid "Do you want to change anything? Yes/[No] "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:583
+msgid ""
+"You are about to create a Certificate Signing Request with these properties."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:584 src/ca-cli-callbacks.c:800
+msgid "Are you sure? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:589 src/ca-cli-callbacks.c:805
+#: src/ca-cli-callbacks.c:945 src/ca-cli-callbacks.c:1097
+#: src/ca-cli-callbacks.c:1253 src/ca-cli-callbacks.c:1282
+#: src/ca-cli-callbacks.c:1348 src/ca-cli-callbacks.c:1375
+#: src/ca-cli-callbacks.c:1403 src/ca-cli-callbacks.c:1418
+#: src/ca-cli-callbacks.c:1765 src/ca-cli-callbacks.c:1808
+#: src/ca-cli-callbacks.c:2133
+#, c-format
+msgid "Operation cancelled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:623
+#, c-format
+msgid ""
+"Please enter data corresponding to subject of the new Certification "
+"Authority:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:728
+msgid ""
+"Introduce number of months before expiration of the new certification "
+"authority"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:748 src/new_ca_window.c:491
+msgid ""
+"This system uses a 32-bit time_t and cannot represent dates after "
+"2038-01-19. The new CA's expiration date has been clamped to that limit. To "
+"issue longer-lived CAs, run gnoMint on a 64-bit platform."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:757
+#, c-format
+msgid "These are the provided new CA properties:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:785
+#, c-format
+msgid "Validity\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:786 src/ca-cli-callbacks.c:1529
+#, c-format
+msgid "Validity:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:789 src/ca-cli-callbacks.c:1532
+#, c-format
+msgid "\tActivated on: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:793 src/ca-cli-callbacks.c:1539
+#, c-format
+msgid "\tExpires on: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:799
+msgid ""
+"You are about to create a new Certification Authority with these properties."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:825 src/ca-cli-callbacks.c:926
+#: src/ca-cli-callbacks.c:1488
+msgid "The given certificate id. is not valid"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:832 src/ca-cli-callbacks.c:856
+#, c-format
+msgid "Private key extracted successfully into file '%s'\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:849 src/ca-cli-callbacks.c:1076
+#: src/ca-cli-callbacks.c:1266 src/ca-cli-callbacks.c:1584
+msgid "The given CSR id. is not valid"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:884
+msgid "Option --reason requires a value."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:898
+msgid ""
+"Unknown revocation reason. Valid reasons: unspecified, keyCompromise, "
+"caCompromise, affiliationChanged, superseded, cessationOfOperation, "
+"certificateHold, privilegeWithdrawn, aaCompromise (or a numeric RFC 5280 "
+"code)."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:933
+#, c-format
+msgid "Revocation reason: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:935
+msgid "This certificate will be revoked."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:941
+#, c-format
+msgid "Certificate revoked.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:955 src/ca-cli-callbacks.c:1565
+#, c-format
+msgid "Certificate uses:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:958
+#, c-format
+msgid "* Certification Authority use enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:960
+#, c-format
+msgid "* Certification Authority use disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:964
+#, c-format
+msgid "* CRL signing use enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:966
+#, c-format
+msgid "* CRL signing use disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:970
+#, c-format
+msgid "* Digital Signature use enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:972
+#, c-format
+msgid "* Digital Signature use disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:976 src/ca-cli-callbacks.c:978
+#, c-format
+msgid "* Data Encipherment use enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:982
+#, c-format
+msgid "* Key Encipherment use enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:984
+#, c-format
+msgid "* Key Encipherment use disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:988
+#, c-format
+msgid "* Non Repudiation use enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:990
+#, c-format
+msgid "* Non Repudiation use disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:994
+#, c-format
+msgid "* Key Agreement use enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:996
+#, c-format
+msgid "* Key Agreement use disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:999
+#, c-format
+msgid "Certificate purposes:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1002
+#, c-format
+msgid "* Email Protection purpose enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1004
+#, c-format
+msgid "* Email Protection purpose disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1008
+#, c-format
+msgid "* Code Signing purpose enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1010
+#, c-format
+msgid "* Code Signing purpose disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1014
+#, c-format
+msgid "* TLS Web Client purpose enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1016
+#, c-format
+msgid "* TLS Web Client purpose disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1020
+#, c-format
+msgid "* TLS Web Server purpose enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1022
+#, c-format
+msgid "* TLS Web Server purpose disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1026
+#, c-format
+msgid "* Time Stamping purpose enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1028
+#, c-format
+msgid "* Time Stamping purpose disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1032
+#, c-format
+msgid "* OCSP Signing purpose enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1034
+#, c-format
+msgid "* OCSP Signing purpose disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1038
+#, c-format
+msgid "* Any purpose enabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1040
+#, c-format
+msgid "* Any purpose disabled.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1085
+#, c-format
+msgid "You are about to sign the following Certificate Signing Request:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1087
+#, c-format
+msgid "with the certificate corresponding to the next CA:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1090
+msgid ""
+"Introduce number of months before expiration of the new certificate (0 to "
+"cancel)"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1117 src/ca-cli-callbacks.c:1205
+#, c-format
+msgid ""
+"The new certificate will be created with the following uses and purposes:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1120
+msgid "Do you want to change any property of the new certificate? Yes/[No] "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1123
+msgid "* Enable Certification Authority use? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1125
+#, c-format
+msgid "* Certification Authority use disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1129
+msgid "* Enable CRL Signing? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1131
+#, c-format
+msgid "* CRL signing use disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1135
+msgid "* Enable Digital Signature use? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1137
+#, c-format
+msgid "* Digital Signature use disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1141
+msgid "Enable Data Encipherment use? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1143
+#, c-format
+msgid "* Data Encipherment use disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1147
+msgid "Enable Key Encipherment use? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1149
+#, c-format
+msgid "* Key Encipherment use disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1153
+msgid "Enable Non Repudiation use? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1155
+#, c-format
+msgid "* Non Repudiation use disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1159
+msgid "Enable Key Agreement use? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1161
+#, c-format
+msgid "* Key Agreement use disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1165
+msgid "Enable Email Protection purpose? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1167
+#, c-format
+msgid "* Email Protection purpose disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1171
+msgid "Enable Code Signing purpose? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1173
+#, c-format
+msgid "* Code Signing purpose disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1177
+msgid "Enable TLS Web Client purpose? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1179
+#, c-format
+msgid "* TLS Web Client purpose disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1183
+msgid "Enable TLS Web Server purpose? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1185
+#, c-format
+msgid "* TLS Web Server purpose disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1189
+msgid "Enable Time Stamping purpose? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1191
+#, c-format
+msgid "* Time Stamping purpose disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1195
+msgid "Enable OCSP Signing purpose? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1196
+#, c-format
+msgid "* OCSP Signing purpose disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1200
+msgid "Enable any purpose? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1202
+#, c-format
+msgid "* Any purpose disabled by policy\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1229
+msgid ""
+"Enter Issuer Alternative Names (IAN) [blank keeps the shown default; 'none' "
+"to omit]"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1244
+msgid ""
+"All the mandatory data for the certificate generation has been gathered."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1244
+msgid "Do you want to proceed with the signing? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1250
+#, c-format
+msgid "Certificate signed.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1272
+msgid "This Certificate Signing Request will be deleted."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1272
+msgid "This operation cannot be undone. Are you sure? Yes/[No] "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1278
+#, c-format
+msgid "Certificate Signing Request deleted.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1303
+#, c-format
+msgid "CRL generated successfully into file '%s'\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1320
+msgid "The bit-length of the prime number must be whole multiple of 1024"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1329
+#, c-format
+msgid "Diffie-Hellman parameters created and saved successfully in file '%s'\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1341
+msgid "Currently, the database is not password-protected."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1341
+msgid "Do you want to password protect it? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1342
+msgid ""
+"OK. You need to supply a password for protecting the private keys in the\n"
+"database, so nobody else but authorized people can use them. This password\n"
+"will be asked any time gnoMint will make use of any private key in database."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1345
+msgid "Insert password:"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1345
+msgid "Insert password (confirm):"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1346 src/ca-cli-callbacks.c:1416
+msgid "The introduced passwords are distinct."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1357
+#, c-format
+msgid "Password established successfully.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1364
+#, c-format
+msgid "Nothing done.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1368
+msgid "Currently, the database IS password-protected."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1368
+msgid "Do you want to remove this password protection? Yes/[No] "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1372
+#, c-format
+msgid ""
+"For removing the password-protection, the current database password\n"
+"must be supplied.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1373 src/ca-cli-callbacks.c:1401
+msgid "Please, insert the current database password (Empty to cancel): "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1380 src/ca-cli-callbacks.c:1408
+msgid ""
+"The current password you have entered\n"
+"doesn't match with the actual current database password."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1385
+msgid ""
+"Error while removing database password. \n"
+"The operation was cancelled."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1390
+#, c-format
+msgid "Password removed successfully.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1400
+#, c-format
+msgid ""
+"You must supply the current database password before changing the password.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1412
+msgid ""
+"OK. Now you must supply a new password for protecting the private keys in "
+"the\n"
+"database, so nobody else but authorized people can use them. This password\n"
+"will be asked any time gnoMint will make use of any private key in database."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1415
+msgid "Insert new password:"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1415
+msgid "Insert new password (confirm):"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1424
+msgid ""
+"Error while changing database password. \n"
+"The operation was cancelled."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1430
+#, c-format
+msgid "Password changed successfully.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1448
+msgid "Problem when importing the given file."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1451
+#, c-format
+msgid "File imported successfully.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1467
+#, c-format
+msgid "Directory imported successfully.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1510
+#, c-format
+msgid "Certificate:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1514
+#, c-format
+msgid "\tSerial number: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1518 src/ca-cli-callbacks.c:1524
+#: src/ca-cli-callbacks.c:1596
+#, c-format
+msgid "\tDistinguished Name: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1518 src/ca-cli-callbacks.c:1519
+#: src/ca-cli-callbacks.c:1524 src/ca-cli-callbacks.c:1525
+msgid "None."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1519 src/ca-cli-callbacks.c:1525
+#: src/ca-cli-callbacks.c:1600
+#, c-format
+msgid "\tUnique ID: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1523
+#, c-format
+msgid "Issuer:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1527
+#, fuzzy, c-format
+msgid "\tIssuer Alternative Names: %s\n"
+msgstr "Virhe asetettaessa CSR-versiota"
+
+#: src/ca-cli-callbacks.c:1534 src/ca-cli-callbacks.c:1541
+#, c-format
+msgid ""
+"\t  (warning: this 32-bit build cannot tell a real post-2038 date from an "
+"overflow; this value may be inaccurate)\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1552
+#, c-format
+msgid "Revocation:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1553
+#, c-format
+msgid "\tRevoked on: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1555
+#, c-format
+msgid "\tReason: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1559
+#, c-format
+msgid "Fingerprints:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1560
+#, c-format
+msgid "\tSHA1 fingerprint: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1561
+#, c-format
+msgid "\tMD5 fingerprint: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1562
+#, c-format
+msgid "\tSHA256 fingerprint: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1593
+#, c-format
+msgid "Certificate Signing Request:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1670
+msgid "Generated certs inherit Country from CA                           "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1671
+msgid "Generated certs inherit State from CA                             "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1672
+msgid "Generated certs inherit Locality from CA                          "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1673
+msgid "Generated certs inherit Organization from CA                      "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1674
+msgid "Generated certs inherit Organizational Unit from CA               "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1675
+msgid "Country in generated certs must be the same than in CA            "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1676
+msgid "State in generated certs must be the same than in CA              "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1677
+msgid "Locality in generated certs must be the same than in CA           "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1678
+msgid "Organization in generated certs must be the same than in CA       "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1679
+msgid "Organizational Unit in generated certs must be the same than in CA"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1680
+msgid "Maximum number of hours between CRL updates                       "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1681
+msgid "CRL distribution point (URL where CRL is published)               "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1682
+msgid "Maximum number of months before expiration of new certs           "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1683
+msgid "CA use enabled in generated certs                                 "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1684
+msgid "CRL Sign use enabled in generated certs                           "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1685
+msgid "Non reputation use enabled in generated certs                     "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1686
+msgid "Digital signature use enabled in generated certs                  "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1687
+msgid "Key encipherment use enabled in generated certs                   "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1688
+msgid "Key agreement use enabled in generated certs                      "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1689
+msgid "Data encipherment use enabled in generated certs                  "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1690
+msgid "TLS web server purpose enabled in generated certs                 "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1691
+msgid "TLS web client purpose enabled in generated certs                 "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1692
+msgid "Time stamping purpose enabled in generated certs                  "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1693
+msgid "Code signing server purpose enabled in generated certs            "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1694
+msgid "Email protection purpose enabled in generated certs               "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1695
+msgid "OCSP signing purpose enabled in generated certs                   "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1696
+msgid "Any purpose enabled in generated certs                            "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1710
+#, c-format
+msgid "Showing policies of the following certificate:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1712
+#, c-format
+msgid ""
+"\n"
+"Policies:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1714
+#, c-format
+msgid "Id.\tDescription\t\t\t\t\t\t\t\tValue\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1740
+msgid "The given policy id is not valid"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1752
+#, c-format
+msgid ""
+"You are about to assign to the policy\n"
+"'%s' the new value '%s'."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1756 src/ca-cli-callbacks.c:1800
+msgid "Are you sure? Yes/[No] : "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1761
+#, c-format
+msgid "Policy set correctly to '%s'.\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1775
+#, c-format
+msgid "gnoMint-cli current preferences:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1777
+#, c-format
+msgid "Id.\tName\t\t\tValue\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1778
+#, c-format
+msgid "0\tGnome keyring support\t%d\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1790
+msgid "The given preference id is not valid"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1796
+#, c-format
+msgid ""
+"You are about to assign to the preference 'Gnome keyring support' the new "
+"value '%d'."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1818
+#, c-format
+msgid ""
+"%s version %s\n"
+"%s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1819
+#, c-format
+msgid ""
+"\n"
+"Authors:\n"
+"%s\n"
+"\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1820 src/ca-cli-callbacks.c:1821 src/main.c:748
+msgid "translator-credits"
+msgstr ""
+"Launchpad Contributions:\n"
+"  Ilkka Tuohela https://launchpad.net/~hile"
+
+#: src/ca-cli-callbacks.c:1821
+#, c-format
+msgid ""
+"Translators:\n"
+"%s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1828
+msgid ""
+"THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY\n"
+"APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT\n"
+"HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM \"AS IS\" WITHOUT WARRANTY\n"
+"OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,\n"
+"THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR\n"
+"PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM\n"
+"IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF\n"
+"ALL NECESSARY SERVICING, REPAIR OR CORRECTION.\n"
+"\n"
+"For more information about warranty, see section 15 onwards of the GNU\n"
+"General Public License. You should have received a copy of the GNU General\n"
+"Public License along with this program. If not, see\n"
+"<http://www.gnu.org/licenses/>.\n"
+"\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1846
+msgid ""
+"This program is free software: you can redistribute it and/or modify\n"
+"it under the terms of the GNU General Public License as published by\n"
+"the Free Software Foundation, either version 3 of the License, or\n"
+"(at your option) any later version.\n"
+"\n"
+"This program is distributed in the hope that it will be useful,\n"
+"but WITHOUT ANY WARRANTY; without even the implied warranty of\n"
+"MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n"
+"GNU General Public License for more details.\n"
+"\n"
+"You should have received a copy of the GNU General Public License\n"
+"along with this program.  If not, see <http://www.gnu.org/licenses/>.\n"
+"\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1861
+#, c-format
+msgid "%s version %s \"%s\"\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1870
+#, c-format
+msgid "Available commands:\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1871
+#, c-format
+msgid "===================\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1881
+#, c-format
+msgid "Exiting gnomint-cli...\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1922
+msgid "The given CA id is not valid"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1938
+msgid "Certificate type must be 'web' or 'email'"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1944
+msgid "Server name cannot be empty"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1948
+#, c-format
+msgid "Creating %s certificate for: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1949
+msgid "web server"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:1949
+msgid "email server"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2025
+#, c-format
+msgid "Error: Key generation failed: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2033
+#, c-format
+msgid "Error: CSR generation failed: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2042
+#, c-format
+msgid "Error: Failed to parse generated CSR\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2053
+#, c-format
+msgid "Error: Failed to save CSR: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2067
+msgid "CSR created with ID: %"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2091
+#, fuzzy, c-format
+msgid "Error: Failed to sign certificate: %s\n"
+msgstr "Virhe allekirjoitettaessa varmennetta"
+
+#: src/ca-cli-callbacks.c:2098
+#, c-format
+msgid "Certificate generated successfully for: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2099
+#, c-format
+msgid "Certificate type: %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2099
+msgid "Web Server"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2099
+msgid "Email Server"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2113
+msgid "Usage: renewcert <cert-id>"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2118 src/ca-cli-callbacks.c:2156
+msgid "The given certificate id is not valid"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2129
+msgid ""
+"gnoMint will issue a new certificate with the same subject and SAN as this "
+"one, signed by the same CA, with a fresh keypair. The old certificate stays "
+"in place."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2132
+msgid "Renew? [Yes]/No "
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2143
+msgid "Certificate renewed. New certificate id: %"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2151
+msgid "Usage: exportchain <cert-id> <filename>"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2162
+msgid "Cannot build chain PEM for that certificate."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2167
+#, fuzzy
+msgid "Cannot write chain file."
+msgstr "Virhe allekirjoitettaessa varmennetta"
+
+#: src/ca-cli-callbacks.c:2173
+#, c-format
+msgid "Full chain (leaf → root) written to %s\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2185
+msgid "Usage: revokemany <cert-id> [cert-id ...] [--reason <reason>]"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2201
+#, fuzzy, c-format
+msgid "%d certificate revoked.\n"
+msgid_plural "%d certificates revoked.\n"
+msgstr[0] "Varmennuspyyntöjen näkyvyys"
+msgstr[1] "Varmennuspyyntöjen näkyvyys"
+
+#: src/ca-cli-callbacks.c:2209
+msgid "Usage: deletemany <csr-id> [csr-id ...]"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2225
+#, c-format
+msgid "%d CSR deleted.\n"
+msgid_plural "%d CSRs deleted.\n"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ca-cli-callbacks.c:2285
+msgid "Usage: search <pattern>"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2292
+#, c-format
+msgid "Matches (id\tserial\tsubject):\n"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2295
+#, c-format
+msgid "%d match.\n"
+msgid_plural "%d matches.\n"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ca-cli-callbacks.c:2319
+#, c-format
+msgid "'%s' is not a certificate id in this database."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2327
+#, c-format
+msgid "Cannot read PEM for cert id %s."
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2345
+msgid "Usage: diff <cert-id-or-path> <cert-id-or-path>"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2361
+msgid "Field"
+msgstr ""
+
+#: src/ca-cli-callbacks.c:2374
+#, c-format
+msgid ""
+"\n"
+"%d field differs.\n"
+msgid_plural ""
+"\n"
+"%d fields differ.\n"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ca_creation.c:55 src/csr_creation.c:57
+msgid "Generating new RSA key pair"
+msgstr ""
+
+#: src/ca_creation.c:64 src/ca_creation.c:88 src/ca_creation.c:109
+#: src/ca_creation.c:128 src/ca_creation.c:148 src/csr_creation.c:66
+#: src/csr_creation.c:87 src/csr_creation.c:104 src/csr_creation.c:121
+#: src/csr_creation.c:139
+msgid "Key generation failed"
+msgstr ""
+
+#: src/ca_creation.c:78 src/csr_creation.c:79
+msgid "Generating new DSA key pair"
+msgstr ""
+
+#: src/ca_creation.c:101 src/csr_creation.c:97
+msgid "Generating new ECDSA key pair"
+msgstr ""
+
+#: src/ca_creation.c:120 src/csr_creation.c:114
+msgid "Generating new Ed25519 key pair"
+msgstr ""
+
+#: src/ca_creation.c:139 src/csr_creation.c:131
+#, c-format
+msgid "Generating new ML-DSA-%d key pair"
+msgstr ""
+
+#: src/ca_creation.c:159
+msgid "Generating self-signed CA-Root cert"
+msgstr ""
+
+#: src/ca_creation.c:167
+msgid "Certificate generation failed"
+msgstr ""
+
+#: src/ca_creation.c:179
+msgid "Creating CA database"
+msgstr ""
+
+#: src/ca_creation.c:188
+msgid "CA database creation failed"
+msgstr ""
+
+#: src/ca_creation.c:200
+msgid "CA generated successfully"
+msgstr ""
+
+#: src/ca_file.c:208
+#, c-format
+msgid "Error opening filename '%s'"
+msgstr ""
+
+#: src/ca_file.c:312
+msgid ""
+"The selected database has been created with a newer version of gnoMint than "
+"the currently installed."
+msgstr ""
+
+#: src/ca_file.c:1430
+msgid "Cannot find parent CA in database"
+msgstr ""
+
+#: src/ca_file.c:1620
+msgid ""
+"This certificate already exists in the database: cannot insert it twice."
+msgstr ""
+
+#: src/ca_file.c:2075
+msgid ""
+"The given file contains a valid private key. However, it has not been "
+"imported to the database because it doesn't match any key-less certificate "
+"or certificate request in the database."
+msgstr ""
+
+#: src/ca_file.c:2078
+msgid ""
+"The given file contains a valid private key. However, it has not been "
+"imported to the database because it doesn't match any key-less certificate "
+"in the database."
+msgstr ""
+
+#: src/certificate_properties.c:163
+msgid ""
+"This 32-bit build cannot represent dates after 2038-01-19, so it cannot "
+"distinguish a genuine date from a later one that overflowed. This value may "
+"be inaccurate."
+msgstr ""
+
+#: src/certificate_properties.c:398
+msgid "Unknown"
+msgstr ""
+
+#: src/certificate_properties.c:468 src/tls.c:1853
+msgid "Certificate signing"
+msgstr ""
+
+#: src/certificate_properties.c:472
+msgid "Key encipherment only"
+msgstr ""
+
+#: src/certificate_properties.c:474
+msgid "Key decipherment only"
+msgstr ""
+
+#: src/certificate_properties.c:487
+msgid "Version"
+msgstr ""
+
+#: src/certificate_properties.c:522
+msgid "Serial Number"
+msgstr ""
+
+#: src/certificate_properties.c:537 src/certificate_properties.c:1318
+msgid "Signature"
+msgstr ""
+
+#: src/certificate_properties.c:540 src/certificate_properties.c:713
+#: src/certificate_properties.c:716 src/certificate_properties.c:1284
+msgid "Algorithm"
+msgstr ""
+
+#: src/certificate_properties.c:544 src/certificate_properties.c:723
+#: src/certificate_properties.c:763 src/certificate_properties.c:800
+#: src/certificate_properties.c:1288
+msgid "Parameters"
+msgstr ""
+
+#: src/certificate_properties.c:544 src/certificate_properties.c:723
+#: src/certificate_properties.c:800 src/certificate_properties.c:804
+#: src/certificate_properties.c:818 src/certificate_properties.c:827
+#: src/certificate_properties.c:1288
+msgid "(unknown)"
+msgstr ""
+
+#: src/certificate_properties.c:578
+msgid "Issuer"
+msgstr ""
+
+#: src/certificate_properties.c:613
+msgid "Validity"
+msgstr ""
+
+#: src/certificate_properties.c:618
+msgid "Not Before"
+msgstr ""
+
+#: src/certificate_properties.c:625
+msgid "Not After"
+msgstr ""
+
+#: src/certificate_properties.c:631
+msgid "Note"
+msgstr ""
+
+#: src/certificate_properties.c:632
+msgid ""
+"This 32-bit build cannot represent dates after 2038-01-19, so a value marked "
+"⚠ may be a later date that overflowed and is inaccurate."
+msgstr ""
+
+#: src/certificate_properties.c:649
+msgid "Revoked On"
+msgstr ""
+
+#: src/certificate_properties.c:653
+msgid "Reason"
+msgstr ""
+
+#: src/certificate_properties.c:710
+msgid "Subject Public Key Info"
+msgstr ""
+
+#: src/certificate_properties.c:727
+msgid "RSA PublicKey"
+msgstr ""
+
+#: src/certificate_properties.c:739
+msgid "Modulus"
+msgstr ""
+
+#: src/certificate_properties.c:747
+msgid "Public Exponent"
+msgstr ""
+
+#: src/certificate_properties.c:792
+msgid "DSA PublicKey"
+msgstr ""
+
+#: src/certificate_properties.c:804
+msgid "Subject Public Key"
+msgstr ""
+
+#: src/certificate_properties.c:818
+msgid "Issuer Unique ID"
+msgstr ""
+
+#: src/certificate_properties.c:827
+msgid "Subject Unique ID"
+msgstr ""
+
+#: src/certificate_properties.c:850 src/certificate_properties.c:873
+#: src/certificate_properties.c:987 src/certificate_properties.c:1114
+#: src/certificate_properties.c:1141 src/certificate_properties.c:1180
+#: src/certificate_properties.c:1238 src/certificate_properties.c:1513
+#: src/san_manager.c:399
+msgid "Value"
+msgstr ""
+
+#: src/certificate_properties.c:917 src/certificate_properties.c:1074
+msgid "DNS Name"
+msgstr ""
+
+#: src/certificate_properties.c:924 src/certificate_properties.c:1081
+msgid "RFC822 Name"
+msgstr ""
+
+#: src/certificate_properties.c:947 src/certificate_properties.c:961
+#: src/certificate_properties.c:969
+msgid "IP"
+msgstr ""
+
+#: src/certificate_properties.c:978 src/certificate_properties.c:1105
+msgid "Directory Name"
+msgstr ""
+
+#: src/certificate_properties.c:1029 src/certificate_properties.c:1220
+msgid "TRUE"
+msgstr ""
+
+#: src/certificate_properties.c:1029 src/certificate_properties.c:1220
+msgid "FALSE"
+msgstr ""
+
+#: src/certificate_properties.c:1033
+msgid "CA"
+msgstr ""
+
+#: src/certificate_properties.c:1037
+msgid "Path Length Constraint"
+msgstr ""
+
+#: src/certificate_properties.c:1210
+msgid "Extensions"
+msgstr ""
+
+#: src/certificate_properties.c:1222
+msgid "Critical"
+msgstr ""
+
+#: src/certificate_properties.c:1255
+msgid "Certificate"
+msgstr ""
+
+#: src/certificate_properties.c:1281
+msgid "Signature Algorithm"
+msgstr ""
+
+#: src/certificate_properties.c:1502
+msgid "Name"
+msgstr ""
+
+#: src/certificate_properties.c:1533 src/tls.c:1869
+msgid "TLS WWW Server"
+msgstr ""
+
+#: src/certificate_properties.c:1534
+msgid "TLS WWW Client"
+msgstr ""
+
+#: src/certificate_properties.c:1540
+msgid "Subject Directory Attributes"
+msgstr ""
+
+#: src/certificate_properties.c:1541
+msgid "Subject Key Identifier"
+msgstr ""
+
+#: src/certificate_properties.c:1542
+msgid "Key Usage"
+msgstr ""
+
+#: src/certificate_properties.c:1543
+msgid "Private Key Usage Period"
+msgstr ""
+
+#: src/certificate_properties.c:1545
+msgid "Basic Constraints"
+msgstr ""
+
+#: src/certificate_properties.c:1546
+msgid "Name Constraints"
+msgstr ""
+
+#: src/certificate_properties.c:1547
+msgid "CRL Distribution Points"
+msgstr ""
+
+#: src/certificate_properties.c:1548
+msgid "Certificate Policies"
+msgstr ""
+
+#: src/certificate_properties.c:1549
+msgid "Policy Mappings"
+msgstr ""
+
+#: src/certificate_properties.c:1550
+msgid "Authority Key Identifier"
+msgstr ""
+
+#: src/certificate_properties.c:1551
+msgid "Policy Constraints"
+msgstr ""
+
+#: src/certificate_properties.c:1552
+msgid "Extended Key Usage"
+msgstr ""
+
+#: src/certificate_properties.c:1553
+msgid "Delta CRL Distribution Point"
+msgstr ""
+
+#: src/certificate_properties.c:1554
+msgid "Inhibit Any-Policy"
+msgstr ""
+
+#: src/creation_process_window.c:69
+msgid "CA creation process finished"
+msgstr ""
+
+#: src/creation_process_window.c:193
+msgid "Creation process cancelled"
+msgstr ""
+
+#: src/creation_process_window.c:215
+msgid "CSR creation process finished"
+msgstr ""
+
+#: src/creation_process_window.c:288
+msgid "Creating Certificate Signing Request"
+msgstr ""
+
+#: src/crl.c:51 src/crl.c:79
+msgid "Unspecified"
+msgstr ""
+
+#: src/crl.c:52
+msgid "Key compromise"
+msgstr ""
+
+#: src/crl.c:53
+msgid "CA compromise"
+msgstr ""
+
+#: src/crl.c:54
+msgid "Affiliation changed"
+msgstr ""
+
+#: src/crl.c:55
+msgid "Superseded"
+msgstr ""
+
+#: src/crl.c:56
+msgid "Cessation of operation"
+msgstr ""
+
+#: src/crl.c:57
+#, fuzzy
+msgid "Certificate hold"
+msgstr "Varmennuspyyntöjen näkyvyys"
+
+#: src/crl.c:58
+msgid "Privilege withdrawn"
+msgstr ""
+
+#: src/crl.c:59
+msgid "AA compromise"
+msgstr ""
+
+#: src/crl.c:184
+msgid "CRL generated successfully"
+msgstr ""
+
+#: src/crl.c:229
+msgid "Export Certificate Revocation List"
+msgstr ""
+
+#: src/crl.c:263 src/crl.c:336 src/crl.c:382
+msgid "There was an error while generating CRL."
+msgstr ""
+
+#: src/crl.c:272
+msgid "There was an error while writing CRL."
+msgstr ""
+
+#: src/crl.c:284 src/crl.c:310 src/crl.c:351 src/crl.c:413 src/crl.c:434
+msgid "There was an error while exporting CRL."
+msgstr ""
+
+#: src/crl.c:321 src/crl.c:452
+msgid "There was an error while getting revoked certificates."
+msgstr ""
+
+#: src/csr_creation.c:149
+msgid "Generating CSR"
+msgstr ""
+
+#: src/csr_creation.c:158
+msgid "CSR generation failed"
+msgstr ""
+
+#: src/csr_creation.c:169
+msgid "Saving CSR in database"
+msgstr ""
+
+#: src/csr_creation.c:187
+msgid "CSR couldn't be saved"
+msgstr ""
+
+#: src/csr_creation.c:198
+msgid "CSR generated successfully"
+msgstr ""
+
+#: src/csr_properties.c:91
+msgid ""
+"<b>This Certificate Signing Request has its corresponding private key saved "
+"in a external file.</b>"
+msgstr ""
+
+#: src/dialog.c:158
+#, c-format
+msgid ""
+"\n"
+"The password must have, at least, %d characters\n"
+msgstr ""
+
+#: src/dialog.c:617
+msgid "To do. Feature not implemented yet."
+msgstr ""
+
+#: src/export.c:43 src/export.c:48 src/export.c:53
+msgid "There was an error while saving Diffie-Hellman parameters."
+msgstr ""
+
+#: src/export.c:79 src/export.c:138 src/export.c:146 src/export.c:200
+#: src/export.c:210 src/export.c:304 src/export.c:341 src/export.c:376
+#: src/export.c:384 src/export.c:424 src/export.c:433 src/export.c:474
+msgid "There was an error while exporting private key."
+msgstr ""
+
+#: src/export.c:99 src/export.c:284 src/export.c:357 src/export.c:455
+msgid "There was an error while getting private key."
+msgstr ""
+
+#: src/export.c:110 src/export.c:248
+msgid "There was an error while uncrypting private key."
+msgstr ""
+
+#: src/export.c:113 src/export.c:264
+msgid ""
+"You need to supply a passphrase for protecting the exported private key, so "
+"nobody else but authorized people can use it. This passphrase will be asked "
+"by any application that will make use of the private key."
+msgstr ""
+
+#: src/export.c:116 src/export.c:267 src/export.c:536 src/export.c:715
+msgid "Insert passphrase (8 characters or more):"
+msgstr ""
+
+#: src/export.c:116 src/export.c:267 src/export.c:536 src/export.c:715
+msgid "Insert passphrase (confirm):"
+msgstr ""
+
+#: src/export.c:117 src/export.c:268 src/export.c:537 src/export.c:716
+msgid "The introduced passphrases are distinct."
+msgstr ""
+
+#: src/export.c:120 src/export.c:178
+msgid "Operation cancelled."
+msgstr ""
+
+#: src/export.c:130 src/export.c:190
+msgid "There was an error while password-protecting private key."
+msgstr ""
+
+#: src/export.c:368 src/export.c:415
+msgid "There was an error while decrypting private key."
+msgstr ""
+
+#: src/export.c:513 src/export.c:747
+msgid "Unsupported operation: you cannot generate a PKCS#12 for a CSR."
+msgstr ""
+
+#: src/export.c:521 src/export.c:530 src/export.c:695 src/export.c:731
+msgid ""
+"There was an error while getting the certificate and private key from the "
+"internal database."
+msgstr ""
+
+#: src/export.c:533 src/export.c:712
+msgid ""
+"You need to supply a passphrase for protecting the exported certificate, so "
+"nobody else but authorized people can use it. This passphrase will be asked "
+"by any application that will import the certificate."
+msgstr ""
+
+#: src/export.c:555 src/export.c:629
+msgid "There was an error while generating the PKCS#12 package."
+msgstr ""
+
+#: src/export.c:569 src/export.c:578 src/export.c:652 src/export.c:663
+msgid "There was an error while exporting the certificate."
+msgstr ""
+
+#: src/gnomint-cli.c:66
+msgid "- A Certification Authority manager"
+msgstr ""
+
+#: src/gnomint-cli.c:69
+#, c-format
+msgid "Failed to initialize: %s\n"
+msgstr ""
+
+#: src/import.c:172
+#, c-format
+msgid ""
+"The whole selected file, or some of its elements, seems to\n"
+"be cyphered using a password or passphrase. For importing\n"
+"the file into gnoMint database, you must provide an \n"
+"appropriate password.\n"
+msgstr ""
+
+#: src/import.c:177
+#, c-format
+msgid "Please introduce password for `%s'"
+msgstr ""
+
+#: src/import.c:219
+#, c-format
+msgid ""
+"Couldn't import the certificate request. \n"
+"The database returned this error: \n"
+"\n"
+"'%s'"
+msgstr ""
+
+#: src/import.c:302
+msgid ""
+"The imported certificate expires after 2038-01-19, a date this 32-bit build "
+"cannot represent. Its stored expiration has been capped and may be "
+"inaccurate. The certificate itself is unchanged; open it on a 64-bit system "
+"to see the exact date."
+msgstr ""
+
+#: src/import.c:319
+msgid ""
+"This certificate matched a pending certificate request in this database. The "
+"request's private key has been attached to the imported certificate, which "
+"is now ready to use."
+msgstr ""
+
+#: src/import.c:331
+#, c-format
+msgid ""
+"Couldn't import the certificate. \n"
+"The database returned this error: \n"
+"\n"
+"'%s'"
+msgstr ""
+
+#: src/import.c:688 src/import.c:874
+msgid "PKCS#8 crypted private key"
+msgstr ""
+
+#: src/import.c:699 src/import.c:884
+msgid "The given password doesn't match the one used for crypting this part"
+msgstr ""
+
+#: src/import.c:793
+msgid "Encrypted PKCS#12 bag"
+msgstr ""
+
+#: src/import.c:810
+msgid ""
+"The given password doesn't match with the password used for encrypting this "
+"part."
+msgstr ""
+
+#: src/import.c:1021
+msgid "Couldn't find any supported format in the given file"
+msgstr ""
+
+#: src/import.c:1034 src/import.c:1385
+#, c-format
+msgid "Couldn't open %s file. Check permissions."
+msgstr ""
+
+#: src/import.c:1061
+#, c-format
+msgid "Couldn't recognize the file %s as a RSA or DSA private key."
+msgstr ""
+
+#: src/import.c:1077
+#, c-format
+msgid "Private key for %s"
+msgstr ""
+
+#: src/import.c:1079
+#, c-format
+msgid "Private key %s"
+msgstr ""
+
+#: src/import.c:1114
+msgid "Problem while calling to openssl for decyphering private key."
+msgstr ""
+
+#: src/import.c:1122
+#, c-format
+msgid ""
+"OpenSSL has returned the following error while trying to decypher the "
+"private key:\n"
+"\n"
+"%s"
+msgstr ""
+
+#: src/import.c:1233
+msgid "There was a problem while importing the public CA root certificate"
+msgstr ""
+
+#: src/import.c:1247
+msgid "CA Root certificate"
+msgstr ""
+
+#: src/import.c:1249
+msgid ""
+"There was a problem while importing the private key corresponding to CA root "
+"certificate"
+msgstr ""
+
+#: src/import.c:1259
+msgid "There was a problem while opening the directory certs/."
+msgstr ""
+
+#: src/import.c:1283
+msgid "There was a problem while opening the directory newcerts/."
+msgstr ""
+
+#: src/import.c:1310
+msgid "There was a problem while opening the directory req."
+msgstr ""
+
+#: src/import.c:1336
+msgid "There was a problem while opening the directory crl/."
+msgstr ""
+
+#: src/import.c:1358
+msgid "There was a problem while opening the directory keys/."
+msgstr ""
+
+#: src/import.c:1416
+msgid "Files in the directory don't belong to any supported CA format."
+msgstr ""
+
+#: src/main.c:573
+#, c-format
+msgid ""
+"Problem when creating '%s' CA database:\n"
+"%s"
+msgstr ""
+
+#: src/main.c:583
+#, c-format
+msgid "Problem when opening new '%s' CA database"
+msgstr ""
+
+#: src/main.c:597
+msgid "Create new CA database"
+msgstr ""
+
+#: src/main.c:622
+#, c-format
+msgid "Problem when opening '%s' CA database"
+msgstr ""
+
+#: src/main.c:636
+msgid "Open CA database"
+msgstr ""
+
+#: src/main.c:668
+msgid "Save CA database as..."
+msgstr ""
+
+#: src/main.c:728
+msgid ""
+"gnoMint is a program for creating and managing Certification Authorities, "
+"and their certificates"
+msgstr ""
+
+#: src/main.c:731
+msgid ""
+"This program is free software; you can redistribute it and/or modify it "
+"under the terms of the GNU General Public License as published by the Free "
+"Software Foundation; either version 3 of the License, or (at your option) "
+"any later version.\n"
+"\n"
+"This program is distributed in the hope that it will be useful, but WITHOUT "
+"ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or "
+"FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for "
+"more details.\n"
+"\n"
+"You should have received a copy of the GNU General Public License along with "
+"this program; if not, write to the Free Software Foundation, Inc., 51 "
+"Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA."
+msgstr ""
+
+#: src/main.c:747
+msgid "Code collaborators"
+msgstr ""
+
+#: src/new_ca_window.c:96 src/new_req_window.c:137
+#, c-format
+msgid "Not available: %s"
+msgstr ""
+
+#: src/new_ca_window.c:209 src/new_req_window.c:240
+msgid "ECDSA curve:"
+msgstr ""
+
+#: src/new_ca_window.c:217 src/new_req_window.c:248
+msgid "ML-DSA parameter set:"
+msgstr ""
+
+#: src/new_ca_window.c:245
+msgid "Please enter a Common Name (CN) for the CA."
+msgstr ""
+
+#: src/new_cert.c:217
+msgid ""
+"The policy of this CA obligue the country field of the certificates to be "
+"the same as the one in the CA cert."
+msgstr ""
+
+#: src/new_cert.c:223
+msgid ""
+"The policy of this CA obligue the state/province field of the certificates "
+"to be the same as the one in the CA cert."
+msgstr ""
+
+#: src/new_cert.c:229
+msgid ""
+"The policy of this CA obligue the locality/city field of the certificates to "
+"be the same as the one in the CA cert."
+msgstr ""
+
+#: src/new_cert.c:235
+msgid ""
+"The policy of this CA obligue the organization field of the certificates to "
+"be the same as the one in the CA cert."
+msgstr ""
+
+#: src/new_cert.c:241
+msgid ""
+"The policy of this CA obligue the organizational unit field of the "
+"certificates to be the same as the one in the CA cert."
+msgstr ""
+
+#: src/new_cert.c:705
+msgid ""
+"The expiration date of the new certificate is after the expiration date of "
+"the CA certificate.\n"
+"\n"
+"According to the current standards, this is not allowed. The new certificate "
+"will be created with the same expiration date as the CA certificate."
+msgstr ""
+
+#: src/new_cert.c:774
+msgid ""
+"Warning: the CA certificate has expired, but the allow-expired-ca-signing "
+"setting is enabled, so gnoMint will sign anyway. The resulting certificate "
+"is non-compliant and will not validate."
+msgstr ""
+
+#: src/new_cert.c:806
+msgid ""
+"This system uses a 32-bit time_t and cannot represent dates after "
+"2038-01-19. The new certificate's expiration date has been clamped to that "
+"limit. To issue longer-lived certificates, run gnoMint on a 64-bit platform."
+msgstr ""
+
+#: src/new_cert.c:853 src/new_cert.c:892 src/new_cert.c:921
+msgid "Error while signing CSR."
+msgstr ""
+
+#: src/new_req_window.c:400
+msgid "Please enter a Common Name (CN) for the certificate request."
+msgstr ""
+
+#: src/pkey_manage.c:124
+#, c-format
+msgid ""
+"The file that holds private key for certificate '%s' is password-protected.\n"
+"\n"
+"Please, insert the password corresponding to this file."
+msgstr ""
+
+#: src/pkey_manage.c:163
+#, c-format
+msgid ""
+"The file that holds private key for certificate\n"
+"'%s' is password-protected.\n"
+"\n"
+msgstr ""
+
+#: src/pkey_manage.c:211 src/pkey_manage.c:303
+msgid ""
+"The given password doesn't match with the one used while crypting the file."
+msgstr ""
+
+#: src/pkey_manage.c:226 src/pkey_manage.c:315 src/pkey_manage.c:476
+msgid ""
+"The file designated in database contains a private key, but it is not the "
+"private key corresponding to the certificate."
+msgstr ""
+
+#: src/pkey_manage.c:229 src/pkey_manage.c:318 src/pkey_manage.c:479
+msgid ""
+"The file designated in database doesn't contain any recognized private key."
+msgstr ""
+
+#: src/pkey_manage.c:233 src/pkey_manage.c:500
+msgid "The file designated in database couldn't be opened."
+msgstr ""
+
+#: src/pkey_manage.c:236 src/pkey_manage.c:503
+msgid "The file designated in database doesn't exist."
+msgstr ""
+
+#: src/pkey_manage.c:360
+msgid "Select private key file"
+msgstr ""
+
+#: src/pkey_manage.c:1069 src/pkey_manage.c:1164
+msgid "The given password doesn't match the one used in the database"
+msgstr ""
+
+#: src/pkey_manage.c:1151
+#, c-format
+msgid ""
+"This action requires using one or more private keys saved in the database.\n"
+msgstr ""
+
+#: src/pkey_manage.c:1152
+msgid "Please insert the database password:"
+msgstr ""
+
+#: src/san_manager.c:71
+msgid "Value cannot be empty"
+msgstr ""
+
+#: src/san_manager.c:82
+msgid "Invalid DNS name. Use format: example.com or *.example.com"
+msgstr ""
+
+#: src/san_manager.c:93
+msgid "Invalid IP address. Use IPv4 (e.g., 192.168.1.1) or IPv6 format"
+msgstr ""
+
+#: src/san_manager.c:103
+msgid "Invalid email address. Use format: user@example.com"
+msgstr ""
+
+#: src/san_manager.c:113
+msgid "Invalid URI. Must start with http://, https://, ftp://, or ldap://"
+msgstr ""
+
+#: src/san_manager.c:389
+msgid "Type"
+msgstr ""
+
+#: src/tls.c:270 src/tls.c:303 src/tls.c:348 src/tls.c:379 src/tls.c:481
+#, c-format
+msgid "Error initializing private key structure."
+msgstr ""
+
+#: src/tls.c:276 src/tls.c:309 src/tls.c:353 src/tls.c:383
+#, c-format
+msgid "Error creating private key: %d"
+msgstr ""
+
+#: src/tls.c:287 src/tls.c:320 src/tls.c:361 src/tls.c:393 src/tls.c:497
+#: src/tls.c:1001 src/tls.c:1502
+#, c-format
+msgid "Error exporting private key to PEM structure."
+msgstr ""
+
+#: src/tls.c:443
+msgid ""
+"this GnuTLS has no post-quantum support (it must be built with leancrypto)."
+msgstr ""
+
+#: src/tls.c:445
+msgid ""
+"gnoMint was built against a GnuTLS older than 3.8.10, which has no post-"
+"quantum support."
+msgstr ""
+
+#: src/tls.c:476
+#, c-format
+msgid "ML-DSA is not available: %s"
+msgstr ""
+
+#: src/tls.c:487
+#, fuzzy, c-format
+msgid "Error creating private key: %s"
+msgstr "Virhe kopioitaessa tietoja CSR:stä varmennerakenteeseen"
+
+#: src/tls.c:856
+#, fuzzy, c-format
+msgid "Error when generating the serial number"
+msgstr "Virhe asetettaessa CSR-versiota"
+
+#: src/tls.c:861
+#, c-format
+msgid "Error when initializing certificate structure"
+msgstr ""
+
+#: src/tls.c:867 src/tls.c:1208
+#, c-format
+msgid "Error when setting certificate version"
+msgstr ""
+
+#: src/tls.c:877 src/tls.c:1221
+#, c-format
+msgid "Error when setting certificate serial number"
+msgstr ""
+
+#: src/tls.c:886 src/tls.c:1230
+#, c-format
+msgid "Error when setting activation time"
+msgstr ""
+
+#: src/tls.c:891 src/tls.c:1238
+#, c-format
+msgid "Error when setting expiration time"
+msgstr ""
+
+#: src/tls.c:945 src/tls.c:1292
+#, c-format
+msgid "Error when setting basicConstraint extension"
+msgstr ""
+
+#: src/tls.c:950 src/tls.c:1334
+#, c-format
+msgid "Error when setting keyUsage extension"
+msgstr ""
+
+#: src/tls.c:961 src/tls.c:1071 src/tls.c:1372
+#, fuzzy, c-format
+msgid "Error when setting Subject Alternative Name extension"
+msgstr "Virhe asetettaessa CSR-versiota"
+
+#: src/tls.c:973 src/tls.c:1308
+#, c-format
+msgid "Error when setting subject key identifier extension"
+msgstr ""
+
+#: src/tls.c:977 src/tls.c:1282
+#, c-format
+msgid "Error when setting authority key identifier extension"
+msgstr ""
+
+#: src/tls.c:989
+#, c-format
+msgid "Error when signing self-signed certificate"
+msgstr ""
+
+#: src/tls.c:1020
+#, fuzzy, c-format
+msgid "Error when initializing privkey structure"
+msgstr "Virhe alustettaessa CRT-rakennetta"
+
+#: src/tls.c:1024
+#, fuzzy, c-format
+msgid "Error when importing private key into privkey structure"
+msgstr "Virhe kopioitaessa tietoja CSR:stä varmennerakenteeseen"
+
+#: src/tls.c:1028
+#, c-format
+msgid "Error when initializing csr structure"
+msgstr ""
+
+#: src/tls.c:1032
+#, c-format
+msgid "Error when setting csr version"
+msgstr "Virhe asetettaessa CSR-versiota"
+
+#: src/tls.c:1078
+#, c-format
+msgid "Error when signing self-signed csr"
+msgstr "Virhe allekirjoitettaessa itseallekirjoitettua CSR:ää"
+
+#: src/tls.c:1089
+#, c-format
+msgid "Error exporting CSR to PEM structure."
+msgstr "Virhe vietäessä CSR:ää PEM-rakenteeseen."
+
+#: src/tls.c:1105 src/tls.c:1109
+msgid "The CA certificate could not be read."
+msgstr ""
+
+#: src/tls.c:1115
+#, c-format
+msgid ""
+"The CA certificate \"%s\" has expired (on %s).\n"
+"\n"
+"Certificates issued by an expired CA are not valid (RFC 5280), so gnoMint "
+"will not sign with it. Create a new CA and issue the certificate from there."
+msgstr ""
+
+#: src/tls.c:1185
+#, fuzzy, c-format
+msgid "Error when importing CA private key"
+msgstr "Virhe kopioitaessa tietoja CSR:stä varmennerakenteeseen"
+
+#: src/tls.c:1192
+#, c-format
+msgid "Error when initializing crt structure"
+msgstr "Virhe alustettaessa CRT-rakennetta"
+
+#: src/tls.c:1200
+#, c-format
+msgid "Error when copying data from CSR to certificate structure"
+msgstr "Virhe kopioitaessa tietoja CSR:stä varmennerakenteeseen"
+
+#: src/tls.c:1426
+#, fuzzy, c-format
+msgid "Error when setting Issuer Alternative Name extension"
+msgstr "Virhe asetettaessa CSR-versiota"
+
+#: src/tls.c:1480
+#, fuzzy, c-format
+msgid "Error when signing certificate: %s"
+msgstr "Virhe allekirjoitettaessa varmennetta"
+
+#: src/tls.c:1857
+msgid "Key encipher only"
+msgstr "Avain vain salaukseen"
+
+#: src/tls.c:1859
+msgid "Key decipher only"
+msgstr "Avain vain salauksen purkuun"
+
+#: src/tls.c:1871
+msgid "TLS WWW Client."
+msgstr "TLS WWW-asiakas"
+
+#: src/wizard_window.c:239
+#, c-format
+msgid ""
+"Key generation failed:\n"
+"%s"
+msgstr ""
+
+#: src/wizard_window.c:249
+#, c-format
+msgid ""
+"CSR generation failed:\n"
+"%s"
+msgstr ""
+
+#: src/wizard_window.c:260
+msgid "Failed to parse generated CSR."
+msgstr ""
+
+#: src/wizard_window.c:271
+#, c-format
+msgid ""
+"Failed to save CSR:\n"
+"%s"
+msgstr ""
+
+#: src/wizard_window.c:294
+#, fuzzy, c-format
+msgid ""
+"Failed to sign certificate:\n"
+"%s"
+msgstr "Virhe allekirjoitettaessa varmennetta"
+
+#: src/wizard_window.c:297
+#, fuzzy
+msgid "Certificate generated successfully!"
+msgstr "Varmennuspyyntöjen näkyvyys"
+
+#: src/wizard_window.c:311
+msgid "Please enter a server name."
+msgstr ""
+
+#: src/wizard_window.c:318
+msgid "Please select a Certificate Authority."
+msgstr ""
+
+#: src/wizard_window.c:325
+msgid "Invalid Certificate Authority selected."
+msgstr ""
+
+#: src/wizard_window.c:412
+msgid "No Certificate Authority found. Please create a CA first."
+msgstr ""
 
 #, fuzzy
 #~ msgid "&lt;b&gt;Certificate subject&lt;/b&gt;"
