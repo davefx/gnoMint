@@ -40,4 +40,4 @@ modules:
       - type: git
         url: https://github.com/davefx/gnoMint.git
         tag: v1.7.0
-        commit: 9757ac1ceb1797d618b51d8e26d8229f8956d473
+        commit: 48b47f8fb45efccc4021fb6c42f0c81954f0664a
