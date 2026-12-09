@@ -2396,11 +2396,9 @@ gchar * tls_generate_crl (GList * revoked_certs,
 		return NULL;
 	}
 
-	
         gnutls_digest_algorithm_t crl_dig =
                 tls_sign_digest_for_pk (gnutls_privkey_get_pk_algorithm (ca_privkey, NULL), GNUTLS_DIG_SHA512);
         if (gnutls_x509_crl_privkey_sign (crl, ca_crt, ca_privkey, crl_dig, 0)) {
-		fprintf (stderr, "Error signing CRL: %d\n", gnutls_x509_crl_privkey_sign (crl, ca_crt, ca_privkey, crl_dig, 0));
                 return NULL;
         }
 
