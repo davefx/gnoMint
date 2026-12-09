@@ -30,7 +30,7 @@ trap 'rm -rf "$T"' EXIT
 export GSETTINGS_BACKEND=keyfile
 export XDG_CONFIG_HOME="$T/config"
 mkdir -p "$XDG_CONFIG_HOME"
-SCHEMA_SRC="${abs_top_srcdir:-..}/gconf/org.gnome.gnomint.gschema.xml"
+SCHEMA_SRC="${abs_top_srcdir:-..}/gconf/io.github.davefx.gnoMint.gschema.xml"
 if [ -f "$SCHEMA_SRC" ]; then
     mkdir -p "$T/schemas"
     cp "$SCHEMA_SRC" "$T/schemas/"

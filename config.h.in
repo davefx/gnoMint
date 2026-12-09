@@ -34,6 +34,9 @@
 /* GnuTLS headers declare ML-DSA */
 #undef HAVE_GNUTLS_MLDSA
 
+/* Define to 1 if you have the 'gnutls_x509_crl_set_crt_serial2' function. */
+#undef HAVE_GNUTLS_X509_CRL_SET_CRT_SERIAL2
+
 /* Define if you have the iconv() function and it works. */
 #undef HAVE_ICONV
 

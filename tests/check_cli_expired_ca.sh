@@ -36,7 +36,7 @@ export GSETTINGS_BACKEND=keyfile
 export XDG_CONFIG_HOME="$TMPDIR_HERE/config"
 KEYFILE="$XDG_CONFIG_HOME/glib-2.0/settings/keyfile"
 mkdir -p "$(dirname "$KEYFILE")"
-SCHEMA_SRC="${abs_top_srcdir:-..}/gconf/org.gnome.gnomint.gschema.xml"
+SCHEMA_SRC="${abs_top_srcdir:-..}/gconf/io.github.davefx.gnoMint.gschema.xml"
 SCHEMA_DIR="$TMPDIR_HERE/schemas"
 mkdir -p "$SCHEMA_DIR"
 cp "$SCHEMA_SRC" "$SCHEMA_DIR/"
@@ -44,7 +44,7 @@ glib-compile-schemas "$SCHEMA_DIR"
 export GSETTINGS_SCHEMA_DIR="$SCHEMA_DIR"
 
 set_override() {
-    printf '[org/gnome/gnomint]\nallow-expired-ca-signing=%s\n' "$1" > "$KEYFILE"
+    printf '[io/github/davefx/gnoMint]\nallow-expired-ca-signing=%s\n' "$1" > "$KEYFILE"
 }
 
 fail() {
@@ -158,11 +158,11 @@ grep -q "non-compliant" "$F/add2.out" || fail "override: no warning printed" "$F
 OLD_SCHEMA_DIR="$TMPDIR_HERE/old-schemas"
 mkdir -p "$OLD_SCHEMA_DIR"
 sed '/<key name="allow-expired-ca-signing"/,/<\/key>/d' "$SCHEMA_SRC" \
-    > "$OLD_SCHEMA_DIR/org.gnome.gnomint.gschema.xml"
-grep -q allow-expired-ca-signing "$OLD_SCHEMA_DIR/org.gnome.gnomint.gschema.xml" \
+    > "$OLD_SCHEMA_DIR/io.github.davefx.gnoMint.gschema.xml"
+grep -q allow-expired-ca-signing "$OLD_SCHEMA_DIR/io.github.davefx.gnoMint.gschema.xml" \
     && fail "test setup: could not strip the key from the schema copy"
 glib-compile-schemas "$OLD_SCHEMA_DIR"
-printf '[org/gnome/gnomint]\n' > "$KEYFILE"
+printf '[io/github/davefx/gnoMint]\n' > "$KEYFILE"
 GSETTINGS_SCHEMA_DIR="$OLD_SCHEMA_DIR" LC_ALL=C "$GNOMINT_CLI" "$DB" >"$F/old.out" 2>&1 <<'INNER' || true
 addservercert 1 web host.example.com
 quit
