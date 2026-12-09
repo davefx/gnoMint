@@ -84,7 +84,7 @@ extern gint   ca_file_get_number_of_certs (void);
 extern guint64 ca_get_selected_row_id (void);
 extern gchar * ca_file_get_chain_pem_from_id (guint64 cert_id);
 extern gboolean ca_file_open (gchar *file_name, gboolean create);
-extern gint ca_bulk_revoke_ids (GSList *cert_ids, gchar **error_out);
+extern gint ca_bulk_revoke_ids (GSList *cert_ids, gint reason, gchar **error_out);
 extern gint ca_bulk_delete_csr_ids (GSList *csr_ids, gchar **error_out);
 extern gboolean ca_file_check_if_is_cert_id (guint64 cert_id);
 extern gboolean ca_file_check_if_is_csr_id (guint64 csr_id);
@@ -862,7 +862,8 @@ scenario_revoke_cert (void)
     }
 
     {
-        gchar *errmsg = ca_file_revoke_crt (5);
+        /* CRL_REASON_KEY_COMPROMISE (1) exercises the reason-storage path. */
+        gchar *errmsg = ca_file_revoke_crt (5, 1);
         if (errmsg) {
             fail_test ("revoke-cert", "ca_file_revoke_crt: %s", errmsg);
             goto out;
@@ -896,8 +897,26 @@ scenario_revoke_cert (void)
         goto out;
     }
 
+    /* The RFC 5280 reason passed to ca_file_revoke_crt (keyCompromise = 1)
+     * must round-trip through the revocation_reason column. */
+    {
+        gint64 rev_when = 0;
+        gint rev_reason = -1;
+        gboolean have_reason = FALSE;
+        if (! ca_file_get_cert_revocation (5, &rev_when, &rev_reason, &have_reason)) {
+            fail_test ("revoke-cert", "ca_file_get_cert_revocation reports cert 5 not revoked");
+            goto out;
+        }
+        if (! have_reason || rev_reason != 1) {
+            fail_test ("revoke-cert",
+                       "stored reason mismatch: have_reason=%d reason=%d (expected 1)",
+                       have_reason, rev_reason);
+            goto out;
+        }
+    }
+
     fprintf (stderr,
-             "    %d crit logs; revocation verified\n", crits);
+             "    %d crit logs; revocation + reason verified\n", crits);
     rc = (crits == 0) ? 0 : 1;
 
 out:
@@ -1320,7 +1339,7 @@ scenario_bulk_operations (void)
     cert_ids = g_slist_prepend (cert_ids, GUINT_TO_POINTER (999999u));
 
     gchar *err = NULL;
-    gint revoked = ca_bulk_revoke_ids (cert_ids, &err);
+    gint revoked = ca_bulk_revoke_ids (cert_ids, -1 /* CRL_REASON_NONE */, &err);
     g_slist_free (cert_ids);
     if (err) {
         fail_test ("bulk-operations", "bulk_revoke error: %s", err);

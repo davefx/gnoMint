@@ -100,6 +100,7 @@ AC_DEFINE_UNQUOTED([PACKAGE_LOCALE_DIR], ["$gnomint_localedir"],
 # required versions
 GNUTLS_REQUIRED=2.0
 GNUTLS_ADVANCED_FEATURES_MINIMUM_VERSION=2.7.4
+LIBTASN1_REQUIRED=2.0
 SQLITE_REQUIRED=3.0
 GLIB_REQUIRED=2.66.0
 GTK_REQUIRED=4.12.0
@@ -121,12 +122,13 @@ fi
 
 
 
-PKG_CHECK_MODULES(GNOMINT, 
+PKG_CHECK_MODULES(GNOMINT,
 	glib-2.0 >= $GLIB_REQUIRED \
 	gthread-2.0 >= $GLIB_REQUIRED \
 	gio-2.0 >= $GLIB_REQUIRED \
 	gtk4 >= $GTK_REQUIRED \
 	gnutls >= $GNUTLS_REQUIRED \
+	libtasn1 >= $LIBTASN1_REQUIRED \
 )
 AC_SUBST(GNOMINT_CFLAGS)
 AC_SUBST(GNOMINT_LIBS)
@@ -166,10 +168,11 @@ esac
 AC_SUBST(WINSOCK_LIBS)
 AC_SUBST(GUI_SUBSYSTEM_LDFLAGS)
 
-PKG_CHECK_MODULES(GNOMINTCLI, 
+PKG_CHECK_MODULES(GNOMINTCLI,
 	glib-2.0 >= $GLIB_REQUIRED \
 	gio-2.0 >= $GLIB_REQUIRED \
 	gnutls >= $GNUTLS_REQUIRED \
+	libtasn1 >= $LIBTASN1_REQUIRED \
 )
 AC_SUBST(GNOMINTCLI_CFLAGS)
 AC_SUBST(GNOMINTCLI_LIBS)
@@ -195,6 +198,18 @@ AC_CHECK_DECL([GNUTLS_PK_MLDSA44],
 	[AC_DEFINE([HAVE_GNUTLS_MLDSA], [1], [GnuTLS headers declare ML-DSA])],
 	[], [[#include <gnutls/gnutls.h>]])
 CPPFLAGS=$save_CPPFLAGS
+
+dnl Detect the native CRL-entry reasonCode API (gnutls_x509_crl_set_crt_serial2,
+dnl GnuTLS >= 3.8.14). When present, gnoMint records revocation reason codes
+dnl through it directly; otherwise it falls back to embedding the reasonCode
+dnl extension with libtasn1 (src/crl_asn1.c).
+gnomint_save_CFLAGS="$CFLAGS"
+gnomint_save_LIBS="$LIBS"
+CFLAGS="$CFLAGS $GNOMINT_CFLAGS"
+LIBS="$LIBS $GNOMINT_LIBS"
+AC_CHECK_FUNCS([gnutls_x509_crl_set_crt_serial2])
+CFLAGS="$gnomint_save_CFLAGS"
+LIBS="$gnomint_save_LIBS"
 
 dnl Check iso-codes
 dnl (just a chek for packagers, it is required for l10n at runtime)

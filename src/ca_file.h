@@ -72,8 +72,8 @@ gchar * ca_file_insert_csr (gchar *pem_private_key,
 gchar * ca_file_insert_imported_privkey (const gchar *privkey_pem);
 
 gchar * ca_file_remove_csr (guint64 id);
-gchar * ca_file_revoke_crt (guint64 id);
-gchar * ca_file_revoke_crt_with_date (guint64 id, time_t date);
+gchar * ca_file_revoke_crt (guint64 id, gint reason);
+gchar * ca_file_revoke_crt_with_date (guint64 id, time_t date, gint reason);
 
 GList * ca_file_get_revoked_certs (guint64 ca_id, gchar **error);
 
@@ -132,6 +132,9 @@ gchar * ca_file_get_chain_pem_from_id (guint64 cert_id);
 gboolean ca_file_get_stored_cert_dates (guint64 cert_id,
                                         gint64 *activation, gboolean *have_activation,
                                         gint64 *expiration, gboolean *have_expiration);
+gboolean ca_file_get_cert_revocation (guint64 cert_id,
+                                      gint64 *revocation,
+                                      gint *reason, gboolean *have_reason);
 gchar * ca_file_get_pkey_field_from_id (CaFileElementType type, guint64 db_id);
 gboolean ca_file_get_pkey_in_db_from_id (CaFileElementType type, guint64 db_id);
 

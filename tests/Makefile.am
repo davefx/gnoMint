@@ -21,7 +21,8 @@ TESTS = check_y2k38 check_ui_consistency \
         check_cli_algorithms.sh check_cli_y2038.sh \
         check_cli_y2038_import.sh check_cli_y2038_backfill.sh \
         check_cli_mldsa.sh check_build_without_mldsa.sh \
-        check_cli_expired_ca.sh check_cli_sign_cancel.sh
+        check_cli_expired_ca.sh check_cli_sign_cancel.sh \
+        check_cli_crl_reasons.sh
 check_PROGRAMS = check_y2k38 check_ui_consistency check_workflows
 
 EXTRA_DIST = run-headless.sh run-gui-test.sh \
@@ -35,7 +36,7 @@ EXTRA_DIST = run-headless.sh run-gui-test.sh \
              check_cli_y2038.sh check_cli_y2038_import.sh \
              check_cli_y2038_backfill.sh check_cli_mldsa.sh \
              check_build_without_mldsa.sh check_cli_expired_ca.sh \
-             check_cli_sign_cancel.sh
+             check_cli_sign_cancel.sh check_cli_crl_reasons.sh
 
 AM_TESTS_ENVIRONMENT = \
 	CC='$(CC)' abs_top_srcdir='$(abs_top_srcdir)' \
@@ -101,6 +102,7 @@ check_ui_consistency_SOURCES = \
 	$(top_srcdir)/src/preferences-gui.c \
 	$(top_srcdir)/src/preferences-window.c \
 	$(top_srcdir)/src/crl.c \
+	$(top_srcdir)/src/crl_asn1.c \
 	$(top_srcdir)/src/uint160.c \
 	$(top_srcdir)/src/import.c \
 	$(top_srcdir)/src/export.c \
@@ -169,6 +171,7 @@ check_workflows_SOURCES = \
 	$(top_srcdir)/src/preferences-gui.c \
 	$(top_srcdir)/src/preferences-window.c \
 	$(top_srcdir)/src/crl.c \
+	$(top_srcdir)/src/crl_asn1.c \
 	$(top_srcdir)/src/uint160.c \
 	$(top_srcdir)/src/import.c \
 	$(top_srcdir)/src/export.c \
