@@ -2195,7 +2195,7 @@ int __ca_file_get_revoked_certs_add_certificate (void *pArg, int argc, char **ar
         // Revocation time
         list = g_list_prepend (list, g_strdup(argv[1]));
 
-        // Revocation reason code (RFC 5280); NULL column -> CRL_REASON_NONE
+        // Revocation reason code (RFC 5280); NULL column -> GNOMINT_CRL_REASON_NONE
         list = g_list_prepend (list, g_strdup ((argc > 2 && argv[2]) ? argv[2] : "-1"));
 
         *p_list =  list;

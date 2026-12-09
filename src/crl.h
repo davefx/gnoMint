@@ -24,19 +24,19 @@
 
 /* RFC 5280 §5.3.1 CRLReason values. Code 7 is not used; 8 is removeFromCRL
  * (delta-CRL only) and is intentionally not offered as a revocation reason.
- * CRL_REASON_NONE is a gnoMint-internal sentinel meaning "no reason stored"
+ * GNOMINT_CRL_REASON_NONE is a gnoMint-internal sentinel meaning "no reason stored"
  * (NULL revocation_reason column) and is never emitted into a CRL. */
 typedef enum {
-	CRL_REASON_NONE                  = -1,
-	CRL_REASON_UNSPECIFIED           = 0,
-	CRL_REASON_KEY_COMPROMISE        = 1,
-	CRL_REASON_CA_COMPROMISE         = 2,
-	CRL_REASON_AFFILIATION_CHANGED   = 3,
-	CRL_REASON_SUPERSEDED            = 4,
-	CRL_REASON_CESSATION_OF_OPERATION = 5,
-	CRL_REASON_CERTIFICATE_HOLD      = 6,
-	CRL_REASON_PRIVILEGE_WITHDRAWN   = 9,
-	CRL_REASON_AA_COMPROMISE         = 10
+	GNOMINT_CRL_REASON_NONE                  = -1,
+	GNOMINT_CRL_REASON_UNSPECIFIED           = 0,
+	GNOMINT_CRL_REASON_KEY_COMPROMISE        = 1,
+	GNOMINT_CRL_REASON_CA_COMPROMISE         = 2,
+	GNOMINT_CRL_REASON_AFFILIATION_CHANGED   = 3,
+	GNOMINT_CRL_REASON_SUPERSEDED            = 4,
+	GNOMINT_CRL_REASON_CESSATION_OF_OPERATION = 5,
+	GNOMINT_CRL_REASON_CERTIFICATE_HOLD      = 6,
+	GNOMINT_CRL_REASON_PRIVILEGE_WITHDRAWN   = 9,
+	GNOMINT_CRL_REASON_AA_COMPROMISE         = 10
 } CrlReason;
 
 /* TRUE if reason is a real RFC 5280 reasonCode that should be embedded in the
@@ -44,14 +44,14 @@ typedef enum {
 gboolean crl_reason_is_valid (gint reason);
 
 /* Human-readable, translated name for display ("Key compromise"). Returns a
- * sensible string for any input, including CRL_REASON_NONE ("Unspecified"). */
+ * sensible string for any input, including GNOMINT_CRL_REASON_NONE ("Unspecified"). */
 const gchar *crl_reason_get_name (gint reason);
 
 /* Short canonical machine token used by the CLI ("keyCompromise"). */
 const gchar *crl_reason_get_token (gint reason);
 
 /* Parse a CLI-supplied reason: accepts a canonical token (case-insensitive)
- * or a decimal code. Returns the CrlReason, or CRL_REASON_NONE if invalid. */
+ * or a decimal code. Returns the CrlReason, or GNOMINT_CRL_REASON_NONE if invalid. */
 gint crl_reason_parse (const gchar *str);
 
 /* NULL-terminated array of the reasons offered in the UI, in display order. */

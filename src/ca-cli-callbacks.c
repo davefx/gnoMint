@@ -866,14 +866,14 @@ int ca_cli_callback_extractcsrpkey (int argc, char **argv)
 
 /* Scan argv for a "--reason <value>" / "--reason=<value>" option, parse it,
  * and remove the consumed token(s) from argv (compacting in place, adjusting
- * *argc). On success *reason holds the CrlReason (CRL_REASON_NONE when the
+ * *argc). On success *reason holds the CrlReason (GNOMINT_CRL_REASON_NONE when the
  * option is absent) and TRUE is returned. On a present-but-invalid value an
  * error is printed and FALSE is returned. */
 static gboolean __ca_cli_take_reason_option (int *argc, char **argv, gint *reason)
 {
 	int i;
 
-	*reason = CRL_REASON_NONE;
+	*reason = GNOMINT_CRL_REASON_NONE;
 
 	for (i = 1; i < *argc; i++) {
 		const gchar *val = NULL;
@@ -894,7 +894,7 @@ static gboolean __ca_cli_take_reason_option (int *argc, char **argv, gint *reaso
 		}
 
 		*reason = crl_reason_parse (val);
-		if (*reason == CRL_REASON_NONE) {
+		if (*reason == GNOMINT_CRL_REASON_NONE) {
 			dialog_error (_("Unknown revocation reason. Valid reasons: unspecified, "
 					"keyCompromise, caCompromise, affiliationChanged, superseded, "
 					"cessationOfOperation, certificateHold, privilegeWithdrawn, "
@@ -915,7 +915,7 @@ int ca_cli_callback_revoke (int argc, char **argv)
 {
 	gchar *errmsg = NULL;
 	guint64 id;
-	gint reason = CRL_REASON_NONE;
+	gint reason = GNOMINT_CRL_REASON_NONE;
 
 	if (! __ca_cli_take_reason_option (&argc, argv, &reason))
 		return -1;
@@ -929,7 +929,7 @@ int ca_cli_callback_revoke (int argc, char **argv)
 
 	ca_cli_callback_showcert (argc, argv);
 
-	if (reason != CRL_REASON_NONE)
+	if (reason != GNOMINT_CRL_REASON_NONE)
 		printf (_("Revocation reason: %s\n"), crl_reason_get_name (reason));
 
 	if (dialog_ask_for_confirmation (_("This certificate will be revoked."), _("Are you sure? Yes/[No] "),  FALSE)) {
@@ -1543,7 +1543,7 @@ int ca_cli_callback_showcert (int argc, char **argv)
 
 	{
 		gint64 rev_time = 0;
-		gint rev_reason = CRL_REASON_NONE;
+		gint rev_reason = GNOMINT_CRL_REASON_NONE;
 		gboolean have_reason = FALSE;
 
 		if (ca_file_get_cert_revocation (cert_id, &rev_time, &rev_reason, &have_reason)) {
@@ -2176,7 +2176,7 @@ int ca_cli_callback_exportchain (int argc, char **argv)
 
 int ca_cli_callback_revokemany (int argc, char **argv)
 {
-	gint reason = CRL_REASON_NONE;
+	gint reason = GNOMINT_CRL_REASON_NONE;
 
 	if (! __ca_cli_take_reason_option (&argc, argv, &reason))
 		return -1;

@@ -198,7 +198,7 @@ __ca_revoke_dlg_do (GtkButton *btn G_GNUC_UNUSED, gpointer user_data)
 {
     _CaRevokeDlg *d = user_data;
     guint sel = gtk_drop_down_get_selected (d->dd);
-    gint reason = (sel == GTK_INVALID_LIST_POSITION) ? CRL_REASON_NONE : d->codes[sel];
+    gint reason = (sel == GTK_INVALID_LIST_POSITION) ? GNOMINT_CRL_REASON_NONE : d->codes[sel];
     gchar *err = NULL;
     gint done = ca_bulk_revoke_ids (d->ids, reason, &err);
 
@@ -246,21 +246,21 @@ __ca_revoke_dialog_show (GSList *cert_ids, const gchar *message)
     gtk_widget_set_halign (label, GTK_ALIGN_START);
     gtk_box_append (GTK_BOX (box), label);
 
-    /* Reason chooser: index 0 is "no reason code" (CRL_REASON_NONE); the
+    /* Reason chooser: index 0 is "no reason code" (GNOMINT_CRL_REASON_NONE); the
      * RFC 5280 reasons follow, skipping the discouraged "unspecified". */
     const CrlReason *list = crl_reason_list ();
     guint count = 1, i;
-    for (i = 0; list[i] != CRL_REASON_NONE; i++)
-        if (list[i] != CRL_REASON_UNSPECIFIED)
+    for (i = 0; list[i] != GNOMINT_CRL_REASON_NONE; i++)
+        if (list[i] != GNOMINT_CRL_REASON_UNSPECIFIED)
             count++;
     d->codes = g_new (gint, count);
 
     GtkStringList *sl = gtk_string_list_new (NULL);
     gtk_string_list_append (sl, _("Unspecified (no reason code)"));
-    d->codes[0] = CRL_REASON_NONE;
+    d->codes[0] = GNOMINT_CRL_REASON_NONE;
     guint k = 1;
-    for (i = 0; list[i] != CRL_REASON_NONE; i++) {
-        if (list[i] == CRL_REASON_UNSPECIFIED)
+    for (i = 0; list[i] != GNOMINT_CRL_REASON_NONE; i++) {
+        if (list[i] == GNOMINT_CRL_REASON_UNSPECIFIED)
             continue;
         gtk_string_list_append (sl, crl_reason_get_name (list[i]));
         d->codes[k++] = list[i];

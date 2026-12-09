@@ -862,7 +862,7 @@ scenario_revoke_cert (void)
     }
 
     {
-        /* CRL_REASON_KEY_COMPROMISE (1) exercises the reason-storage path. */
+        /* GNOMINT_CRL_REASON_KEY_COMPROMISE (1) exercises the reason-storage path. */
         gchar *errmsg = ca_file_revoke_crt (5, 1);
         if (errmsg) {
             fail_test ("revoke-cert", "ca_file_revoke_crt: %s", errmsg);
@@ -1339,7 +1339,7 @@ scenario_bulk_operations (void)
     cert_ids = g_slist_prepend (cert_ids, GUINT_TO_POINTER (999999u));
 
     gchar *err = NULL;
-    gint revoked = ca_bulk_revoke_ids (cert_ids, -1 /* CRL_REASON_NONE */, &err);
+    gint revoked = ca_bulk_revoke_ids (cert_ids, -1 /* GNOMINT_CRL_REASON_NONE */, &err);
     g_slist_free (cert_ids);
     if (err) {
         fail_test ("bulk-operations", "bulk_revoke error: %s", err);

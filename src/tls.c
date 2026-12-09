@@ -2293,7 +2293,7 @@ gchar * tls_generate_crl (GList * revoked_certs,
                 /* Native path (GnuTLS >= 3.8.14): the reasonCode is written as
                  * the entry is added, so no post-processing is needed. A real
                  * reason maps directly (gnoMint's CrlReason values are the RFC
-                 * 5280 codes); CRL_REASON_NONE -> UNSPECIFIED (no extension). */
+                 * 5280 codes); GNOMINT_CRL_REASON_NONE -> UNSPECIFIED (no extension). */
                 {
                         guchar serial[128];
                         size_t serial_size = sizeof (serial);

@@ -146,7 +146,7 @@ static gint64   cp_db_expiration = 0;
  * revocation date; cp_have_reason indicates a stored RFC 5280 reason code. */
 static gboolean cp_is_revoked = FALSE;
 static gint64   cp_revocation = 0;
-static gint     cp_revocation_reason = -1; /* CRL_REASON_NONE */
+static gint     cp_revocation_reason = -1; /* GNOMINT_CRL_REASON_NONE */
 static gboolean cp_have_reason = FALSE;
 
 /* Sets a validity-date label, appending a warning marker and explanatory

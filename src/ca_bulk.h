@@ -8,7 +8,7 @@
 #include <glib.h>
 
 /* Revoke every certificate whose id is in `cert_ids`, recording `reason`
- * (an RFC 5280 CrlReason, or CRL_REASON_NONE for unspecified) for each.
+ * (an RFC 5280 CrlReason, or GNOMINT_CRL_REASON_NONE for unspecified) for each.
  * Skips entries that aren't certs or are already revoked. Returns the count
  * of actually-revoked entries. If `error_out` is non-NULL, the first
  * underlying error is stored there (caller frees with g_free). */

@@ -48,23 +48,23 @@ static const struct {
 	const gchar *token;   /* canonical CLI token, not translated  */
 	const gchar *name;    /* human label, wrapped in N_() for i18n */
 } crl_reason_table[] = {
-	{ CRL_REASON_UNSPECIFIED,           "unspecified",          N_("Unspecified")             },
-	{ CRL_REASON_KEY_COMPROMISE,        "keyCompromise",        N_("Key compromise")          },
-	{ CRL_REASON_CA_COMPROMISE,         "caCompromise",         N_("CA compromise")           },
-	{ CRL_REASON_AFFILIATION_CHANGED,   "affiliationChanged",   N_("Affiliation changed")     },
-	{ CRL_REASON_SUPERSEDED,            "superseded",           N_("Superseded")              },
-	{ CRL_REASON_CESSATION_OF_OPERATION,"cessationOfOperation", N_("Cessation of operation")  },
-	{ CRL_REASON_CERTIFICATE_HOLD,      "certificateHold",      N_("Certificate hold")        },
-	{ CRL_REASON_PRIVILEGE_WITHDRAWN,   "privilegeWithdrawn",   N_("Privilege withdrawn")     },
-	{ CRL_REASON_AA_COMPROMISE,         "aaCompromise",         N_("AA compromise")           },
+	{ GNOMINT_CRL_REASON_UNSPECIFIED,           "unspecified",          N_("Unspecified")             },
+	{ GNOMINT_CRL_REASON_KEY_COMPROMISE,        "keyCompromise",        N_("Key compromise")          },
+	{ GNOMINT_CRL_REASON_CA_COMPROMISE,         "caCompromise",         N_("CA compromise")           },
+	{ GNOMINT_CRL_REASON_AFFILIATION_CHANGED,   "affiliationChanged",   N_("Affiliation changed")     },
+	{ GNOMINT_CRL_REASON_SUPERSEDED,            "superseded",           N_("Superseded")              },
+	{ GNOMINT_CRL_REASON_CESSATION_OF_OPERATION,"cessationOfOperation", N_("Cessation of operation")  },
+	{ GNOMINT_CRL_REASON_CERTIFICATE_HOLD,      "certificateHold",      N_("Certificate hold")        },
+	{ GNOMINT_CRL_REASON_PRIVILEGE_WITHDRAWN,   "privilegeWithdrawn",   N_("Privilege withdrawn")     },
+	{ GNOMINT_CRL_REASON_AA_COMPROMISE,         "aaCompromise",         N_("AA compromise")           },
 };
 
-#define CRL_REASON_TABLE_LEN (G_N_ELEMENTS (crl_reason_table))
+#define GNOMINT_CRL_REASON_TABLE_LEN (G_N_ELEMENTS (crl_reason_table))
 
 gboolean crl_reason_is_valid (gint reason)
 {
 	guint i;
-	for (i = 0; i < CRL_REASON_TABLE_LEN; i++)
+	for (i = 0; i < GNOMINT_CRL_REASON_TABLE_LEN; i++)
 		if (crl_reason_table[i].code == reason)
 			return TRUE;
 	return FALSE;
@@ -73,7 +73,7 @@ gboolean crl_reason_is_valid (gint reason)
 const gchar *crl_reason_get_name (gint reason)
 {
 	guint i;
-	for (i = 0; i < CRL_REASON_TABLE_LEN; i++)
+	for (i = 0; i < GNOMINT_CRL_REASON_TABLE_LEN; i++)
 		if (crl_reason_table[i].code == reason)
 			return _(crl_reason_table[i].name);
 	return _("Unspecified");
@@ -82,7 +82,7 @@ const gchar *crl_reason_get_name (gint reason)
 const gchar *crl_reason_get_token (gint reason)
 {
 	guint i;
-	for (i = 0; i < CRL_REASON_TABLE_LEN; i++)
+	for (i = 0; i < GNOMINT_CRL_REASON_TABLE_LEN; i++)
 		if (crl_reason_table[i].code == reason)
 			return crl_reason_table[i].token;
 	return "unspecified";
@@ -95,9 +95,9 @@ gint crl_reason_parse (const gchar *str)
 	gint64 num;
 
 	if (! str || ! *str)
-		return CRL_REASON_NONE;
+		return GNOMINT_CRL_REASON_NONE;
 
-	for (i = 0; i < CRL_REASON_TABLE_LEN; i++)
+	for (i = 0; i < GNOMINT_CRL_REASON_TABLE_LEN; i++)
 		if (! g_ascii_strcasecmp (str, crl_reason_table[i].token))
 			return crl_reason_table[i].code;
 
@@ -106,19 +106,19 @@ gint crl_reason_parse (const gchar *str)
 	if (end && *end == '\0' && crl_reason_is_valid ((gint) num))
 		return (gint) num;
 
-	return CRL_REASON_NONE;
+	return GNOMINT_CRL_REASON_NONE;
 }
 
 const CrlReason *crl_reason_list (void)
 {
-	static CrlReason list[CRL_REASON_TABLE_LEN + 1];
+	static CrlReason list[GNOMINT_CRL_REASON_TABLE_LEN + 1];
 	static gboolean built = FALSE;
 	guint i;
 
 	if (! built) {
-		for (i = 0; i < CRL_REASON_TABLE_LEN; i++)
+		for (i = 0; i < GNOMINT_CRL_REASON_TABLE_LEN; i++)
 			list[i] = crl_reason_table[i].code;
-		list[CRL_REASON_TABLE_LEN] = CRL_REASON_NONE;
+		list[GNOMINT_CRL_REASON_TABLE_LEN] = GNOMINT_CRL_REASON_NONE;
 		built = TRUE;
 	}
 	return list;
