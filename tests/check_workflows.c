@@ -2526,7 +2526,7 @@ scenario_application_startup (void)
 
     GtkWindow *win = GTK_WINDOW (win_widget);
     GtkApplication *app = gtk_application_new (
-        "org.gnome.gnomint.test", G_APPLICATION_DEFAULT_FLAGS);
+        "io.github.davefx.gnoMint.test", G_APPLICATION_DEFAULT_FLAGS);
     g_application_register (G_APPLICATION (app), NULL, NULL);
     gtk_window_set_application (win, app);
 

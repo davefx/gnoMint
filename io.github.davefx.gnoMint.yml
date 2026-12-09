@@ -1,4 +1,4 @@
-app-id: org.gnome.gnomint
+app-id: io.github.davefx.gnoMint
 runtime: org.gnome.Platform
 runtime-version: '50'
 sdk: org.gnome.Sdk
@@ -37,6 +37,9 @@ modules:
       # GSettings schema isn't compiled into a staged install, so do it here.
       - glib-compile-schemas /app/share/glib-2.0/schemas/
     sources:
+      # NOTE: the app ID is now io.github.davefx.gnoMint, but v1.6.8 still
+      # builds org.gnome.gnomint-named artifacts. Bump tag/commit to the first
+      # release that contains the app-ID rename before submitting to Flathub.
       - type: git
         url: https://github.com/davefx/gnoMint.git
         tag: v1.6.8

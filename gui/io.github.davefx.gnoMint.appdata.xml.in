@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2006-2026 David Marín Carreño <davefx@gmail.com> -->
 <component type="desktop-application">
-  <id>org.gnome.gnomint</id>
+  <id>io.github.davefx.gnoMint</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
   <name>gnoMint</name>
@@ -31,7 +31,7 @@
     </p>
   </description>
 
-  <launchable type="desktop-id">org.gnome.gnomint.desktop</launchable>
+  <launchable type="desktop-id">io.github.davefx.gnoMint.desktop</launchable>
 
   <screenshots>
     <screenshot type="default">
@@ -40,8 +40,9 @@
     </screenshot>
   </screenshots>
 
-  <url type="homepage">https://github.com/davefx/gnoMint</url>
+  <url type="homepage">https://davefx.github.io/gnoMint/</url>
   <url type="bugtracker">https://github.com/davefx/gnoMint/issues</url>
+  <url type="vcs-browser">https://github.com/davefx/gnoMint</url>
 
   <developer id="com.gmail.davefx">
     <name>David Marín Carreño</name>

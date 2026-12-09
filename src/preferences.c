@@ -31,7 +31,7 @@ static GSettings * preferences_settings;
 
 void preferences_init (int argc, char **argv)
 {
-        preferences_settings = g_settings_new ("org.gnome.gnomint");
+        preferences_settings = g_settings_new ("io.github.davefx.gnoMint");
 }
 
 

@@ -22,12 +22,12 @@ trap cleanup EXIT
 export GSETTINGS_BACKEND=keyfile
 export XDG_CONFIG_HOME="$TMPDIR_HERE/config"
 mkdir -p "$XDG_CONFIG_HOME/glib-2.0/settings"
-printf '[org/gnome/gnomint]\nexpire-warning-days=90\n' \
+printf '[io/github/davefx/gnoMint]\nexpire-warning-days=90\n' \
     > "$XDG_CONFIG_HOME/glib-2.0/settings/keyfile"
 
 # Compile the GSettings schema into a local directory so g_settings_new()
 # can find it regardless of whether `make install` ran.
-SCHEMA_SRC="${abs_top_srcdir:-..}/gconf/org.gnome.gnomint.gschema.xml"
+SCHEMA_SRC="${abs_top_srcdir:-..}/gconf/io.github.davefx.gnoMint.gschema.xml"
 if [ ! -f "$SCHEMA_SRC" ]; then
     for d in /usr/local/share/glib-2.0/schemas /usr/share/glib-2.0/schemas; do
         if [ -f "$d/gschemas.compiled" ]; then

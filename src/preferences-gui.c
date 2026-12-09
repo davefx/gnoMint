@@ -76,7 +76,7 @@ void preferences_changed_callback(GSettings* settings,
 
 void preferences_init (int argc, char ** argv)
 {
-        preferences_settings = g_settings_new ("org.gnome.gnomint");
+        preferences_settings = g_settings_new ("io.github.davefx.gnoMint");
 
         g_signal_connect (preferences_settings, "changed::revoked-visible",
                           G_CALLBACK (preferences_changed_callback),

@@ -19,14 +19,14 @@ stamp-h1
 configure
 depcomp
 gconf/gnomint.schemas
-gconf/org.gnome.gnomint.gschema.valid
+gconf/io.github.davefx.gnoMint.gschema.valid
 gnomint
 gnomint-cli
 gnomint.spec
 gui/gnomint.desktop
 gui/gnomint.appdata.xml
-gui/org.gnome.gnomint.desktop
-gui/org.gnome.gnomint.appdata.xml
+gui/io.github.davefx.gnoMint.desktop
+gui/io.github.davefx.gnoMint.appdata.xml
 help
 install-sh
 intltool-extract.in
