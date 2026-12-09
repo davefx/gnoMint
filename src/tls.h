@@ -90,6 +90,12 @@ typedef struct {
 	 * means refuse. Set from the hidden allow-expired-ca-signing key. */
 	gboolean allow_expired_ca;
 
+	/* Issuer Alternative Names (RFC 5280 4.2.1.7), same comma-separated
+	 * format as subject_alt_name. NULL means "auto-derive from the issuing
+	 * CA's SAN"; an empty string means "no IAN"; a non-empty string is used
+	 * verbatim. */
+	gchar * issuer_alt_name;
+
 } TlsCertCreationData;
 
 typedef struct __TlsCert {	
@@ -124,8 +130,9 @@ typedef struct __TlsCert {
         gchar * issuer_key_id;
 
 	gchar * crl_distribution_point;
-	
+
 	gchar * subject_alt_name; // Human-readable SANs (e.g., "DNS:example.com, IP:192.168.1.1")
+	gchar * issuer_alt_name;  // Human-readable IANs (RFC 5280 4.2.1.7), same format
 
 	GList * uses;
 

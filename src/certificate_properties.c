@@ -70,6 +70,7 @@ const certificate_properties_oid_label_couple_t certificate_properties_oid_label
 	{"2.5.29.15", "Key Usage"},
 	{"2.5.29.16", "Private Key Usage Period"},
 	{"2.5.29.17", "Subject Alternative Name"},
+	{"2.5.29.18", "Issuer Alternative Name"},
 	{"2.5.29.19", "Basic Constraints"},
 	{"2.5.29.30", "Name Constraints"},
 	{"2.5.29.31", "CRL Distribution Points"},
@@ -86,6 +87,7 @@ const certificate_properties_oid_label_couple_t certificate_properties_oid_label
 void __certificate_properties_fill_cert_ext_SubjectKeyIdentifier(GnomintPropNode *, gnutls_x509_crt_t *);
 void __certificate_properties_fill_cert_ext_KeyUsage(GnomintPropNode *, gnutls_x509_crt_t *);
 void __certificate_properties_fill_cert_ext_SubjectAltName(GnomintPropNode *, gnutls_x509_crt_t *);
+void __certificate_properties_fill_cert_ext_IssuerAltName(GnomintPropNode *, gnutls_x509_crt_t *);
 void __certificate_properties_fill_cert_ext_BasicConstraints(GnomintPropNode *, gnutls_x509_crt_t *);
 void __certificate_properties_fill_cert_ext_CRLDistributionPoints(GnomintPropNode *, gnutls_x509_crt_t *);
 void __certificate_properties_fill_cert_ext_AuthorityKeyIdentifier(GnomintPropNode *, gnutls_x509_crt_t *);
@@ -117,6 +119,7 @@ const certificate_properties_oid_function_couple_t certificate_properties_oid_fu
 	{"2.5.29.14", __certificate_properties_fill_cert_ext_SubjectKeyIdentifier},
 	{"2.5.29.15", __certificate_properties_fill_cert_ext_KeyUsage},
 	{"2.5.29.17", __certificate_properties_fill_cert_ext_SubjectAltName},
+	{"2.5.29.18", __certificate_properties_fill_cert_ext_IssuerAltName},
 	{"2.5.29.19", __certificate_properties_fill_cert_ext_BasicConstraints},
 	{"2.5.29.31", __certificate_properties_fill_cert_ext_CRLDistributionPoints},
 	{"2.5.29.35", __certificate_properties_fill_cert_ext_AuthorityKeyIdentifier},
@@ -874,8 +877,13 @@ void __certificate_properties_fill_cert_ext_KeyUsage (GnomintPropNode *parent,
 	g_free(buffer);
 }
 
-void __certificate_properties_fill_cert_ext_SubjectAltName (GnomintPropNode *parent,
-							     gnutls_x509_crt_t *certificate)
+/* Shared GnuTLS getter shape for subject/issuer alternative names. */
+typedef int (*CpAltNameGetter)(gnutls_x509_crt_t, unsigned int, void *,
+                               size_t *, unsigned int *);
+
+static void __certificate_properties_fill_cert_ext_AltName (GnomintPropNode *parent,
+							     gnutls_x509_crt_t *certificate,
+							     CpAltNameGetter get_fn)
 {
 	gint i = 0;
 	while (1)
@@ -887,7 +895,7 @@ void __certificate_properties_fill_cert_ext_SubjectAltName (GnomintPropNode *par
 		gsize buffer_size = BUFFER_SIZE_MAX;
 		gchar *hex_buffer;
 
-		result = gnutls_x509_crt_get_subject_alt_name(*certificate, i, buffer, &buffer_size, &critical);
+		result = get_fn(*certificate, i, buffer, &buffer_size, &critical);
 
 		if (result == GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE) {
 			break;
@@ -985,6 +993,20 @@ void __certificate_properties_fill_cert_ext_SubjectAltName (GnomintPropNode *par
 		}
 		i++;
 	}
+}
+
+void __certificate_properties_fill_cert_ext_SubjectAltName (GnomintPropNode *parent,
+							     gnutls_x509_crt_t *certificate)
+{
+	__certificate_properties_fill_cert_ext_AltName (parent, certificate,
+	    gnutls_x509_crt_get_subject_alt_name);
+}
+
+void __certificate_properties_fill_cert_ext_IssuerAltName (GnomintPropNode *parent,
+							    gnutls_x509_crt_t *certificate)
+{
+	__certificate_properties_fill_cert_ext_AltName (parent, certificate,
+	    gnutls_x509_crt_get_issuer_alt_name);
 }
 
 void __certificate_properties_fill_cert_ext_BasicConstraints (GnomintPropNode *parent,

@@ -1204,9 +1204,43 @@ int ca_cli_callback_sign (int argc, char **argv)
 
 		printf (_("The new certificate will be created with the following uses and purposes:\n"));
 		__ca_cli_callback_show_uses_and_purposes (cert_creation_data);
-	
+
 	}
-	
+
+	/* Issuer Alternative Name (RFC 5280 4.2.1.7). The default copies the
+	 * issuing CA's Subject Alternative Names (what IAN means); the user may
+	 * edit it, or type "none" to omit the extension. */
+	{
+		gchar *ca_pem = ca_file_get_public_pem_from_id (CA_FILE_ELEMENT_TYPE_CERT, ca_id);
+		gchar *ca_san = NULL;
+		gchar *ian = NULL;
+
+		if (ca_pem) {
+			TlsCert *ca_cert = tls_parse_cert_pem (ca_pem);
+			if (ca_cert) {
+				if (ca_cert->subject_alt_name && ca_cert->subject_alt_name[0])
+					ca_san = g_strdup (ca_cert->subject_alt_name);
+				tls_cert_free (ca_cert);
+			}
+			g_free (ca_pem);
+		}
+
+		ian = dialog_ask_for_string (
+		    _("Enter Issuer Alternative Names (IAN) [blank keeps the shown default; 'none' to omit]"),
+		    ca_san);
+
+		if (ian && ! g_ascii_strcasecmp (ian, "none")) {
+			g_free (ian);
+			cert_creation_data->issuer_alt_name = g_strdup ("");
+		} else {
+			/* ian == default (CA SAN) on empty input, a custom value, or
+			 * NULL when the CA has no SAN -> NULL means auto-derive. */
+			cert_creation_data->issuer_alt_name = ian;
+		}
+
+		g_free (ca_san);
+	}
+
 	if (dialog_ask_for_confirmation (_("All the mandatory data for the certificate generation has been gathered."), _("Do you want to proceed with the signing? [Yes]/No "), TRUE)) {
 
 		const gchar * strerror = new_cert_sign_csr (csr_id, ca_id, cert_creation_data);
@@ -1489,7 +1523,9 @@ int ca_cli_callback_showcert (int argc, char **argv)
 	printf (_("Issuer:\n"));
 	printf (_("\tDistinguished Name: %s\n"), (cert->i_dn ? cert->i_dn : _("None.")));
 	printf (_("\tUnique ID: %s\n"), (cert->issuer_key_id ? cert->issuer_key_id : _("None.")));
-	
+	if (cert->issuer_alt_name && cert->issuer_alt_name[0])
+		printf (_("\tIssuer Alternative Names: %s\n"), cert->issuer_alt_name);
+
 	printf (_("Validity:\n"));
 	gnomint_gmtime (cert->activation_time, &tim);
 	strftime (model_time_str, 100, _("%m/%d/%Y %H:%M GMT"), &tim);
