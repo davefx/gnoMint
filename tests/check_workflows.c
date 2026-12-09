@@ -1864,8 +1864,11 @@ _mldsa_selector_check (const char *what, GtkBuilder *b, const char *sfx,
 
     if (!avail) {
         const char *tip = gtk_widget_get_tooltip_text (radio);
-        if (!tip || !strstr (tip, "leancrypto")) {
-            fail_test ("mldsa-selector", "%s: disabled ML-DSA radio has no explanatory tooltip", what);
+        /* The tooltip must give the reason for this build: no leancrypto
+         * in GnuTLS, or a GnuTLS older than 3.8.10 at build time. */
+        if (!tip || !strstr (tip, tls_mldsa_unavailable_reason ())) {
+            fail_test ("mldsa-selector", "%s: disabled ML-DSA radio does not explain why (tooltip: %s)",
+                       what, tip ? tip : "(none)");
             goto out;
         }
         fprintf (stderr, "    %s: ML-DSA unavailable here, radio disabled with tooltip OK\n", what);

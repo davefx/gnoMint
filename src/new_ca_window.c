@@ -89,12 +89,14 @@ void new_ca_window_display()
 	w = GTK_WIDGET(gtk_builder_get_object(new_ca_window_gtkb, "mldsa_radiobutton"));
 	if (w) {
 		g_signal_connect(w, "notify::active", G_CALLBACK(on_new_ca_privkey_type_toggle), NULL);
-		/* ML-DSA needs a GnuTLS built with leancrypto: offer it only
-		 * when the runtime probe says it works, and say why if not. */
+		/* ML-DSA needs GnuTLS >= 3.8.10 built with leancrypto: offer it
+		 * only when the runtime probe says it works, and say why if not. */
 		if (! tls_mldsa_available ()) {
 			gtk_widget_set_sensitive (w, FALSE);
-			gtk_widget_set_tooltip_text (w, _("Not available: this GnuTLS has no post-quantum "
-			                                  "support (it must be built with leancrypto)."));
+			gchar *tip = g_strdup_printf (_("Not available: %s"),
+			                              tls_mldsa_unavailable_reason ());
+			gtk_widget_set_tooltip_text (w, tip);
+			g_free (tip);
 		}
 	}
 

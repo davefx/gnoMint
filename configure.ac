@@ -186,6 +186,16 @@ else
 	AC_MSG_RESULT([no])
 fi
 
+dnl ML-DSA (FIPS 204) appeared in GnuTLS 3.8.10. With older headers the
+dnl option is compiled out; with newer ones it is still detected at runtime
+dnl (GnuTLS only implements it when built with leancrypto).
+save_CPPFLAGS=$CPPFLAGS
+CPPFLAGS="$CPPFLAGS $GNOMINTCLI_CFLAGS"
+AC_CHECK_DECL([GNUTLS_PK_MLDSA44],
+	[AC_DEFINE([HAVE_GNUTLS_MLDSA], [1], [GnuTLS headers declare ML-DSA])],
+	[], [[#include <gnutls/gnutls.h>]])
+CPPFLAGS=$save_CPPFLAGS
+
 dnl Check iso-codes
 dnl (just a chek for packagers, it is required for l10n at runtime)
 PKG_CHECK_EXISTS([iso-codes >= $ISO_CODES_REQUIRED],

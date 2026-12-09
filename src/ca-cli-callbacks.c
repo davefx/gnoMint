@@ -303,9 +303,8 @@ __ca_cli_key_type_word_ok (const gchar *word)
 	if (__ca_cli_is_mldsa_word (word)) {
 		if (tls_mldsa_available ())
 			return TRUE;
-		printf (_("ML-DSA is not available: this GnuTLS has no post-quantum "
-		          "support (it must be built with leancrypto). Please choose "
-		          "another key type.\n"));
+		printf (_("ML-DSA is not available: %s Please choose another key type.\n"),
+		        tls_mldsa_unavailable_reason ());
 		return FALSE;
 	}
 	return ! g_ascii_strcasecmp (word, "RSA") ||

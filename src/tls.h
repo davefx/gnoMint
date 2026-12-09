@@ -183,6 +183,8 @@ typedef enum {
  * only implements them when built with leancrypto, so this is a runtime
  * probe (done once, then cached). */
 gboolean tls_mldsa_available (void);
+/* Why ML-DSA is unavailable in this build (translated, static string). */
+const gchar * tls_mldsa_unavailable_reason (void);
 
 /* Digest to pass to GnuTLS signing calls for a key of algorithm `pk`:
  * ML-DSA signs the message itself (GNUTLS_DIG_UNKNOWN); every other

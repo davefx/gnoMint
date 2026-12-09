@@ -20,7 +20,7 @@ TESTS = check_y2k38 check_ui_consistency \
         check_cli_importdir.sh check_cli_dhgen.sh check_cli_passphrase.py \
         check_cli_algorithms.sh check_cli_y2038.sh \
         check_cli_y2038_import.sh check_cli_y2038_backfill.sh \
-        check_cli_mldsa.sh
+        check_cli_mldsa.sh check_build_without_mldsa.sh
 check_PROGRAMS = check_y2k38 check_ui_consistency check_workflows
 
 EXTRA_DIST = run-headless.sh run-gui-test.sh \
@@ -32,7 +32,14 @@ EXTRA_DIST = run-headless.sh run-gui-test.sh \
              check_cli_importdir.sh check_cli_dhgen.sh \
              check_cli_passphrase.py check_cli_algorithms.sh \
              check_cli_y2038.sh check_cli_y2038_import.sh \
-             check_cli_y2038_backfill.sh check_cli_mldsa.sh
+             check_cli_y2038_backfill.sh check_cli_mldsa.sh \
+             check_build_without_mldsa.sh
+
+AM_TESTS_ENVIRONMENT = \
+	CC='$(CC)' abs_top_srcdir='$(abs_top_srcdir)' \
+	abs_top_builddir='$(abs_top_builddir)' \
+	GNOMINT_TEST_CFLAGS='$(GNOMINT_CFLAGS) $(GNOMINTCLI_CFLAGS)'; \
+	export CC abs_top_srcdir abs_top_builddir GNOMINT_TEST_CFLAGS;
 
 # ---------------------------------------------------------------
 # Y2K38 verification — no GUI dependencies, just stdio + time.h.

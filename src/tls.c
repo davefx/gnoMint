@@ -324,6 +324,7 @@ tls_generate_eddsa_keys (TlsCreationData *creation_data G_GNUC_UNUSED,
 	return NULL;
 }
 
+#ifdef HAVE_GNUTLS_MLDSA
 static gnutls_pk_algorithm_t
 __tls_mldsa_pk_for_level (gint level)
 {
@@ -334,6 +335,15 @@ __tls_mldsa_pk_for_level (gint level)
 	default: return GNUTLS_PK_MLDSA87;
 	}
 }
+#else
+/* Built against GnuTLS < 3.8.10: never reached, tls_mldsa_available() is FALSE. */
+static gnutls_pk_algorithm_t
+__tls_mldsa_pk_for_level (gint level)
+{
+	(void) level;
+	return GNUTLS_PK_UNKNOWN;
+}
+#endif
 
 gboolean
 tls_mldsa_available (void)
@@ -342,25 +352,40 @@ tls_mldsa_available (void)
 	static gboolean available = FALSE;
 
 	if (g_once_init_enter (&probed)) {
+#ifdef HAVE_GNUTLS_MLDSA
 		gnutls_x509_privkey_t probe;
 		if (gnutls_x509_privkey_init (&probe) == 0) {
 			/* ML-DSA-44 is the cheapest parameter set to generate. */
 			available = (gnutls_x509_privkey_generate (probe, GNUTLS_PK_MLDSA44, 0, 0) == 0);
 			gnutls_x509_privkey_deinit (probe);
 		}
+#endif
 		g_once_init_leave (&probed, 1);
 	}
 	return available;
+}
+
+const gchar *
+tls_mldsa_unavailable_reason (void)
+{
+#ifdef HAVE_GNUTLS_MLDSA
+	return _("this GnuTLS has no post-quantum support (it must be built with leancrypto).");
+#else
+	return _("gnoMint was built against a GnuTLS older than 3.8.10, which has no "
+	         "post-quantum support.");
+#endif
 }
 
 gnutls_digest_algorithm_t
 tls_sign_digest_for_pk (int pk, gnutls_digest_algorithm_t classic_default)
 {
 	switch (pk) {
+#ifdef HAVE_GNUTLS_MLDSA
 	case GNUTLS_PK_MLDSA44:
 	case GNUTLS_PK_MLDSA65:
 	case GNUTLS_PK_MLDSA87:
 		return GNUTLS_DIG_UNKNOWN;
+#endif
 	default:
 		return classic_default;
 	}
@@ -377,8 +402,8 @@ tls_generate_mldsa_keys (TlsCreationData *creation_data,
 	gint   error;
 
 	if (! tls_mldsa_available ())
-		return g_strdup (_("ML-DSA is not available: this GnuTLS has no post-quantum "
-		                   "support (it must be built with leancrypto)."));
+		return g_strdup_printf (_("ML-DSA is not available: %s"),
+		                        tls_mldsa_unavailable_reason ());
 
 	*key = g_new0 (gnutls_x509_privkey_t, 1);
 	if (gnutls_x509_privkey_init (*key) < 0)
