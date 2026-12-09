@@ -15,7 +15,7 @@
 set -eu
 
 STAGING=${1:?Usage: collect-files.sh <staging-dir>}
-PREFIX=${MINGW_PREFIX:-/mingw64}
+PREFIX=${MINGW_PREFIX:-/ucrt64}
 
 mkdir -p "$STAGING/bin" \
          "$STAGING/lib/gdk-pixbuf-2.0/2.10.0/loaders" \

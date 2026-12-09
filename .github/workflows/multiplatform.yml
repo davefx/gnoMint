@@ -28,7 +28,7 @@ jobs:
             rpm-build tar gzip
 
       - name: Set up D-Bus machine-id
-        run: dbus-uuidgen --ensure=/etc/machine-id
+        run: rm -f /etc/machine-id && dbus-uuidgen --ensure=/etc/machine-id
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -467,23 +467,23 @@ jobs:
       - name: Set up MSYS2
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-gtk4
-            mingw-w64-x86_64-glib2
-            mingw-w64-x86_64-gnutls
-            mingw-w64-x86_64-libgcrypt
-            mingw-w64-x86_64-sqlite3
-            mingw-w64-x86_64-readline
-            mingw-w64-x86_64-gdk-pixbuf2
-            mingw-w64-x86_64-iso-codes
-            mingw-w64-x86_64-gettext
-            mingw-w64-x86_64-pkg-config
-            mingw-w64-x86_64-openssl
-            mingw-w64-x86_64-ntldd
-            mingw-w64-x86_64-adwaita-icon-theme
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-gtk4
+            mingw-w64-ucrt-x86_64-glib2
+            mingw-w64-ucrt-x86_64-gnutls
+            mingw-w64-ucrt-x86_64-libgcrypt
+            mingw-w64-ucrt-x86_64-sqlite3
+            mingw-w64-ucrt-x86_64-readline
+            mingw-w64-ucrt-x86_64-gdk-pixbuf2
+            mingw-w64-ucrt-x86_64-iso-codes
+            mingw-w64-ucrt-x86_64-gettext
+            mingw-w64-ucrt-x86_64-pkg-config
+            mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-ntldd
+            mingw-w64-ucrt-x86_64-adwaita-icon-theme
             make autoconf automake libtool
             intltool
             git
@@ -550,7 +550,7 @@ jobs:
           # MSI build). nullglob makes unmatched globs expand to nothing.
           set +e +o pipefail
           shopt -s nullglob
-          PREFIX=${MINGW_PREFIX:-/mingw64}
+          PREFIX=${MINGW_PREFIX:-/ucrt64}
 
           # Collect every DLL name imported (recursively) by the executables
           # and the dlopen()ed plugins, then flag any that ships in the MinGW
